@@ -10,7 +10,8 @@ A website for learning Tianjin crosstalk (天津相声) through annotated demons
 - `configureApp()` in `src/configure-app.ts` holds app-wide setup and is shared by `main.ts` and the e2e tests; put new global setup there.
 - Read configuration through `ConfigService<Env, true>`, not `process.env`. The app runs from the project root: `content/`, `views/`, `public/` and `media/` resolve from the working directory.
 - Helpers shared by server and browser live in `src/common/`; browser code may import them, but server code never imports from `client/`.
-- Before calling a change done, run `npm run check` (lint, typecheck, unit tests, content validation, build, e2e).
+- Islands hold no user-visible text and no content: the page carries both (buttons in the template; messages and other data in a `<script type="application/json">` block written with the `json_script` filter), and the island reads them back.
+- Before calling a change done, run `npm run check` (lint, typecheck, unit tests, content validation, build, e2e). For a change to the demo player also run `npm run test:browser` (needs `npm run media:sample` once, then `npm run build`; see WORKFLOW §10 for testing with video).
 - Observability tooling isn't chosen yet (outline §14): the NestJS Observe section below describes an option, not a decision.
 
 ## NestJS

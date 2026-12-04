@@ -122,7 +122,7 @@ git commit -m "chore: scaffold NestJS 12 app"
 - [x] Views: LiquidJS engine, base layout, header and footer partials, 404 and 500 pages.
 - [x] Client build: Vite and Tailwind; `client/main.ts` mounts islands; a manifest-based asset helper for templates.
 - [x] `ContentModule`, its schemas and `content:validate`, plus one sample lesson with `timing.yaml`. Its placeholder video is git-ignored: create it with `npm run media:sample` (needs ffmpeg).
-- [x] The lesson page with the demo player island (speed, A-B loop, synced script). This is the vertical slice.
+- [x] The lesson page with the demo player island (speed, skips, single-line and A-B loops, shadowing, keyboard shortcuts, a timeline with sections and beats, WebVTT captions, and a script that follows the video). This is the vertical slice.
 - [x] `/healthz`, JSON logging in production, helmet with a CSP.
 - [x] CI workflow (§12): `.github/workflows/ci.yml` runs `npm run check`.
 - [x] ADRs: ADR-001 to ADR-006 stay in the outline's table; new decisions and revisions get their own file in `docs/adr/`, starting with ADR-007.
@@ -143,7 +143,8 @@ git commit -m "chore: scaffold NestJS 12 app"
 | `npm test` | Vitest unit tests | Scaffold |
 | `npm run test:e2e` | Vitest and Supertest against the running app | Scaffold |
 | `npm run check` | Everything CI runs: lint, typecheck, unit tests, content validation, build, e2e | Added in P0 |
-| `npm run test:browser` | Playwright flows (player, trainers) | Added in P1 |
+| `npm run test:browser` | Playwright browser tests: the demo player's behaviour in a real browser, the lesson page at 360, 768 and 1280 px, and an axe accessibility scan. Starts the built app itself on port 3100. Needs `npm run media:sample` once and a fresh `npm run build` first (it runs `node dist/main`) | Added in P0 |
+| `npm run test:browser:ui` | The same tests in Playwright's interactive window | Added in P0 |
 | `npm run content:validate` | Validate every file under `content/` (runs directly with tsx, so it's safe while the dev server runs) | Added in P0 |
 | `npm run media:sample` | Create the sample lesson's placeholder video and poster in `media/` (needs ffmpeg) | Added in P0 |
 | `npm run content:import-srt -- <file.srt> <timing.yaml>` | Turn a subtitle file whose lines start with `甲：` or `乙：` into `timing.yaml` lines | Added in P1 |
@@ -282,6 +283,13 @@ ffmpeg -ss 00:00:05 -i lesson.mp4 -frames:v 1 -q:v 2 lesson.jpg
 
 A bug fix starts with a failing test when practical. Never delete or skip a test to get a green build.
 
+**Browser tests with video.** The player's tests play the sample video, which behaves differently from ordinary pages:
+
+- `playFrom()` in `test/browser/lesson-player.browser-spec.ts` returns only once the clock has really moved. `paused` turns false the moment play is requested, while the video may still be loading; seeking again in that window stalls playback under load.
+- Assert what an action does (the video moved by about five seconds; the playhead matches the video's position), not where the video ends up. The video keeps playing while a click travels.
+- A test that must hold the video request back is annotated `navigates-itself` and opens the page itself, so its route is in place before the page asks for the video.
+- When one fails, the report ends with the video's event timeline (`play`, `seeking`, `waiting`, `playing`, `pause` with `readyState`). Read it before changing anything: it tells a pause from a stall from missing data.
+
 ## 11. Definition of done
 
 A change is done when:
@@ -303,7 +311,7 @@ CI runs on every pull request and on `main`, on GitHub Actions or Gitee Go (open
 4. `npm run content:validate`
 5. `npm run build`
 6. `npm run test:e2e`
-7. `npm run test:browser` (on `main` and before releases)
+7. `npm run test:browser`, in a second CI job, after `npx playwright install --with-deps chromium` and `npm run media:sample`
 
 **Release flow**
 

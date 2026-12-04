@@ -4,7 +4,7 @@
 >
 > A website for learning Tianjin crosstalk (天津相声, *xiangsheng*) through demonstration: watch, slow down, loop, imitate and practice, then go and see it live.
 
-**Status:** Phase 0 (foundations). The NestJS app runs locally with one sample lesson and its demo player (see the [roadmap](#roadmap)). The name is a working title.
+**Status:** Phase 0 (foundations). The NestJS app runs locally with one sample lesson and its demo player: speed, skips, loops, shadowing, keyboard shortcuts, a timeline with sections and beats, captions and a script that follows the video (see the [roadmap](#roadmap)). The name is a working title.
 
 ## Why
 
@@ -30,7 +30,7 @@ Phase-by-phase detail: [docs/PROJECT_OUTLINE.md §4](docs/PROJECT_OUTLINE.md#4-f
 | Validation | zod (environment, content files, request input) |
 | Content | Markdown and YAML files in `content/`, validated in CI |
 | Data (Phase 2 onward) | PostgreSQL; ORM chosen at the start of Phase 2 |
-| Tests | Vitest, Supertest, Playwright |
+| Tests | Vitest, Supertest, Playwright (with an axe accessibility scan) |
 | Deployment | Docker and Caddy; object storage and a CDN for demonstration videos |
 
 Rationale and alternatives: [outline §7](docs/PROJECT_OUTLINE.md#7-architecture-and-tech-stack).
@@ -72,6 +72,14 @@ npm run dev
 ```
 
 Then open http://localhost:3000; the sample lesson is at http://localhost:3000/learn/shuo-basics/baocaiming. Run `npm run check` before committing. Other commands: [WORKFLOW §4](docs/WORKFLOW.md#4-everyday-commands).
+
+The browser tests exercise the demo player in a real browser. They need the Chromium build Playwright expects, and they start the built app themselves:
+
+```powershell
+npx playwright install chromium
+npm run build
+npm run test:browser
+```
 
 ## Documentation
 

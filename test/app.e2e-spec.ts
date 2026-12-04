@@ -1,29 +1,71 @@
-import { Test, TestingModule } from '@nestjs/testing';
-import { INestApplication } from '@nestjs/common';
+import type { NestExpressApplication } from '@nestjs/platform-express';
+import { Test } from '@nestjs/testing';
 import request from 'supertest';
-import { App } from 'supertest/types.js';
 import { AppModule } from './../src/app.module.js';
+import { configureApp } from './../src/configure-app.js';
 
-describe('AppController (e2e)', () => {
-  let app: INestApplication<App>;
+describe('Site (e2e)', () => {
+  let app: NestExpressApplication;
 
-  beforeEach(async () => {
-    const moduleFixture: TestingModule = await Test.createTestingModule({
+  beforeAll(async () => {
+    const moduleRef = await Test.createTestingModule({
       imports: [AppModule],
     }).compile();
-
-    app = moduleFixture.createNestApplication();
+    app = moduleRef.createNestApplication<NestExpressApplication>();
+    configureApp(app);
     await app.init();
   });
 
-  it('/ (GET)', () => {
-    return request(app.getHttpServer())
-      .get('/')
-      .expect(200)
-      .expect('Hello World!');
+  afterAll(async () => {
+    await app.close();
   });
 
-  afterEach(async () => {
-    await app.close();
+  /** A request the way a browser makes it. */
+  const browse = (path: string) =>
+    request(app.getHttpServer()).get(path).set('Accept', 'text/html');
+
+  it('serves the home page with the course list and security headers', async () => {
+    const response = await browse('/').expect(200);
+    expect(response.text).toContain('说的基本功');
+    expect(response.headers['content-security-policy']).toContain(
+      "default-src 'self'",
+    );
+  });
+
+  it('lists the lessons of a course', async () => {
+    const response = await browse('/learn/shuo-basics').expect(200);
+    expect(response.text).toContain('href="/learn/shuo-basics/baocaiming"');
+  });
+
+  it('renders a lesson with the demo player and the timed script', async () => {
+    const response = await browse('/learn/shuo-basics/baocaiming').expect(200);
+    expect(response.text).toContain('data-island="lesson-player"');
+    expect(response.text).toContain(
+      'src="/media/lessons/shuo-basics/baocaiming-sample.mp4"',
+    );
+    expect(response.text).toContain('data-start="9" data-end="14.5"');
+    expect(response.text).toContain('蒸羊羔、蒸熊掌、蒸鹿尾儿');
+    expect(response.text).toContain('<h2>本课目标</h2>');
+  });
+
+  it('shows browsers the 404 page', async () => {
+    const response = await browse('/learn/shuo-basics/no-such-lesson').expect(
+      404,
+    );
+    expect(response.text).toContain('页面不存在');
+  });
+
+  it('answers other clients with JSON errors', async () => {
+    await request(app.getHttpServer())
+      .get('/no-such-page')
+      .expect(404)
+      .expect('Content-Type', /json/);
+  });
+
+  it('reports health', async () => {
+    const response = await request(app.getHttpServer())
+      .get('/healthz')
+      .expect(200);
+    expect(response.body).toMatchObject({ status: 'ok' });
   });
 });

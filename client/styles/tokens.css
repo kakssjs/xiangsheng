@@ -1,0 +1,21 @@
+/*
+ * Design tokens: paper, ink and vermilion, like a teahouse stage banner.
+ * Text colors pass WCAG AA on the paper background.
+ * Fonts are system fonts only: webfonts from Google Fonts and many CDNs are blocked or slow in mainland China.
+ */
+@theme {
+  --color-paper: #f7f1e5;
+  --color-paper-deep: #ece2cc;
+  --color-ink: #221c17;
+  --color-ink-soft: #5c5249;
+  --color-vermilion: #b3321e;
+  --color-vermilion-deep: #8c2415;
+  --color-jade: #2e6a5c;
+
+  --font-sans:
+    'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC',
+    'Source Han Sans SC', system-ui, sans-serif;
+  --font-serif:
+    'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC', 'Source Han Serif SC',
+    serif;
+}

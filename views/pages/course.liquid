@@ -1,0 +1,27 @@
+{% layout 'layouts/base' %}
+{% block title %}{{ course.title }} · 津门相声学堂{% endblock %}
+{% block content %}
+<nav aria-label="面包屑" class="text-sm text-ink-soft">
+  <a href="/learn">课程</a> / <span aria-current="page">{{ course.title }}</span>
+</nav>
+<h1 class="mt-3 font-serif text-3xl font-bold">{{ course.title }}</h1>
+{% if course.titleEn %}<p lang="en" class="text-ink-soft">{{ course.titleEn }}</p>{% endif %}
+<p class="mt-3 max-w-2xl">{{ course.summary }}</p>
+
+<ol class="mt-8 divide-y divide-ink/10 rounded-lg border border-ink/10 bg-white/50">
+  {% for lesson in course.lessons %}
+  <li class="flex items-baseline gap-4 p-4">
+    <span class="font-serif text-vermilion">{{ forloop.index }}</span>
+    <div>
+      <a href="/learn/{{ course.slug }}/{{ lesson.slug }}" class="font-medium">{{ lesson.title }}</a>
+      <p class="text-sm text-ink-soft">
+        约 {{ lesson.durationMin }} 分钟
+        {% if lesson.status == 'draft' %}· <span class="text-vermilion">草稿</span>{% endif %}
+      </p>
+    </div>
+  </li>
+  {% else %}
+  <li class="p-4 text-ink-soft">这门课还没有课时。</li>
+  {% endfor %}
+</ol>
+{% endblock %}

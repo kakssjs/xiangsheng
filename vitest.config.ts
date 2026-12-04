@@ -8,5 +8,7 @@ export default defineConfig({
     globals: true,
     root: './',
     include: ['**/*.spec.ts'],
+    // *.browser-spec.ts run under Playwright instead (npm run test:browser).
+    exclude: ['**/node_modules/**', '**/dist/**', 'test/browser/**'],
   },
 });

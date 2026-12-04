@@ -20,5 +20,12 @@
     "strictPropertyInitialization": false,
     "types": ["vitest/globals", "node"]
   },
-  "exclude": ["node_modules", "dist", "client", "public", "media"]
+  "exclude": [
+    "node_modules",
+    "dist",
+    "client",
+    "public",
+    "media",
+    "test/browser"
+  ]
 }

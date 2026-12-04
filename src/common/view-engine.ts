@@ -1,5 +1,6 @@
 import type { NestExpressApplication } from '@nestjs/platform-express';
 import { Liquid } from 'liquidjs';
+import { jsonForScript } from './json-for-script.js';
 import { label, type LabelGroup } from './labels.js';
 import { formatTime } from './time.js';
 import type { ViteAssets } from './vite-assets.js';
@@ -34,6 +35,10 @@ export function createViewEngine(options: ViewEngineOptions): Liquid {
   engine.registerFilter('mmss', (seconds: number) => formatTime(seconds));
   engine.registerFilter('label', (value: string, group: LabelGroup) =>
     label(group, value),
+  );
+  // Already safe for `| raw`: "<" is written as \u003c so the value can't close the element.
+  engine.registerFilter('json_script', (value: unknown) =>
+    jsonForScript(value),
   );
   return engine;
 }

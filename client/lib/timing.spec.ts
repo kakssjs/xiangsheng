@@ -1,4 +1,4 @@
-import { findActiveIndex, makeLoop } from './timing.js';
+import { findActiveIndex, makeLoop, shadowPause } from './timing.js';
 
 const lines = [
   { start: 0, end: 2 },
@@ -28,5 +28,16 @@ describe('makeLoop', () => {
 
   it('rejects loops shorter than half a second', () => {
     expect(makeLoop(3, 3.2)).toBeNull();
+  });
+});
+
+describe('shadowPause', () => {
+  it('waits 1.2 times the length of the line', () => {
+    expect(shadowPause({ start: 9, end: 14 })).toBeCloseTo(6);
+    expect(shadowPause({ start: 0, end: 10 })).toBeCloseTo(12);
+  });
+
+  it('never waits less than a second, so there is time to breathe', () => {
+    expect(shadowPause({ start: 3.5, end: 4 })).toBe(1);
   });
 });

@@ -48,6 +48,25 @@ describe('Site (e2e)', () => {
     expect(response.text).toContain('<h2>本课目标</h2>');
   });
 
+  it('links timed captions from the video and serves them as WebVTT', async () => {
+    const page = await browse('/learn/shuo-basics/baocaiming').expect(200);
+    const track = page.text.match(/<track[^>]*src="([^"]+)"/)?.[1];
+    expect(track).toBeTruthy();
+
+    const captions = await request(app.getHttpServer())
+      .get(track!)
+      .expect(200)
+      .expect('Content-Type', /text\/vtt/);
+    expect(captions.text).toMatch(/^WEBVTT\n/);
+    expect(captions.text).toContain('<v 甲>蒸羊羔');
+  });
+
+  it('has no captions for a lesson that does not exist', async () => {
+    await request(app.getHttpServer())
+      .get('/learn/shuo-basics/no-such-lesson/captions.vtt')
+      .expect(404);
+  });
+
   it('shows browsers the 404 page', async () => {
     const response = await browse('/learn/shuo-basics/no-such-lesson').expect(
       404,

@@ -80,6 +80,17 @@ export const lessonFrontMatterSchema = z
 /** Script roles: 甲 leads (逗哏), 乙 supports (捧哏); group pieces add 丙 and 丁. */
 export const ROLES = ['甲', '乙', '丙', '丁'] as const;
 
+/** What a beat in timing.yaml marks: a breathing point, a gag, a change of pace, ... */
+export const BEAT_KINDS = [
+  'breath',
+  'baofu',
+  'rhythm',
+  'gesture',
+  'dialect',
+  'note',
+] as const;
+export type BeatKind = (typeof BEAT_KINDS)[number];
+
 /** content/courses/<course>/lessons/<nn>-<lesson>/timing.yaml. Times are seconds from the start of the video. */
 export const timingFileSchema = z
   .strictObject({
@@ -91,14 +102,7 @@ export const timingFileSchema = z
       .array(
         z.strictObject({
           at: secondsSchema,
-          kind: z.enum([
-            'breath',
-            'baofu',
-            'rhythm',
-            'gesture',
-            'dialect',
-            'note',
-          ]),
+          kind: z.enum(BEAT_KINDS),
           note: z.string().min(1),
         }),
       )

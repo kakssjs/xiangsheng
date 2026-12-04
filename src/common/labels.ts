@@ -1,4 +1,5 @@
 import type {
+  BeatKind,
   RightsScript,
   RightsVideo,
   Skill,
@@ -28,6 +29,14 @@ const LABELS = {
     licensed: '已授权',
     placeholder: '占位视频',
   } satisfies Record<RightsVideo, string>,
+  beat: {
+    breath: '气口',
+    baofu: '包袱',
+    rhythm: '尺寸',
+    gesture: '身段',
+    dialect: '方言',
+    note: '备注',
+  } satisfies Record<BeatKind, string>,
 };
 
 export type LabelGroup = keyof typeof LABELS;

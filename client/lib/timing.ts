@@ -29,6 +29,23 @@ export function findActiveIndex(
   return candidate >= 0 && t < spans[candidate].end ? candidate : -1;
 }
 
+/** How long shadowing pauses after a line, as a multiple of the line's length (outline §11). */
+export const SHADOW_PAUSE_RATIO = 1.2;
+
+/** Shortest pause, so a very short line still leaves time to draw a breath before repeating it. */
+export const SHADOW_MIN_PAUSE = 1;
+
+/**
+ * How long the player waits after `line` before going on in shadowing mode.
+ * The learner repeats the line aloud during the pause.
+ */
+export function shadowPause(line: TimedSpan): number {
+  return Math.max(
+    (line.end - line.start) * SHADOW_PAUSE_RATIO,
+    SHADOW_MIN_PAUSE,
+  );
+}
+
 /** A loop between two points given in either order, or null if they are too close together. */
 export function makeLoop(a: number, b: number): TimedSpan | null {
   const start = Math.min(a, b);

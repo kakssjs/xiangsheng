@@ -1,5 +1,18 @@
 # AGENTS.md
 
+## Project: 津门相声学堂 (Tianjin Crosstalk Academy)
+
+A website for learning Tianjin crosstalk (天津相声) through annotated demonstrations. Read `docs/PROJECT_OUTLINE.md` (what we build, phases, decisions) and `docs/WORKFLOW.md` (conventions, task loop, definition of done) before changing code. Current phase: Phase 0 (foundations).
+
+- Pages are server-rendered with LiquidJS (`views/`). Interactive parts are TypeScript islands in `client/islands/`, built by Vite into `public/assets` and mounted on `[data-island]`. Don't add an SPA framework or another template engine.
+- Validation is zod only: environment (`src/config/env.schema.ts`), content files (`src/content/content.schemas.ts`), and request input through `StandardSchemaValidationPipe`. Don't add class-validator.
+- `content/` (YAML and Markdown) is the source of truth for courses and lessons; `npm run content:validate` must pass. Media files are never committed.
+- `configureApp()` in `src/configure-app.ts` holds app-wide setup and is shared by `main.ts` and the e2e tests; put new global setup there.
+- Read configuration through `ConfigService<Env, true>`, not `process.env`. The app runs from the project root: `content/`, `views/`, `public/` and `media/` resolve from the working directory.
+- Helpers shared by server and browser live in `src/common/`; browser code may import them, but server code never imports from `client/`.
+- Before calling a change done, run `npm run check` (lint, typecheck, unit tests, content validation, build, e2e).
+- Observability tooling isn't chosen yet (outline §14): the NestJS Observe section below describes an option, not a decision.
+
 ## NestJS
 
 This app's version of NestJS is likely newer than what you know. https://docs.nestjs.com/llms.txt indexes its documentation, with a markdown page per chapter.
@@ -27,7 +40,7 @@ A route handler can return a web `Response`, a `ReadableStream` or an async gene
 
 Nest's packages are ESM only, and this project is ESM too: relative imports end in `.js`, `__dirname` doesn't exist (use `import.meta.dirname`), and tests run on Vitest, so mocks are `vi.fn()`, not `jest.fn()`.
 
-In this project, `src/main.ts` creates the app and listens on `PORT` (3000 by default), `src/app.module.ts` is the root module that imports the others, and `AppController` and `AppService` are samples. Unit tests sit beside the code as `*.spec.ts` and the e2e test is in `test/`; Vitest runs them (`npm test`, `npm run test:e2e`).
+In this project, `src/main.ts` creates the app and listens on `PORT` (3000 by default), `src/app.module.ts` is the root module that imports the others, and `AppController` serves the home page. Unit tests sit beside the code as `*.spec.ts` and the e2e test is in `test/`; Vitest runs them (`npm test`, `npm run test:e2e`).
 
 When a task says how to test, follow it. When it says nothing, cover the behaviour you change with focused tests rather than adding broad e2e suites.
 

@@ -4,7 +4,7 @@
 >
 > A website for learning Tianjin crosstalk (天津相声, *xiangsheng*) through demonstration: watch, slow down, loop, imitate and practice, then go and see it live.
 
-**Status:** planning. This repository contains planning documents only; the NestJS application is created in Phase 0 (see the [roadmap](#roadmap)). The name is a working title.
+**Status:** Phase 0 (foundations). The NestJS app runs locally with one sample lesson and its demo player (see the [roadmap](#roadmap)). The name is a working title.
 
 ## Why
 
@@ -35,33 +35,43 @@ Phase-by-phase detail: [docs/PROJECT_OUTLINE.md §4](docs/PROJECT_OUTLINE.md#4-f
 
 Rationale and alternatives: [outline §7](docs/PROJECT_OUTLINE.md#7-architecture-and-tech-stack).
 
-## Project structure (planned)
+## Project structure
 
 ```text
-content/   editorial content: courses, lessons, timing, glossary, performers, links
-src/       NestJS modules (content, learn, practice, explore, links, search, seo, health, ...)
+content/   editorial content: courses, lessons, timing (later: glossary, performers, links)
+src/       NestJS modules: config, content, learn, health (later: practice, explore, links, search, seo)
 views/     LiquidJS layouts, partials and pages
-client/    browser TypeScript islands and styles (built by Vite)
+client/    browser TypeScript islands and styles (built by Vite into public/assets)
 public/    static files and built assets
-docs/      plan, workflow, architecture decision records
-test/      e2e and browser tests
+media/     local demo videos for development (git-ignored)
+scripts/   content and media tools
+docs/      plan and workflow
+test/      e2e tests
 ```
 
 ## Getting started
 
-Prerequisites: Node.js 24 LTS, npm and Git. Phase 0 setup: [docs/WORKFLOW.md §3](docs/WORKFLOW.md#3-phase-0-bootstrap).
+Prerequisites: Node.js 24 LTS, npm, Git, and ffmpeg for the sample video. How the project was bootstrapped: [docs/WORKFLOW.md §3](docs/WORKFLOW.md#3-phase-0-bootstrap).
 
-After Phase 0, install and start the dev server:
+Install dependencies:
 
 ```powershell
 npm install
 ```
 
+Create the sample lesson's placeholder video (media files are not committed):
+
+```powershell
+npm run media:sample
+```
+
+Start the dev server, which rebuilds the server, browser code and content on every change:
+
 ```powershell
 npm run dev
 ```
 
-Then open http://localhost:3000. Other commands: [WORKFLOW §4](docs/WORKFLOW.md#4-everyday-commands).
+Then open http://localhost:3000; the sample lesson is at http://localhost:3000/learn/shuo-basics/baocaiming. Run `npm run check` before committing. Other commands: [WORKFLOW §4](docs/WORKFLOW.md#4-everyday-commands).
 
 ## Documentation
 
@@ -74,7 +84,7 @@ Then open http://localhost:3000. Other commands: [WORKFLOW §4](docs/WORKFLOW.md
 
 | Phase | Goal | Status |
 |---|---|---|
-| P0 Foundations | Scaffold, and one lesson working end to end | Next |
+| P0 Foundations | Scaffold, and one lesson working end to end | In progress |
 | P1 MVP: Learn and Explore | Two courses, trainers, history, external directory | Planned |
 | P2 Practice and Find a Show | Accounts, recorder, partner trainer, performance calendar | Planned |
 | P3 Live and Mentor | Live streaming with chat, teacher feedback (after a compliance review) | Planned |

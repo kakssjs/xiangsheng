@@ -249,7 +249,7 @@ Newer first-party Nest packages (`@nestjs/i18n`, `@nestjs/storage`, `@nestjs/aut
 
 ### Key decisions (ADR-lite)
 
-These become files in `docs/adr/` during Phase 0.
+This table is the record for ADR-001 to ADR-006. New decisions, and later revisions of these, each get a file in `docs/adr/`, starting with ADR-007.
 
 | ID | Decision | Rationale | Revisit when |
 |---|---|---|---|
@@ -388,7 +388,7 @@ Beat kinds: `breath` (气口), `baofu` (包袱 setup or payoff), `rhythm` (chang
 - Every lesson, watch guide and piece has a complete `rights` block. Anything missing fails the build.
 - Timing: `start < end`, lines sorted, nothing beyond `duration`; roles are 甲, 乙, 丙 and so on (solo pieces use 甲 only).
 - Links: the platform must be in the provider registry (§13), and each link has a `checked_at` date.
-- Files are UTF-8 without a BOM, with LF line endings.
+- Files are UTF-8 without a BOM (Git normalizes line endings to LF).
 
 **Other content types:**
 

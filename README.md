@@ -38,8 +38,8 @@ Rationale and alternatives: [outline §7](docs/PROJECT_OUTLINE.md#7-architecture
 ## Project structure
 
 ```text
-content/   editorial content: courses, lessons, timing (later: glossary, performers, links)
-src/       NestJS modules: config, content, learn, health (later: practice, explore, links, search, seo)
+content/   editorial content: courses, lessons, timing, pieces to practise (later: glossary, performers, links)
+src/       NestJS modules: config, content, learn, practice, health (later: explore, links, search, seo)
 views/     LiquidJS layouts, partials and pages
 client/    browser TypeScript islands and styles (built by Vite into public/assets)
 public/    static files and built assets

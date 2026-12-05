@@ -1,0 +1,26 @@
+{% layout 'layouts/base' %}
+{% block title %}练习 · 津门相声学堂{% endblock %}
+{% block content %}
+<h1 class="font-serif text-3xl font-bold">练习</h1>
+<p class="mt-2 text-ink-soft">看会了不算会，得说出来。先用训练器把贯口背下来，再对着示范比语速。</p>
+
+<h2 class="mt-8 font-serif text-2xl font-bold">贯口</h2>
+{% if pieces.size > 0 %}
+<ul class="mt-4 grid gap-4 sm:grid-cols-2">
+  {% for piece in pieces %}
+  <li class="rounded-lg border border-ink/10 bg-white/50 p-5">
+    <h3 class="font-serif text-lg font-bold">
+      <a href="/practice/guankou/{{ piece.slug }}" class="text-ink">{{ piece.title }}</a>
+    </h3>
+    {% if piece.titleEn %}<p lang="en" class="text-sm text-ink-soft">{{ piece.titleEn }}</p>{% endif %}
+    <p class="mt-2 text-sm text-ink-soft">
+      <a href="/learn/{{ piece.source.course }}/{{ piece.source.lesson }}">示范：{{ piece.sourceTitle }}</a>
+      {% if piece.status == 'draft' %}· <span class="text-vermilion">草稿</span>{% endif %}
+    </p>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="mt-4 text-ink-soft">贯口段落正在准备中。</p>
+{% endif %}
+{% endblock %}

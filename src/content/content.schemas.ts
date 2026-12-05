@@ -186,9 +186,103 @@ export const timingFileSchema = z
     });
   });
 
+/** Kinds of piece (outline §9). A 贯口 trainer piece is 贯口活. */
+export const PIECE_TYPES = [
+  'guankou',
+  'liuhuo',
+  'tuizihuo',
+  'zimugen',
+  'yitouchen',
+  'dankou',
+] as const;
+
+/** Rights of a piece. A piece carries a script, not a video: the video rights belong to its source lesson. */
+const pieceRightsSchema = z
+  .strictObject({
+    script: z.enum(['traditional', 'original', 'licensed']),
+    /** ID of the agreement in the private rights register, which is kept outside this repository. */
+    permission: z.string().min(1).optional(),
+  })
+  .superRefine((rights, ctx) => {
+    // A licensed script names its agreement (outline §15).
+    if (rights.script === 'licensed' && !rights.permission) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['permission'],
+        message: 'required: the ID of the agreement in the rights register',
+      });
+    }
+  });
+
+/**
+ * The lesson whose demo this piece is practised against, and which of its timed lines the
+ * piece is made of (1-based indexes into the lesson's timing.yaml). Those lines give the
+ * pace to compare with, and their breathing points become the piece's breath marks.
+ */
+export const pieceSourceSchema = z.strictObject({
+  course: slugSchema,
+  lesson: slugSchema,
+  lines: z.array(z.number().int().positive()).min(1),
+});
+
+/** content/pieces/<slug>.yaml */
+export const pieceFileSchema = z.strictObject({
+  title: z.string().min(1),
+  title_en: z.string().min(1).optional(),
+  type: z.enum(PIECE_TYPES),
+  form: z.enum(['dankou', 'duikou', 'qunkou']),
+  origin: z.string().min(1),
+  status: statusSchema,
+  /** The recitation, one breath group per entry; entry i is spoken in source line i. */
+  text: z.array(z.string().min(1)).min(1),
+  source: pieceSourceSchema,
+  rights: pieceRightsSchema,
+});
+
 export type Skill = z.infer<typeof skillSchema>;
 export type Status = z.infer<typeof statusSchema>;
 export type Rights = z.infer<typeof rightsSchema>;
 export type RightsScript = Rights['script'];
 export type RightsVideo = Rights['video'];
 export type Timing = z.infer<typeof timingFileSchema>;
+export type PieceType = z.infer<typeof PIECE_TYPES>;
+export type PieceForm = z.infer<typeof pieceFileSchema>['form'];
+export type PieceFile = z.infer<typeof pieceFileSchema>;
+
+const lessonRefSchema = z
+  .string()
+  .regex(
+    /^[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*$/,
+    'must be "course-slug/lesson-slug"',
+  );
+
+/** One entry in content/glossary/terms.yaml */
+export const glossaryTermSchema = z.strictObject({
+  slug: slugSchema,
+  term: z.string().min(1),
+  pinyin: z.string().min(1),
+  definition_zh: z.string().min(1),
+  definition_en: z.string().min(1),
+  example_zh: z.string().min(1),
+  example_en: z.string().min(1),
+  related_lessons: z.array(lessonRefSchema).default([]),
+});
+
+/** content/glossary/terms.yaml */
+export const glossaryFileSchema = z
+  .strictObject({
+    terms: z.array(glossaryTermSchema).min(1),
+  })
+  .superRefine((file, ctx) => {
+    const seen = new Set<string>();
+    file.terms.forEach((entry, index) => {
+      if (seen.has(entry.slug)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['terms', index, 'slug'],
+          message: `duplicate glossary slug "${entry.slug}"`,
+        });
+      }
+      seen.add(entry.slug);
+    });
+  });

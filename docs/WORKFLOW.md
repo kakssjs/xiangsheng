@@ -274,7 +274,7 @@ ffmpeg -ss 00:00:05 -i lesson.mp4 -frames:v 1 -q:v 2 lesson.jpg
 
 | Level | Tool | Covers |
 |---|---|---|
-| Unit | Vitest | Services, content schemas, platform registry (URL to embed), timing math (A-B loop, shadowing pauses, characters per minute), SRT import |
+| Unit | Vitest | Services, content schemas, platform registry (URL to embed), timing math (A-B loop, shadowing pauses), 贯口 trainer logic (phrases, hiding, characters per minute), SRT import |
 | Content | `content:validate` | Schemas, unique slugs, references, timing order, rights, platform allowlist, encoding |
 | E2E | Vitest and Supertest | Every route returns 200 with its key content; 404s; sitemap; from P2, sign-up, progress and events |
 | Browser | Playwright | Demo player (speed, loop, click to seek) and trainers at mobile width; accessibility scan with `@axe-core/playwright` |

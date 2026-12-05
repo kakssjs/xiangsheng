@@ -1,0 +1,75 @@
+{% layout 'layouts/base' %}
+{% block title %}{{ piece.title }} · 练习 · 津门相声学堂{% endblock %}
+{% block content %}
+<nav aria-label="面包屑" class="text-sm text-ink-soft">
+  <a href="/practice">练习</a> / <span aria-current="page">{{ piece.title }}</span>
+</nav>
+
+<header class="mt-3">
+  <h1 class="font-serif text-3xl font-bold">{{ piece.title }}</h1>
+  {% if piece.titleEn %}<p lang="en" class="text-ink-soft">{{ piece.titleEn }}</p>{% endif %}
+  <p class="mt-2 text-sm text-ink-soft">
+    共 {{ trainer.text.chars }} 字 · 示范语速每分钟 {{ demoCpm }} 字 ·
+    <a href="/learn/{{ piece.source.course }}/{{ piece.source.lesson }}">看示范</a>
+  </p>
+</header>
+
+{% if piece.status == 'draft' %}
+<p role="note" class="mt-4 rounded border border-vermilion/40 bg-vermilion/5 px-4 py-3 text-sm">
+  草稿：这段是示例内容，只在开发环境显示，发布前须由老师审定。
+</p>
+{% endif %}
+
+{%- comment -%}
+  The 贯口 trainer. Without JavaScript this is the full text with its breath marks; the
+  island client/islands/guankou-trainer.ts hides phrases by stage and runs the timer.
+  The island holds no text: buttons are here, messages are in the JSON block below.
+{%- endcomment -%}
+<section data-island="guankou-trainer" data-slug="{{ piece.slug }}" data-chars="{{ trainer.text.chars }}" data-demo-cpm="{{ demoCpm }}"
+  aria-label="贯口训练器" class="mt-6 grid gap-6 lg:grid-cols-[3fr_2fr]">
+  <div>
+    <div role="group" aria-label="阶段" class="flex flex-wrap items-center gap-2 text-sm">
+      {% for stage in stages %}
+      <button type="button" data-stage="{{ stage.id }}" aria-pressed="{% if stage.id == 'read' %}true{% else %}false{% endif %}"
+        class="rounded border border-ink/20 px-2.5 py-1 hover:border-vermilion aria-pressed:border-vermilion aria-pressed:bg-vermilion aria-pressed:text-white">
+        {{ stage.label }}
+      </button>
+      {% endfor %}
+    </div>
+    <p data-trainer-status aria-live="polite" class="mt-2 min-h-5 text-sm text-ink-soft"></p>
+
+    <div data-trainer-text class="mt-4 rounded-lg border border-ink/10 bg-white/60 p-4 text-lg leading-loose">
+      {% for line in trainer.text.lines %}
+      <p class="mb-3 last:mb-0">
+        {%- for phrase in line.phrases -%}
+        <span data-phrase data-first="{{ phrase.text | slice: 0, 1 }}" class="rounded data-[state=hidden]:bg-ink/15 data-[state=hidden]:text-transparent data-[state=hidden]:select-none">{{ phrase.display }}</span><span data-hint hidden class="rounded bg-paper-deep px-0.5 font-serif font-bold text-vermilion"></span>
+        {%- endfor -%}
+        {% if line.breath %}<span role="img" aria-label="气口" class="ml-1 align-middle text-sm text-vermilion">△ 气口</span>{% endif %}
+      </p>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="space-y-4 text-sm">
+    <div class="rounded-lg border border-ink/10 bg-white/60 p-3">
+      <h2 class="font-medium text-ink-soft">自查</h2>
+      <button type="button" data-reveal aria-pressed="false" class="mt-2 rounded border border-ink/20 px-2.5 py-1 hover:border-vermilion aria-pressed:border-jade aria-pressed:bg-jade aria-pressed:text-white">显示全文</button>
+    </div>
+    <div role="group" aria-label="计时" class="rounded-lg border border-ink/10 bg-white/60 p-3">
+      <h2 class="font-medium text-ink-soft">限时速度</h2>
+      <p class="mt-2"><span data-timer-display class="font-serif text-3xl font-bold tabular-nums">0:00</span></p>
+      <div class="mt-2 flex flex-wrap items-center gap-2">
+        <button type="button" data-timer="start" class="rounded border border-ink/20 px-2.5 py-1 hover:border-vermilion">开始计时</button>
+        <button type="button" data-timer="stop" disabled class="rounded border border-ink/20 px-2.5 py-1 hover:border-vermilion disabled:opacity-40 disabled:hover:border-ink/20">停下</button>
+        <button type="button" data-timer="reset" class="rounded border border-ink/20 px-2.5 py-1 hover:border-vermilion">归零</button>
+      </div>
+      <p data-result aria-live="polite" class="mt-2 min-h-5"></p>
+      <p data-best class="text-ink-soft"></p>
+    </div>
+  </div>
+
+  <script type="application/json" data-trainer-messages>{{ messages | json_script | raw }}</script>
+</section>
+
+<footer class="mt-10 border-t border-ink/10 pt-4 text-sm text-ink-soft">台本：{{ piece.rights.script | label: 'script' }}</footer>
+{% endblock %}

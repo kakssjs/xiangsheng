@@ -14,9 +14,25 @@
 {% if lesson.status == 'draft' %}
 <p role="note" class="mt-4 rounded border border-vermilion/40 bg-vermilion/5 px-4 py-3 text-sm">
   草稿：本课是示例内容，只在开发环境显示，发布前须由老师提供示范并审定。
+  要学习真人表演，请打开<a href="/learn/shuo-basics/baocaiming-tinglian">《报菜名》真人观摩课</a>；下方无声画面仅用于测试播放器。
 </p>
 {% endif %}
 
+{% if lesson.source %}
+<section class="mt-6 rounded-lg border border-ink/10 bg-white/60 p-4" aria-labelledby="source-heading">
+  <h2 id="source-heading" class="font-serif text-xl font-bold">先看真人视频，再按下面的步骤练</h2>
+  <p class="mt-2 text-sm">{{ lesson.source.title }}</p>
+  <p class="mt-1 text-sm text-ink-soft">发布者：{{ lesson.source.publisher }} · 来源页面核对于 {{ lesson.source.checked_at }}</p>
+  {% if embedUrl %}
+  <iframe class="mt-4 aspect-video w-full rounded border-0" src="{{ embedUrl }}" title="{{ lesson.source.title }}：B站原站播放器" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <p class="mt-2 text-sm text-ink-soft">点击播放后开启音量。若播放器要求登录、无法加载或只能试看，请使用下方原站入口。</p>
+  {% else %}
+  <p class="mt-3 text-sm text-ink-soft">在央视网播放有声原片，暂停后回到本页完成练习。视频在原平台播放，本站不截取、不搬运。</p>
+  {% endif %}
+  <a href="{{ lesson.source.url }}" target="_blank" rel="noopener noreferrer" class="mt-4 inline-block rounded bg-vermilion px-5 py-2.5 font-medium text-white hover:bg-vermilion-deep hover:text-white">打开原站，观看有声视频 ↗</a>
+  <p class="mt-3 text-sm text-ink-soft">下方为本站编写的观摩问题与练习建议，不是原作者逐字讲义。本课使用原平台的播放、暂停与回放功能。</p>
+</section>
+{% else %}
 {%- comment -%}
   The demo player. Without JavaScript this is a native video (with captions), the timeline and
   the full script; client/islands/lesson-player.ts adds speed, skips, loops, shadowing and
@@ -141,11 +157,12 @@
   {% endif %}
 </section>
 
+{% endif %}
 <article class="lesson-notes mt-10 max-w-3xl">
   {{ lesson.bodyHtml | raw }}
 </article>
 
 <footer class="mt-10 border-t border-ink/10 pt-4 text-sm text-ink-soft">
-  台本：{{ lesson.rights.script | label: 'script' }} · 视频：{{ lesson.rights.video | label: 'video' }}
+  {% if lesson.source %}观摩与练习文字{% else %}台本{% endif %}：{{ lesson.rights.script | label: 'script' }} · 视频：{{ lesson.rights.video | label: 'video' }}
 </footer>
 {% endblock %}

@@ -14,12 +14,25 @@ links:
     embeddable: true
     checked_at: 2026-12-05
     note: YouTube 在中国大陆无法直接访问，请使用页面上的直链或自行搜索镜像渠道。
-  - title: 《报菜名》经典录像（网络公开资源）
-    url: https://www.bilibili.com/video/BV1xT4y1E7ha
+  - title: 绕口令与贯口的区别——新西兰曲艺社
+    url: https://www.bilibili.com/video/BV1EP4y1G7mK/
     platform: bilibili
     type: video
-    pieces: [baocaiming]
     language: zh
     embeddable: true
     checked_at: 2026-12-05
-    note: 示例条目：发布前须由老师核对来源是否官方，未经确认的资源不会出现在正式页面。
+    note: 创作者发布的讲解与示范。来源页面已核对，平台可能要求登录或限制试看；可从课程页配合观摩任务学习。
+  - title: 何云伟、李菁《报菜名》——央视网
+    url: https://tv.cctv.com/2014/11/05/VIDE1415197086681997.shtml
+    platform: other
+    type: video
+    language: zh
+    checked_at: 2026-12-05
+    note: CCTV-3《非常6+1》官方原片，课程页配有清楚与节奏的练习。
+  - title: 孟鹤堂、周九良《报菜名》——央视网
+    url: https://tv.cctv.com/2026/02/11/VIDEJ3sbsSDvFpRJ9DxfllWR260211.shtml
+    platform: other
+    type: video
+    language: zh
+    checked_at: 2026-12-05
+    note: 2026年春节特别节目官方原片，课程页配有捧逗接话的观摩任务。

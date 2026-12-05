@@ -11,7 +11,9 @@ describe('loading a lesson with timing', () => {
       join(process.cwd(), 'content'),
     );
     expect(issues).toEqual([]);
-    return courses[0].lessons[0].timing?.lines ?? [];
+    const sample = courses.find(course => course.slug === 'shuo-basics')?.lessons.find(lesson => lesson.slug === 'baocaiming');
+    expect(sample?.timing).toBeDefined();
+    return sample?.timing?.lines ?? [];
   };
 
   it('gives every line its characters, one reading entry per character', async () => {

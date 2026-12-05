@@ -88,6 +88,63 @@ describe('loadContent', () => {
       ]);
     });
 
+    const observation = `---
+title: 观摩课
+skill: shuo
+level: 0
+duration_min: 10
+status: published
+source:
+  platform: bilibili
+  url: https://www.bilibili.com/video/BV1EP4y1G7mK/
+  title: 原片
+  publisher: 创作者
+  checked_at: 2026-12-05
+rights:
+  script: original
+  video: linked
+---
+本站独立编写的练习建议
+`;
+
+    it('loads attributed observation lessons without claiming video ownership', async () => {
+      await write('courses/c/lessons/01-watch/lesson.md', observation);
+      const { courses, issues } = await loadContent(dir);
+      expect(issues).toEqual([]);
+      expect(courses[0].lessons[0].video).toBeUndefined();
+      expect(courses[0].lessons[0].source?.publisher).toBe('创作者');
+      expect(courses[0].lessons[0].rights.video).toBe('linked');
+    });
+
+    it('rejects untrusted source hosts and local media disguised as external videos', async () => {
+      await write(
+        'courses/c/lessons/01-watch/lesson.md',
+        observation.replace(
+          'www.bilibili.com/',
+          'www.bilibili.com.evil.example/',
+        ),
+      );
+      expect((await messages()).join('\n')).toContain('canonical watch URL');
+      await write(
+        'courses/c/lessons/01-watch/lesson.md',
+        observation.replace('source:', 'video: lessons/test.mp4\nsource:'),
+      );
+      expect((await messages()).join('\n')).toContain(
+        'must not include local video',
+      );
+    });
+
+    it('does not attach the sample timing to an unrelated external recording', async () => {
+      await write('courses/c/lessons/01-watch/lesson.md', observation);
+      await write(
+        'courses/c/lessons/01-watch/timing.yaml',
+        timing('  - { start: 0, end: 2, role: 甲, text: 一句 }\n'),
+      );
+      expect((await messages()).join('\n')).toContain(
+        'must not reuse a local timing.yaml',
+      );
+    });
+
     it('rejects overlapping script lines and lines past the end of the video', async () => {
       await write('courses/c/lessons/01-a/lesson.md', placeholderDraft);
       await write(

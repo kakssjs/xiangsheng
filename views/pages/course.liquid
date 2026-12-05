@@ -16,7 +16,8 @@
       <a href="/learn/{{ course.slug }}/{{ lesson.slug }}" class="font-medium">{{ lesson.title }}</a>
       <p class="text-sm text-ink-soft">
         约 {{ lesson.durationMin }} 分钟
-        {% if lesson.status == 'draft' %}· <span class="text-vermilion">草稿</span>{% endif %}
+        {% if lesson.source %}· 真人视频观摩{% endif %}
+        {% if lesson.status == 'draft' %}· <span class="text-vermilion">技术样例（无声，非教学）</span>{% endif %}
       </p>
     </div>
   </li>

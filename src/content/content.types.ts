@@ -6,6 +6,7 @@ import type {
   Skill,
   Status,
   Timing,
+  VideoSource,
 } from './content.schemas.js';
 import type { AnnotatedTiming } from './pinyin.js';
 
@@ -21,10 +22,11 @@ export interface Lesson {
   durationMin: number;
   status: Status;
   /** Media keys, resolved against MEDIA_BASE_URL. */
-  video: string;
+  video?: string;
+  source?: VideoSource;
   poster?: string;
   performers: string[];
-  rights: PieceFile['rights'];
+  rights: Rights;
   /** Teaching notes rendered from the Markdown body (raw HTML disabled). */
   bodyHtml: string;
   /** Absent when the lesson has no timing.yaml. Its lines come with the readings of their characters. */

@@ -9,6 +9,12 @@ export class AppController {
   @Get()
   @Render('pages/home')
   home() {
-    return { courses: this.content.listCourses() };
+    const courses = this.content.listCourses();
+    return {
+      courses,
+      watchLessons: courses.flatMap((course) =>
+        course.lessons.filter((lesson) => lesson.source),
+      ),
+    };
   }
 }

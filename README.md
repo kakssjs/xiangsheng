@@ -1,8 +1,10 @@
 # 津门相声学堂 · Tianjin Crosstalk Academy
 
-**[打开在线展示](https://kakssjs.github.io/xiangsheng/)**：课程、拼音注释、词典与练习工具。示范视频为技术占位素材；站内搜索需要运行服务端。展示使用现有页面与交互代码，不是另一套网站。
+**[打开在线展示](https://kakssjs.github.io/xiangsheng/)**：新增三节真人视频观摩课，采用B站创作者讲解和央视网两版《报菜名》，配独立观摩问题、练习与自检。视频在原平台播放，不转载；旧无声样例只供播放器技术演示。站内搜索需要运行服务端。
 
 GitHub Pages 由 `.github/workflows/pages.yml` 在 `main` 更新后发布。手动构建：`npm run build`、`npm run media:sample`、`npm run build:pages`；产物为 `pages-dist/`。视频只进入部署产物，不提交到 Git。
+
+观摩课仍使用 `content/courses/.../lesson.md`：以 `source` 记录来源平台、规范原片链接、标题、发布者与核对日期，声明 `rights.video: linked`；只提供独立观摩与练习文字，不要求或宣称拥有原片转载许可。B站使用原站播放器并提供直链，央视网打开官方原页。外部观摩课不得附加旧视频的 `timing.yaml`，本地示范视频仍执行原有权限校验。原片可能受登录、试看、地区或平台可用性限制，本次未取得逐字字幕或教师逐秒审定，不提供虚构时间戳。
 
 > 通过示范教学学习天津相声：看示范、慢放、循环、模仿、练习，再去现场听。
 >

@@ -2,10 +2,20 @@
 {% block content %}
 <section class="py-6">
   <h1 class="font-serif text-3xl font-bold sm:text-4xl">学天津相声，从看懂一段示范开始</h1>
-  <p class="mt-3 max-w-2xl text-lg text-ink-soft">看示范、慢放、循环、模仿、练习：把“说学逗唱”拆开来学，再去茶馆听现场。</p>
+  <p class="mt-3 max-w-2xl text-lg text-ink-soft">看真人讲解与演出，带着问题听，暂停模仿，再用词典与练习工具巩固：先说清楚，再学节奏与捧逗。</p>
   <p class="mt-6">
-    <a href="/learn" class="inline-block rounded bg-vermilion px-5 py-2.5 font-medium text-white no-underline hover:bg-vermilion-deep hover:text-white">开始学习</a>
+    <a href="/learn/shuo-basics/raokouling-rumen" class="inline-block rounded bg-vermilion px-5 py-2.5 font-medium text-white no-underline hover:bg-vermilion-deep hover:text-white">从真人视频开始学习</a>
   </p>
+</section>
+
+<section class="mt-8 rounded-lg border border-ink/10 bg-white/60 p-4" aria-labelledby="watch-heading">
+  <h2 id="watch-heading" class="font-serif text-2xl font-bold">三节观摩课，有声音，也有练法</h2>
+  <ol class="mt-4 space-y-3">
+    {% for lesson in watchLessons %}
+    <li><a href="/learn/{{ lesson.courseSlug }}/{{ lesson.slug }}">{{ lesson.title }}</a><p class="text-sm text-ink-soft">{{ lesson.source.publisher }} · 观摩与练习约 {{ lesson.durationMin }} 分钟</p></li>
+    {% endfor %}
+  </ol>
+  <p class="mt-4 text-sm text-ink-soft">视频由原平台播放；本站提供独立的观摩问题、练习步骤与自检，不代表演员在本站授课。内嵌受限时可直接打开原站。</p>
 </section>
 
 <section class="mt-8" aria-labelledby="courses-heading">

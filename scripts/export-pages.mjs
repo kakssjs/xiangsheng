@@ -49,7 +49,7 @@ const pending = new Set([
 const visited = new Set();
 const assets = new Set();
 const notice =
-  'GitHub 展示版：示范视频为技术占位素材，非真人教学录像。课程与练习可体验；站内搜索需要运行服务端。';
+  'GitHub 展示版：真人观摩课通过B站或央视网原站播放。站内搜索需要运行服务端；旧播放器样例仍为无声技术素材。';
 
 try {
   for (const route of pending) {

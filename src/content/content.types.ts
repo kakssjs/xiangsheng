@@ -1,4 +1,11 @@
-import type { Rights, Skill, Status, Timing } from './content.schemas.js';
+import type {
+  PieceFile,
+  PieceForm,
+  PieceType,
+  Skill,
+  Status,
+  Timing,
+} from './content.schemas.js';
 
 export interface Lesson {
   slug: string;
@@ -15,7 +22,7 @@ export interface Lesson {
   video: string;
   poster?: string;
   performers: string[];
-  rights: Rights;
+  rights: PieceFile['rights'];
   /** Teaching notes rendered from the Markdown body (raw HTML disabled). */
   bodyHtml: string;
   /** Absent when the lesson has no timing.yaml. */
@@ -31,4 +38,22 @@ export interface Course {
   status: Status;
   summary: string;
   lessons: Lesson[];
+}
+
+/** A piece to practise (content/pieces/<slug>.yaml) with the timing of its source lesson. */
+export interface Piece {
+  slug: string;
+  title: string;
+  titleEn?: string;
+  type: PieceType;
+  form: PieceForm;
+  /** Traditional, or the attributed author. */
+  origin: string;
+  status: Status;
+  /** The recitation, one breath group per entry. */
+  text: string[];
+  /** The lesson whose demo gives the pace and the breath marks, and which of its lines this piece is. */
+  source: PieceFile['source'];
+  rights: PieceFile['rights'];
+  timing: Timing;
 }

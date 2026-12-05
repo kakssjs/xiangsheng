@@ -9,7 +9,7 @@ import {
 import { ConfigService } from '@nestjs/config';
 import type { Env } from '../config/env.schema.js';
 import { formatIssues, loadContent } from './content-loader.js';
-import type { Course, Lesson } from './content.types.js';
+import type { Course, Lesson, Piece } from './content.types.js';
 
 /**
  * Holds the validated content from content/ in memory.
@@ -24,6 +24,7 @@ export class ContentService implements OnModuleInit, OnModuleDestroy {
   private readonly includeDrafts: boolean;
   private readonly reloadOnChange: boolean;
   private courses: Course[] = [];
+  private pieces: Piece[] = [];
   private watcher?: FSWatcher;
   private reloadTimer?: NodeJS.Timeout;
 
@@ -34,15 +35,16 @@ export class ContentService implements OnModuleInit, OnModuleDestroy {
   }
 
   async onModuleInit(): Promise<void> {
-    const { courses, issues } = await loadContent(this.contentDir);
+    const { courses, pieces, issues } = await loadContent(this.contentDir);
     if (issues.length > 0) {
       throw new Error(
         `Content has ${issues.length} problem(s) (see "npm run content:validate"):\n${formatIssues(issues)}`,
       );
     }
     this.courses = courses;
+    this.pieces = pieces;
     this.logger.log(
-      `Loaded ${courses.length} course(s) from ${this.contentDir}`,
+      `Loaded ${courses.length} course(s) and ${pieces.length} piece(s) from ${this.contentDir}`,
     );
     if (this.reloadOnChange) this.watchForChanges();
   }
@@ -74,6 +76,14 @@ export class ContentService implements OnModuleInit, OnModuleDestroy {
     return course && lesson ? { course, lesson } : undefined;
   }
 
+  listPieces(): Piece[] {
+    return this.pieces.filter((piece) => this.isVisible(piece));
+  }
+
+  getPiece(slug: string): Piece | undefined {
+    return this.listPieces().find((piece) => piece.slug === slug);
+  }
+
   private isVisible(item: Pick<Course, 'status'>): boolean {
     return this.includeDrafts || item.status === 'published';
   }
@@ -87,7 +97,7 @@ export class ContentService implements OnModuleInit, OnModuleDestroy {
 
   private async reload(): Promise<void> {
     try {
-      const { courses, issues } = await loadContent(this.contentDir);
+      const { courses, pieces, issues } = await loadContent(this.contentDir);
       if (issues.length > 0) {
         this.logger.error(
           `Content not reloaded; fix these problems first:\n${formatIssues(issues)}`,
@@ -95,6 +105,7 @@ export class ContentService implements OnModuleInit, OnModuleDestroy {
         return;
       }
       this.courses = courses;
+      this.pieces = pieces;
       this.logger.log('Content reloaded');
     } catch (error) {
       this.logger.error(

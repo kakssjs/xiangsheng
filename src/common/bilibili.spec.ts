@@ -13,7 +13,7 @@ const okResponse = (body: unknown) =>
 function clientWith(body: unknown) {
   const calls: { url: string; init?: RequestInit }[] = [];
   const fetchImpl = vi.fn(async (url: RequestInfo | URL, init?: RequestInit) => {
-    calls.push({ url: String(url), init });
+    calls.push({ url: url instanceof Request ? url.url : url.toString(), init });
     return okResponse(body);
   });
   return { client: new BilibiliApiClient({ fetchImpl }), calls };
@@ -30,6 +30,10 @@ const viewOk = {
 };
 
 describe('BilibiliApiClient.getVideo', () => {
+  it('does not misreport platform rejection as a missing video', async () => {
+    const { client } = clientWith({ code: -412, message: 'request blocked' });
+    await expect(client.getVideo('BV1EP4y1G7mK')).rejects.toThrow('code -412');
+  });
   it('maps a found video to title, owner and duration', async () => {
     const { client } = clientWith(viewOk);
     const video = await client.getVideo('BV1xT4y1E7ha');

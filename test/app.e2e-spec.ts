@@ -57,6 +57,11 @@ describe('Site (e2e)', () => {
       "default-src 'self'",
     );
   });
+  it('rejects repeated and oversized search parameters without a server crash', async () => {
+    await browse('/search?q=a&q=b').expect(400);
+    await browse('/search?q=' + 'a'.repeat(201)).expect(400);
+    await browse('/search?q=baofu').expect(200);
+  });
 
   it('lists the lessons of a course', async () => {
     const response = await browse('/learn/shuo-basics').expect(200);

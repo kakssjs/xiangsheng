@@ -169,6 +169,26 @@
   {{ lesson.bodyHtml | raw }}
 </article>
 
+{% if lesson.status != 'draft' %}
+<section data-island="learning-progress" data-lesson-key="{{ course.slug }}/{{ lesson.slug }}"
+  data-complete-label="已练习，标记完成" data-undo-label="撤销完成标记"
+  data-done-message="已记录本课练习完成。可以继续下一课，或去练习区巩固。"
+  data-pending-message="看完视频后，请先完成上面的练习和自检，再标记完成。"
+  data-storage-error="当前浏览器无法保存记录，请检查隐私或存储设置。"
+  class="mt-8 rounded-lg border border-jade/30 bg-jade/5 p-5" aria-label="学习进度">
+  <h2 class="font-serif text-xl font-bold">这一课，练过了吗？</h2>
+  <p data-progress-status aria-live="polite" class="mt-2 text-sm text-ink-soft"></p>
+  <button data-complete type="button" hidden aria-pressed="false" class="mt-4 rounded bg-jade px-4 py-2 text-white">已练习，标记完成</button>
+  <p class="mt-2 text-xs text-ink-soft">记录仅保存在当前浏览器，清除网站数据会移除记录。</p>
+  <nav aria-label="继续学习" class="mt-4 flex flex-wrap gap-4 text-sm">
+    {% if previousLesson %}<a href="/learn/{{ course.slug }}/{{ previousLesson.slug }}">上一课：{{ previousLesson.title }}</a>{% endif %}
+    {% if nextLesson %}<a href="/learn/{{ course.slug }}/{{ nextLesson.slug }}">下一课：{{ nextLesson.title }}</a>{% endif %}
+    <a href="/practice">去练习区巩固 →</a>
+    <a href="/learn/{{ course.slug }}">返回课程目录</a>
+  </nav>
+</section>
+{% endif %}
+
 <footer class="mt-10 border-t border-ink/10 pt-4 text-sm text-ink-soft">
   {% if lesson.source %}观摩与练习文字{% else %}台本{% endif %}：{{ lesson.rights.script | label: 'script' }} · 视频：{{ lesson.rights.video | label: 'video' }}
 </footer>

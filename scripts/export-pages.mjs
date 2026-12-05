@@ -48,11 +48,12 @@ const pending = new Set([
   '/about',
   '/about/rights',
   '/search',
+  '/404.html',
 ]);
 const visited = new Set();
 const assets = new Set();
 const notice =
-  'GitHub 展示版：真人观摩课通过B站或央视网原站播放。站内搜索需要运行服务端；旧播放器样例仍为无声技术素材。';
+  'GitHub 展示版：B站视频支持站内播放，其他视频可打开原站。搜索与练习可直接使用；旧播放器样例为无声技术素材。';
 
 try {
   // Pages has no Node server: publish snapshots of the existing metadata API at build time.
@@ -76,8 +77,8 @@ try {
   }
   for (const route of pending) {
     if (visited.has(route)) continue;
-    const response = await fetch(`${origin}${route}`);
-    assert.equal(response.status, 200, `Cannot export ${route}`);
+    const response = await fetch(`${origin}${route}`, { headers: { Accept: 'text/html' } });
+    assert.equal(response.status, route === '/404.html' ? 404 : 200, `Cannot export ${route}`);
     const dom = new JSDOM(await response.text());
     const document = dom.window.document;
     assert.ok(document.querySelector('main'), `${route} must be an HTML page`);
@@ -112,16 +113,9 @@ try {
     description.textContent = notice;
     note.append(summary, description);
     document.querySelector('body > footer')?.append(note);
-    if (route === '/search') {
-      const hint = document.createElement('p');
-      hint.className = 'mt-4 text-sm text-ink-soft';
-      hint.textContent =
-        '展示版请通过课程目录、词典筛选和练习入口浏览内容。运行完整应用后可使用站内搜索。';
-      document.querySelector('form[role="search"]')?.replaceWith(hint);
-    }
-    const directory = join(output, route);
+    const directory = route === '/404.html' ? output : join(output, route);
     await mkdir(directory, { recursive: true });
-    await writeFile(join(directory, 'index.html'), dom.serialize());
+    await writeFile(join(directory, route === '/404.html' ? '404.html' : 'index.html'), dom.serialize());
     dom.window.close();
     visited.add(route);
   }
@@ -159,7 +153,7 @@ try {
   );
   await writeFile(
     join(output, 'sitemap.xml'),
-    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...visited].map((route) => `<url><loc>${site.origin}${base}${route === '/' ? '/' : `${route}/`}</loc></url>`).join('')}</urlset>\n`,
+    `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${[...visited].filter((route) => route !== '/404.html').map((route) => `<url><loc>${site.origin}${base}${route === '/' ? '/' : `${route}/`}</loc></url>`).join('')}</urlset>\n`,
   );
   process.stdout.write(
     `Exported ${visited.size} pages; verified ${assets.size} local assets and captions.\n`,

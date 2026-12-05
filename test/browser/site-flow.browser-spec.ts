@@ -1,0 +1,77 @@
+import { expect, test } from '@playwright/test';
+
+test('search supports direct queries, submissions and empty results', async ({
+  page,
+}) => {
+  await page.goto('/search?q=baofu');
+  const results = page.locator('[data-search-output]');
+  await expect(
+    results.getByRole('link', { name: '包袱', exact: true }),
+  ).toHaveAttribute('href', '/glossary#baofu');
+  await page.getByRole('searchbox').fill('不存在的关键词xyz');
+  await page.getByRole('button', { name: '搜索', exact: true }).click();
+  await expect(page.locator('[data-search-status]')).toHaveText(
+    '找到 0 条结果',
+  );
+  await expect(results.getByRole('link')).toHaveCount(0);
+  await page.getByRole('searchbox').fill('报菜名');
+  await page.getByRole('button', { name: '搜索', exact: true }).click();
+  await expect(results.getByRole('link').first()).toBeVisible();
+});
+
+test('lesson completion persists, appears in the course and can be undone', async ({
+  page,
+}) => {
+  await page.goto('/learn/shuo-basics/raokouling-rumen');
+  const lessonUrl = page.url();
+  const key = await page
+    .locator('[data-lesson-key]')
+    .getAttribute('data-lesson-key');
+  await page.locator('[data-complete]').click();
+  await expect(page.locator('[data-complete]')).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await page.reload();
+  await expect(page.locator('[data-complete]')).toHaveAttribute(
+    'aria-pressed',
+    'true',
+  );
+  await page.getByRole('link', { name: '返回课程目录', exact: true }).click();
+  await expect(page.locator(`[data-progress-key="${key}"]`)).toBeVisible();
+  await page.goto(lessonUrl);
+  await page.locator('[data-complete]').click();
+  await expect(page.locator('[data-complete]')).toHaveAttribute(
+    'aria-pressed',
+    'false',
+  );
+  await page
+    .getByRole('navigation', { name: '继续学习' })
+    .getByRole('link', { name: /^下一课/ })
+    .click();
+  await expect(page).toHaveURL(/\/baocaiming-tinglian$/);
+  await page
+    .getByRole('navigation', { name: '继续学习' })
+    .getByRole('link', { name: /^上一课/ })
+    .click();
+  await expect(page).toHaveURL(/\/raokouling-rumen$/);
+});
+
+test('blocked browser storage reports the failure without marking completion', async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Storage.prototype.setItem = () => {
+      throw new Error('blocked');
+    };
+  });
+  await page.goto('/learn/shuo-basics/raokouling-rumen');
+  await page.locator('[data-complete]').click();
+  await expect(page.locator('[data-progress-status]')).toContainText(
+    '无法保存记录',
+  );
+  await expect(page.locator('[data-complete]')).toHaveAttribute(
+    'aria-pressed',
+    'false',
+  );
+});

@@ -20,14 +20,6 @@ export class ExploreController {
     return { decades, total: entries.length };
   }
 
-  @Get('links')
-  @Render('pages/links')
-  links() {
-    // No embeds on the directory page: a link card always shows the official URL, so the
-    // learner lands on the platform itself and the CSP never needs frame-src here.
-    return { groups: this.content.listLinkGroups() };
-  }
-
   @Get('glossary')
   @Render('pages/glossary')
   glossary() {

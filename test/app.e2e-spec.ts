@@ -54,8 +54,24 @@ describe('Site (e2e)', () => {
       'src="/media/lessons/shuo-basics/baocaiming-sample.mp4"',
     );
     expect(response.text).toContain('data-start="9" data-end="14.5"');
-    expect(response.text).toContain('蒸羊羔、蒸熊掌、蒸鹿尾儿');
+    // Each character of a line is wrapped with its reading; drop the readings and the tags
+    // to compare the characters the learner sees.
+    expect(
+      response.text.replace(/<rt>[^<]*<\/rt>/g, '').replace(/<[^>]+>/g, ''),
+    ).toContain('蒸羊羔、蒸熊掌、蒸鹿尾儿');
     expect(response.text).toContain('<h2>本课目标</h2>');
+  });
+
+  it('annotates the script with pinyin and shows the notes of a line', async () => {
+    const response = await browse('/learn/shuo-basics/baocaiming').expect(200);
+    expect(response.text).toContain('<ruby>蒸<rt>zhēng</rt></ruby>');
+    // Erhua: one reading over both characters, with the author's reading where given.
+    expect(response.text).toContain('<ruby>尾儿<rt>yǐr</rt></ruby>');
+    expect(response.text).toContain('<ruby>肚儿<rt>dǔr</rt></ruby>');
+    expect(response.text).toContain('data-line-note');
+    // Punctuation is printed as it is, not annotated; each annotation is followed by
+    // a break opportunity (<wbr>, see script-ruby.ts).
+    expect(response.text).toContain('<rt>gāo</rt></ruby><wbr>、<ruby>蒸');
   });
 
   it('links timed captions from the video and serves them as WebVTT', async () => {

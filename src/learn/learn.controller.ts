@@ -47,6 +47,10 @@ export class LearnController {
       captionsUrl: found.lesson.timing
         ? `/learn/${courseSlug}/${lessonSlug}/captions.vtt`
         : undefined,
+      // The 注释 toggle is only offered when at least one line has a note to show.
+      hasNotes: (found.lesson.timing?.lines ?? []).some(
+        (line) => line.note !== undefined,
+      ),
     };
   }
 

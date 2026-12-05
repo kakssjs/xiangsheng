@@ -47,6 +47,8 @@ export function mount(root: HTMLElement): void {
     '[data-timeline-playhead]',
   );
   const stage = root.querySelector<HTMLElement>('[data-player-stage]');
+  const scriptToggles = root.querySelector<HTMLElement>('[data-script-toggles]');
+  const scriptList = root.querySelector<HTMLElement>('[data-script]');
 
   let loop: TimedSpan | null = null;
   let pointA: number | null = null;
@@ -299,6 +301,7 @@ export function mount(root: HTMLElement): void {
   layoutTimeline(track);
   markSpeed(video.playbackRate);
   controls.hidden = false;
+  mountScriptToggles(scriptToggles, scriptList);
   sync();
 
   // On the document, not on the player: the shortcuts should work wherever the learner
@@ -348,6 +351,64 @@ export function mount(root: HTMLElement): void {
     }
   };
   document.addEventListener('keydown', onKeydown);
+}
+
+/**
+ * The 拼音 and 注释 toggles over the script (template hidden; no JavaScript, no toggles).
+ * Each turns one attribute on the list on or off and the CSS does the rest; what the learner
+ * chose is remembered on this device. Without a list or toggles the page has nothing to do.
+ */
+export function mountScriptToggles(
+  toggles: HTMLElement | null,
+  list: HTMLElement | null,
+): void {
+  if (!toggles || !list) return;
+  toggles.hidden = false;
+  for (const button of toggles.querySelectorAll<HTMLButtonElement>(
+    '[data-script-toggle]',
+  )) {
+    const what = button.dataset.scriptToggle ?? '';
+    const attribute = `data-show-${what}`;
+    const apply = (on: boolean) => {
+      if (on) list.setAttribute(attribute, '');
+      else list.removeAttribute(attribute);
+      button.setAttribute('aria-pressed', String(on));
+    };
+    apply(readChoice(what));
+    button.addEventListener('click', () => {
+      const on = !list.hasAttribute(attribute);
+      apply(on);
+      writeChoice(what, on);
+    });
+  }
+}
+
+const CHOICES_KEY = 'xiangsheng.script-toggles';
+
+function readChoices(): Record<string, boolean> {
+  try {
+    return JSON.parse(localStorage.getItem(CHOICES_KEY) ?? '') as Record<
+      string,
+      boolean
+    >;
+  } catch {
+    return {};
+  }
+}
+
+function readChoice(what: string): boolean {
+  return readChoices()[what] === true;
+}
+
+function writeChoice(what: string, on: boolean): void {
+  try {
+    const choices = readChoices();
+    if (on) choices[what] = true;
+    else delete choices[what];
+    localStorage.setItem(CHOICES_KEY, JSON.stringify(choices));
+  } catch {
+    // Storage unavailable (private mode, in-app browsers): the choice just doesn't stick.
+  }
 }
 
 /** Positions the sections and beats of the timeline; templates carry no inline styles. */

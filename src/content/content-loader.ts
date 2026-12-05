@@ -15,6 +15,8 @@ import {
   type Timing,
 } from './content.schemas.js';
 import type { Course, GlossaryTerm, Lesson, Piece } from './content.types.js';
+import { dictionary } from './pinyin-pro-dictionary.js';
+import { toSyllables, type AnnotatedTiming } from './pinyin.js';
 
 export interface ContentIssue {
   /** Path relative to the content folder, with forward slashes. */
@@ -244,9 +246,19 @@ function pieceFitsLesson(
 async function loadTiming(
   file: string,
   report: Report,
-): Promise<Timing | undefined | null> {
+): Promise<AnnotatedTiming | undefined | null> {
   if (!(await exists(file))) return undefined;
-  return (await readYamlFile(file, timingFileSchema, report)) ?? null;
+  const timing = await readYamlFile(file, timingFileSchema, report);
+  if (!timing) return null;
+  // Pinyin is worked out here, once per load, so pages and the browser never need the
+  // dictionary (outline §7).
+  return {
+    ...timing,
+    lines: timing.lines.map((line) => ({
+      ...line,
+      syllables: toSyllables(line.text, dictionary, line.readings),
+    })),
+  };
 }
 
 async function loadGlossary(

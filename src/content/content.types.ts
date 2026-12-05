@@ -1,4 +1,4 @@
-﻿import type {
+import type {
   PieceFile,
   PieceForm,
   PieceType,
@@ -7,6 +7,7 @@
   Status,
   Timing,
 } from './content.schemas.js';
+import type { AnnotatedTiming } from './pinyin.js';
 
 export interface Lesson {
   slug: string;
@@ -26,8 +27,8 @@ export interface Lesson {
   rights: PieceFile['rights'];
   /** Teaching notes rendered from the Markdown body (raw HTML disabled). */
   bodyHtml: string;
-  /** Absent when the lesson has no timing.yaml. */
-  timing?: Timing;
+  /** Absent when the lesson has no timing.yaml. Its lines come with the readings of their characters. */
+  timing?: AnnotatedTiming;
 }
 
 export interface Course {

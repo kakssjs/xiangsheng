@@ -68,6 +68,32 @@ describe('Site (e2e)', () => {
     expect(response.text).toContain('href="/learn/shuo-basics/baocaiming"');
   });
 
+  it('connects the expanded learning path and renders all nine new lessons', async () => {
+    const catalog = await browse('/learn').expect(200);
+    expect(catalog.text).toContain('3 门课，12 个正式课时');
+    for (const course of ['shuo-basics', 'pengdou-basics', 'stage-basics']) {
+      await browse(`/learn/${course}`).expect(200);
+      expect(catalog.text).toContain(`href="/learn/${course}"`);
+    }
+    for (const route of [
+      'shuo-basics/yaozi-qingchu',
+      'shuo-basics/tinglian-huanqi',
+      'shuo-basics/jiezou-zhongyin',
+      'pengdou-basics/tingdong-zaijie',
+      'pengdou-basics/pudian-yuqi',
+      'pengdou-basics/duihua-chuangzuo',
+      'stage-basics/renwu-yuqi',
+      'stage-basics/qunkou-lunci',
+      'stage-basics/zuopin-fupan',
+    ]) {
+      const page = await browse(`/learn/${route}`).expect(200);
+      expect(page.text).toContain('player.bilibili.com');
+      expect(page.text).toContain(`data-lesson-key="${route}"`);
+      expect(page.text).toContain('自检');
+      expect(page.text).not.toContain('无声画面仅用于测试播放器');
+    }
+  });
+
   it('serves the glossary page with terms, pinyin, bilingual definitions, and nav link', async () => {
     const response = await browse('/glossary').expect(200);
     expect(response.text).toContain('href="/glossary"');

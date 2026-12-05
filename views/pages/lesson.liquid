@@ -22,7 +22,14 @@
 <section class="mt-6 rounded-lg border border-ink/10 bg-white/60 p-4" aria-labelledby="source-heading">
   <h2 id="source-heading" class="font-serif text-xl font-bold">先看真人视频，再按下面的步骤练</h2>
   <p class="mt-2 text-sm">{{ lesson.source.title }}</p>
-  <p class="mt-1 text-sm text-ink-soft">发布者：{{ lesson.source.publisher }} · 来源页面核对于 {{ lesson.source.checked_at }}</p>
+  <p class="mt-1 text-sm text-ink-soft">发布者：{{ lesson.source.publisher }} · 来源页面核对日期：{{ lesson.source.checked_at }}</p>
+  {% if sourceVideo %}
+  <p data-source-metadata class="mt-2 text-sm text-ink-soft">B站视频信息：{{ sourceVideo.title }} · UP主：{{ sourceVideo.owner }} · 原片时长 {{ sourceVideo.duration | mmss }}</p>
+  {% elsif sourceLookup == 'unavailable' %}
+  <p data-source-metadata class="mt-2 text-sm text-ink-soft">暂时无法核对B站视频信息，请通过下方原站入口确认可播放状态。</p>
+  {% elsif sourceLookup == 'missing' %}
+  <p data-source-metadata class="mt-2 text-sm text-vermilion">B站暂未返回可用视频，请到原站检查原片是否仍公开。</p>
+  {% endif %}
   {% if embedUrl %}
   <iframe class="mt-4 aspect-video w-full rounded border-0" src="{{ embedUrl }}" title="{{ lesson.source.title }}：B站原站播放器" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
   <p class="mt-2 text-sm text-ink-soft">点击播放后开启音量。若播放器要求登录、无法加载或只能试看，请使用下方原站入口。</p>

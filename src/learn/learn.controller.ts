@@ -9,12 +9,16 @@ import {
 import { toWebVtt } from '../common/captions.js';
 import { SPEEDS, SKIP_SECONDS, sectionSpans } from '../common/player.js';
 import { PLAYER_MESSAGES } from '../common/player-text.js';
-import { bvidFromUrl } from '../common/bilibili.js';
+import { bvidFromUrl, type BilibiliVideo } from '../common/bilibili.js';
 import { ContentService } from '../content/content.service.js';
+import { BilibiliService } from '../links/bilibili.service.js';
 
 @Controller('learn')
 export class LearnController {
-  constructor(private readonly content: ContentService) {}
+  constructor(
+    private readonly content: ContentService,
+    private readonly bilibili: BilibiliService,
+  ) {}
 
   @Get()
   @Render('pages/learn')
@@ -39,19 +43,34 @@ export class LearnController {
 
   @Get(':course/:lesson')
   @Render('pages/lesson')
-  lesson(
+  async lesson(
     @Param('course') courseSlug: string,
     @Param('lesson') lessonSlug: string,
   ) {
     const found = this.content.getLesson(courseSlug, lessonSlug);
     if (!found) throw new NotFoundException();
+    const source = found.lesson.source;
+    const bvid =
+      source?.platform === 'bilibili' ? bvidFromUrl(source.url) : null;
+    let sourceVideo: BilibiliVideo | null = null;
+    let sourceLookup: 'available' | 'missing' | 'unavailable' | undefined;
+    if (bvid) {
+      try {
+        sourceVideo = await this.bilibili.getVideo(bvid);
+        sourceLookup = sourceVideo ? 'available' : 'missing';
+      } catch {
+        // Metadata failure must not remove the independently recorded source or player.
+        sourceLookup = 'unavailable';
+      }
+    }
     // The player island reads the speeds back from the rendered buttons.
     return {
       ...found,
-      embedUrl:
-        found.lesson.source?.platform === 'bilibili'
-          ? `https://player.bilibili.com/player.html?bvid=${bvidFromUrl(found.lesson.source.url)}&page=1&autoplay=0&muted=0&danmaku=0`
-          : undefined,
+      sourceVideo,
+      sourceLookup,
+      embedUrl: bvid
+        ? `https://player.bilibili.com/player.html?bvid=${bvid}&page=1&autoplay=0&muted=0&danmaku=0`
+        : undefined,
       speeds: SPEEDS,
       skipSeconds: SKIP_SECONDS,
       messages: PLAYER_MESSAGES,

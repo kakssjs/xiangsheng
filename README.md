@@ -4,6 +4,8 @@
 
 GitHub Pages 由 `.github/workflows/pages.yml` 在 `main` 更新后发布。手动构建：`npm run build`、`npm run media:sample`、`npm run build:pages`；产物为 `pages-dist/`。视频只进入部署产物，不提交到 Git。
 
+课程页复用已接入的 `BilibiliService` 获取原片标题、UP主与时长。GitHub Pages 在构建时调用同一服务并保存页面结果与 `/links/<group>/<index>.json` 快照；这不是实时后端。平台拒绝请求时会明确显示暂不可核验，保留原站播放器与链接。`/version.json` 记录本次发布的提交与生成时间，可核对线上是否为最新版本。
+
 观摩课仍使用 `content/courses/.../lesson.md`：以 `source` 记录来源平台、规范原片链接、标题、发布者与核对日期，声明 `rights.video: linked`；只提供独立观摩与练习文字，不要求或宣称拥有原片转载许可。B站使用原站播放器并提供直链，央视网打开官方原页。外部观摩课不得附加旧视频的 `timing.yaml`，本地示范视频仍执行原有权限校验。原片可能受登录、试看、地区或平台可用性限制，本次未取得逐字字幕或教师逐秒审定，不提供虚构时间戳。
 
 > 通过示范教学学习天津相声：看示范、慢放、循环、模仿、练习，再去现场听。

@@ -2,10 +2,13 @@ import 'reflect-metadata';
 import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { join, extname, resolve } from 'node:path';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { NestFactory } from '@nestjs/core';
 import { JSDOM } from 'jsdom';
 import { AppModule } from '../dist/app.module.js';
 import { configureApp } from '../dist/configure-app.js';
+import { ContentService } from '../dist/content/content.service.js';
+import { LinksController } from '../dist/links/links.controller.js';
 
 // Render the existing controllers and Liquid templates; do not maintain a second site.
 const site = new URL(
@@ -52,6 +55,25 @@ const notice =
   'GitHub 展示版：真人观摩课通过B站或央视网原站播放。站内搜索需要运行服务端；旧播放器样例仍为无声技术素材。';
 
 try {
+  // Pages has no Node server: publish snapshots of the existing metadata API at build time.
+  const generatedAt = new Date().toISOString();
+  const groups = app.get(ContentService).listLinkGroups();
+  const links = app.get(LinksController);
+  for (const [groupIndex, group] of groups.entries()) {
+    for (const [linkIndex, link] of group.links.entries()) {
+      if (link.platform !== 'bilibili') continue;
+      const metadata = await links.linkMetadata(
+        String(groupIndex),
+        String(linkIndex),
+      );
+      const directory = join(output, 'links', String(groupIndex));
+      await mkdir(directory, { recursive: true });
+      await writeFile(
+        join(directory, `${linkIndex}.json`),
+        JSON.stringify({ ...metadata, snapshot: true, generatedAt }, null, 2),
+      );
+    }
+  }
   for (const route of pending) {
     if (visited.has(route)) continue;
     const response = await fetch(`${origin}${route}`);
@@ -112,6 +134,19 @@ try {
     'The export must include the existing content pages',
   );
   await writeFile(join(output, '.nojekyll'), '');
+  await writeFile(
+    join(output, 'version.json'),
+    JSON.stringify(
+      {
+        commit: execFileSync('git', ['rev-parse', 'HEAD'], {
+          encoding: 'utf8',
+        }).trim(),
+        generatedAt,
+      },
+      null,
+      2,
+    ),
+  );
   await writeFile(
     join(output, 'robots.txt'),
     `User-agent: *\nDisallow:\nSitemap: ${site.href}sitemap.xml\n`,

@@ -52,7 +52,7 @@
   <ol class="mt-5 grid gap-4 sm:grid-cols-3">
     {% for lesson in watchLessons %}
     <li class="flex flex-col rounded-lg border border-ink/15 bg-white/60 p-5">
-      <div class="flex items-center justify-between border-b border-ink/10 pb-3"><span class="font-serif text-3xl text-vermilion/75">0{{ forloop.index }}</span><span class="rounded-full border border-ink/15 px-2 py-1 text-xs text-ink-soft">{% if lesson.source.platform == 'bilibili' %}B站讲解{% else %}央视演出{% endif %} · {{ lesson.durationMin }} 分钟</span></div>
+      <div class="flex items-center justify-between border-b border-ink/10 pb-3"><span class="font-serif text-3xl text-vermilion/75">{{ forloop.index }}</span><span class="rounded-full border border-ink/15 px-2 py-1 text-xs text-ink-soft">{% if lesson.source.platform == 'bilibili' %}B站观摩{% else %}央视演出{% endif %} · {{ lesson.durationMin }} 分钟</span></div>
       <h3 class="mt-4 grow font-serif text-lg leading-relaxed font-bold"><a href="/learn/{{ lesson.courseSlug }}/{{ lesson.slug }}" class="text-ink no-underline hover:text-vermilion">{{ lesson.title }}</a></h3>
       <p class="mt-3 text-xs leading-relaxed text-ink-soft">{{ lesson.source.publisher }}</p>
       <a href="/learn/{{ lesson.courseSlug }}/{{ lesson.slug }}" class="mt-5 text-sm font-medium">看原片，按步骤练 →</a>

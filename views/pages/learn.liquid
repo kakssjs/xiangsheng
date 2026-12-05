@@ -3,6 +3,15 @@
 {% block content %}
 <h1 class="font-serif text-3xl font-bold">课程</h1>
 <p class="mt-2 text-ink-soft">先看B站创作者讲解与央视真人演出，再按每课的观摩问题、练习步骤和自检完成训练。</p>
+<section class="mt-5 rounded-lg border border-jade/30 bg-jade/5 p-5" aria-labelledby="learning-path">
+  <h2 id="learning-path" class="font-serif text-xl font-bold">从开口到小作品：3 门课，12 个正式课时</h2>
+  <ol class="mt-3 space-y-2 text-sm leading-relaxed">
+    <li>① <a href="/learn/shuo-basics">说的基本功 · 6课</a>：听辨、清楚发音、停连换气、轻重快慢。</li>
+    <li>② <a href="/learn/pengdou-basics">捧逗与包袱入门 · 3课</a>：先听懂再接话，理解铺垫，写出一分钟原创对话。</li>
+    <li>③ <a href="/learn/stage-basics">人物与舞台表达 · 3课</a>：人物语气、多人轮次、排演与作品复盘。</li>
+  </ol>
+  <p class="mt-3 text-sm text-ink-soft">建议按顺序学，每次完成一课的练习和自检，再标记完成。原片是观摩材料，本站练习为独立编写，并非演员在本站授课；结课不等于专业考核。</p>
+</section>
 {% if courses.size > 0 %}
 <ul class="mt-6 grid gap-4 sm:grid-cols-2">
   {% for course in courses %}{% render 'partials/course-card', course: course %}{% endfor %}

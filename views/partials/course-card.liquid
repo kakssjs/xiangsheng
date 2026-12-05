@@ -5,7 +5,8 @@
   {% if course.titleEn %}<p lang="en" class="text-sm text-ink-soft">{{ course.titleEn }}</p>{% endif %}
   <p class="mt-2">{{ course.summary }}</p>
   <p class="mt-3 text-sm text-ink-soft">
-    {{ course.skill | label: 'skill' }} · 难度 {{ course.level }} · {{ course.lessons.size }} 课
+    {% assign publishedLessons = course.lessons | where: 'status', 'published' %}
+    {{ course.skill | label: 'skill' }} · 难度 {{ course.level }} · {{ publishedLessons.size }} 个正式课时
     {% if course.status == 'draft' %}· <span class="text-vermilion">草稿</span>{% endif %}
   </p>
 </li>

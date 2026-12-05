@@ -9,7 +9,13 @@ import {
 import { ConfigService } from '@nestjs/config';
 import type { Env } from '../config/env.schema.js';
 import { formatIssues, loadContent } from './content-loader.js';
-import type { Course, GlossaryTerm, Lesson, Piece } from './content.types.js';
+import type {
+  Course,
+  GlossaryTerm,
+  Lesson,
+  LinkGroup,
+  Piece,
+} from './content.types.js';
 
 /**
  * Holds the validated content from content/ in memory.
@@ -26,6 +32,7 @@ export class ContentService implements OnModuleInit, OnModuleDestroy {
   private courses: Course[] = [];
   private glossary: GlossaryTerm[] = [];
   private pieces: Piece[] = [];
+  private linkGroups: LinkGroup[] = [];
   private watcher?: FSWatcher;
   private reloadTimer?: NodeJS.Timeout;
 
@@ -36,7 +43,7 @@ export class ContentService implements OnModuleInit, OnModuleDestroy {
   }
 
   async onModuleInit(): Promise<void> {
-    const { courses, glossary, pieces, issues } = await loadContent(
+    const { courses, glossary, pieces, linkGroups, issues } = await loadContent(
       this.contentDir,
     );
     if (issues.length > 0) {
@@ -47,8 +54,9 @@ export class ContentService implements OnModuleInit, OnModuleDestroy {
     this.courses = courses;
     this.glossary = glossary;
     this.pieces = pieces;
+    this.linkGroups = linkGroups;
     this.logger.log(
-      `Loaded ${courses.length} course(s), ${glossary.length} glossary term(s) and ${pieces.length} piece(s) from ${this.contentDir}`,
+      `Loaded ${courses.length} course(s), ${glossary.length} glossary term(s), ${pieces.length} piece(s) and ${linkGroups.length} link group(s) from ${this.contentDir}`,
     );
     if (this.reloadOnChange) this.watchForChanges();
   }
@@ -92,6 +100,10 @@ export class ContentService implements OnModuleInit, OnModuleDestroy {
     return this.listPieces().find((piece) => piece.slug === slug);
   }
 
+  listLinkGroups(): LinkGroup[] {
+    return this.linkGroups;
+  }
+
   private isVisible(item: Pick<Course, 'status'>): boolean {
     return this.includeDrafts || item.status === 'published';
   }
@@ -105,9 +117,8 @@ export class ContentService implements OnModuleInit, OnModuleDestroy {
 
   private async reload(): Promise<void> {
     try {
-      const { courses, glossary, pieces, issues } = await loadContent(
-        this.contentDir,
-      );
+      const { courses, glossary, pieces, linkGroups, issues } =
+        await loadContent(this.contentDir);
       if (issues.length > 0) {
         this.logger.error(
           `Content not reloaded; fix these problems first:\n${formatIssues(issues)}`,
@@ -117,6 +128,7 @@ export class ContentService implements OnModuleInit, OnModuleDestroy {
       this.courses = courses;
       this.glossary = glossary;
       this.pieces = pieces;
+      this.linkGroups = linkGroups;
       this.logger.log('Content reloaded');
     } catch (error) {
       this.logger.error(

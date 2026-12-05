@@ -130,6 +130,17 @@ describe('Site (e2e)', () => {
       .expect('Content-Type', /json/);
   });
 
+  it('serves the links directory with curated groups and platform names', async () => {
+    const response = await browse('/links').expect(200);
+    expect(response.text).toContain('官方账号与经典演出');
+    expect(response.text).toContain('href="https://www.youtube.com/@yunqushe"');
+    expect(response.text).toContain('YouTube ·');
+    expect(response.text).toContain('账号');
+    expect(response.text).toContain('确认于 2026-12-05');
+    // The nav carries the directory entry.
+    expect(response.text).toContain('href="/links"');
+  });
+
   it('reports health', async () => {
     const response = await request(app.getHttpServer())
       .get('/healthz')

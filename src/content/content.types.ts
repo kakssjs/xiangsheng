@@ -73,3 +73,28 @@ export interface GlossaryTerm {
   /** Lesson references in "course-slug/lesson-slug" form. */
   relatedLessons: string[];
 }
+
+/** A curated link to an official upload or account (outline §13), as the pages see it. */
+export interface Link {
+  title: string;
+  url: string;
+  /** Key in the platform registry (src/common/platforms.ts). */
+  platform: string;
+  platformName: string;
+  type: 'video' | 'audio' | 'live' | 'account' | 'article';
+  performers: string[];
+  pieces: string[];
+  language: 'zh' | 'en';
+  /** True only when both the entry and the platform registry allow an official embed. */
+  embeddable: boolean;
+  /** YYYY-MM-DD: when the URL was last confirmed to work. */
+  checkedAt: string;
+  note?: string;
+}
+
+/** One group of curated links, from content/links/<group>.yaml. */
+export interface LinkGroup {
+  title: string;
+  description?: string;
+  links: Link[];
+}

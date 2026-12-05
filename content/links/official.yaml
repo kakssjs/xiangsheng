@@ -1,0 +1,25 @@
+# Curated links to official sources (outline §13). One group per file, rendered as its
+# own section on /links. Rules: official accounts and uploads only; no download links;
+# no re-hosting; each link carries the date its URL was last confirmed to work.
+# `embeddable` mirrors what the platform registry allows; the page shows a link card
+# either way, and an official embed only for platforms the registry marks embeddable.
+title: 官方账号与经典演出
+description: 剧团、茶馆与演员的官方频道，以及经典演出的官方上传。全部链接指向官方来源，本站不转载、不搬运。
+links:
+  - title: 德云社官方频道
+    url: https://www.youtube.com/@yunqushe
+    platform: youtube
+    type: account
+    language: zh
+    embeddable: true
+    checked_at: 2026-12-05
+    note: YouTube 在中国大陆无法直接访问，请使用页面上的直链或自行搜索镜像渠道。
+  - title: 《报菜名》经典录像（网络公开资源）
+    url: https://www.bilibili.com/video/BV1xT4y1E7ha
+    platform: bilibili
+    type: video
+    pieces: [baocaiming]
+    language: zh
+    embeddable: true
+    checked_at: 2026-12-05
+    note: 示例条目：发布前须由老师核对来源是否官方，未经确认的资源不会出现在正式页面。

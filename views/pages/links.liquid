@@ -1,0 +1,41 @@
+{% layout 'layouts/base' %}
+{% block title %}外链目录 · 津门相声学堂{% endblock %}
+{% block content %}
+<header class="mt-3">
+  <h1 class="font-serif text-3xl font-bold">外链目录</h1>
+  <p class="mt-2 max-w-2xl text-sm text-ink-soft">
+    剧团、茶馆与演员的官方频道，以及经典演出的官方上传。只收录官方来源，本站不转载、不搬运、不提供下载；每条链接都标注最近一次确认可用的日期。
+  </p>
+</header>
+
+{% for group in groups %}
+<section class="mt-8" aria-labelledby="group-{{ forloop.index }}">
+  <h2 id="group-{{ forloop.index }}" class="font-serif text-xl font-bold">{{ group.title }}</h2>
+  {% if group.description %}<p class="mt-1 text-sm text-ink-soft">{{ group.description }}</p>{% endif %}
+  <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+    {% for link in group.links %}
+    <li class="rounded-lg border border-ink/10 bg-white/60 p-3">
+      <a href="{{ link.url }}" rel="noopener" target="_blank" class="font-medium text-vermilion hover:underline">{{ link.title }}</a>
+      <p class="mt-1 text-xs text-ink-soft">
+        {{ link.platformName }} ·
+        {%- assign typeLabel = '' -%}
+        {%- case link.type -%}
+          {%- when 'video' -%}{%- assign typeLabel = '视频' -%}
+          {%- when 'audio' -%}{%- assign typeLabel = '音频' -%}
+          {%- when 'live' -%}{%- assign typeLabel = '直播' -%}
+          {%- when 'account' -%}{%- assign typeLabel = '账号' -%}
+          {%- else -%}{%- assign typeLabel = '文章' -%}
+        {%- endcase -%}
+        {{ typeLabel }} · 确认于 {{ link.checkedAt }}
+      </p>
+      {% if link.note %}<p class="mt-1 text-xs leading-relaxed text-ink-soft">{{ link.note }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+
+<footer class="mt-10 border-t border-ink/10 pt-4 text-sm text-ink-soft">
+  发现链接失效？本站每周核查所有链接（Phase 2），也可通过 contact 页面反馈。
+</footer>
+{% endblock %}

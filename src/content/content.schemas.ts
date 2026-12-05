@@ -286,3 +286,63 @@ export const glossaryFileSchema = z
       seen.add(entry.slug);
     });
   });
+
+/** A curated link to an official upload or account on an external platform (outline §13). */
+export const linkTypeSchema = z.enum(['video', 'audio', 'live', 'account', 'article']);
+
+/** One entry in content/links/<group>.yaml */
+export const linkEntrySchema = z.strictObject({
+  title: z.string().min(1).max(120),
+  url: z.url(),
+  platform: z.string().min(1),
+  type: linkTypeSchema,
+  /** Performers of the upload, as slugs in content/performers (checked by the loader). */
+  performers: z.array(z.string().min(1)).default([]),
+  /** Pieces the upload shows, as piece slugs in content/pieces (checked by the loader). */
+  pieces: z.array(slugSchema).default([]),
+  language: z.enum(['zh', 'en']).default('zh'),
+  /** Only true when the platform registry says the platform's official player is embeddable. */
+  embeddable: z.boolean().default(false),
+  /** When the URL was last confirmed to work (YYYY-MM-DD); the weekly checker updates it (P2). */
+  checked_at: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, 'must be a YYYY-MM-DD date'),
+  note: z.string().min(1).max(300).optional(),
+});
+
+/** content/links/<group>.yaml: one curated group, rendered as its own section. */
+export const linkGroupSchema = z.strictObject({
+  title: z.string().min(1).max(60),
+  description: z.string().min(1).max(300).optional(),
+  links: z.array(linkEntrySchema).min(1),
+});
+
+/** One entry in content/history/timeline.yaml (outline §9): a dated fact with its sources. */
+export const timelineEntrySchema = z.strictObject({
+  /** Sortable date: YYYY for a year, YYYY-MM or YYYY-MM-DD for a finer date. */
+  date: z.string().regex(/^\d{4}(-\d{2})?(-\d{2})?$/, 'must be YYYY, YYYY-MM or YYYY-MM-DD'),
+  title: z.string().min(1).max(120),
+  description: z.string().min(1).max(600),
+  /** Where the fact comes from; every timeline entry cites at least one source (§9, §15). */
+  sources: z.array(z.url()).min(1),
+});
+
+/** content/history/timeline.yaml */
+export const timelineFileSchema = z
+  .strictObject({
+    entries: z.array(timelineEntrySchema).min(1),
+  })
+  .superRefine((file, ctx) => {
+    const seen = new Set<string>();
+    file.entries.forEach((entry, index) => {
+      const key = `${entry.date}|${entry.title}`;
+      if (seen.has(key)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['entries', index],
+          message: `duplicate timeline entry "${entry.title}" (${entry.date})`,
+        });
+      }
+      seen.add(key);
+    });
+  });

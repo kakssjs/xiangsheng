@@ -130,10 +130,55 @@ describe('Site (e2e)', () => {
       .expect('Content-Type', /json/);
   });
 
+  it('serves the links directory with curated groups and platform names', async () => {
+    const response = await browse('/links').expect(200);
+    expect(response.text).toContain('官方账号与经典演出');
+    expect(response.text).toContain('href="https://www.youtube.com/@yunqushe"');
+    expect(response.text).toContain('YouTube ·');
+    expect(response.text).toContain('账号');
+    expect(response.text).toContain('确认于 2026-12-05');
+    // The nav carries the directory entry.
+    expect(response.text).toContain('href="/links"');
+  });
+
+  it('serves the history timeline grouped by decade with cited sources', async () => {
+    const response = await browse('/explore/history').expect(200);
+    expect(response.text).toContain('天津相声历史');
+    expect(response.text).toContain('1900s');
+    expect(response.text).toContain('相声传入天津');
+    // Every fact cites its source (outline §9).
+    expect(response.text).toContain('https://www.tj.gov.cn/tj/tjwh/');
+  });
+
   it('reports health', async () => {
     const response = await request(app.getHttpServer())
       .get('/healthz')
       .expect(200);
     expect(response.body).toMatchObject({ status: 'ok' });
+  });
+
+  it('serves a sitemap built from the content index, without draft-only pages', async () => {
+    const response = await request(app.getHttpServer())
+      .get('/sitemap.xml')
+      .expect(200)
+      .expect('Content-Type', /xml/);
+    expect(response.text).toContain('<loc>http://localhost:3000/learn</loc>');
+    expect(response.text).toContain(
+      '<loc>http://localhost:3000/learn/shuo-basics/baocaiming</loc>',
+    );
+    expect(response.text).toContain(
+      '<loc>http://localhost:3000/practice/guankou/baocaiming</loc>',
+    );
+    expect(response.text).toContain(
+      '<loc>http://localhost:3000/glossary</loc>',
+    );
+  });
+
+  it('points robots.txt at the sitemap', async () => {
+    const response = await request(app.getHttpServer())
+      .get('/robots.txt')
+      .expect(200)
+      .expect('Content-Type', /text\/plain/);
+    expect(response.text).toContain('Sitemap: http://localhost:3000/sitemap.xml');
   });
 });

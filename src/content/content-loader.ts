@@ -4,6 +4,7 @@ import MarkdownIt from 'markdown-it';
 import { parse as parseYaml } from 'yaml';
 import type { ZodType } from 'zod';
 import { pinyinInitial } from '../common/glossary.js';
+import { platformByKey } from '../common/platforms.js';
 import {
   courseFileSchema,
   glossaryFileSchema,
@@ -11,10 +12,20 @@ import {
   pieceFileSchema,
   slugSchema,
   timingFileSchema,
+  linkGroupSchema,
+  timelineFileSchema,
   type PieceFile,
   type Timing,
 } from './content.schemas.js';
-import type { Course, GlossaryTerm, Lesson, Piece } from './content.types.js';
+import type {
+  Course,
+  GlossaryTerm,
+  Lesson,
+  Link,
+  LinkGroup,
+  Piece,
+  TimelineEntry,
+} from './content.types.js';
 import { dictionary } from './pinyin-pro-dictionary.js';
 import { toSyllables, type AnnotatedTiming } from './pinyin.js';
 
@@ -28,6 +39,8 @@ export interface LoadedContent {
   courses: Course[];
   glossary: GlossaryTerm[];
   pieces: Piece[];
+  linkGroups: LinkGroup[];
+  timeline: TimelineEntry[];
   issues: ContentIssue[];
 }
 
@@ -94,7 +107,17 @@ export async function loadContent(contentDir: string): Promise<LoadedContent> {
     report,
   );
   const pieces = await loadPieces(join(contentDir, 'pieces'), courses, report);
-  return { courses, glossary, pieces, issues };
+  const linkGroups = await loadLinkGroups(
+    join(contentDir, 'links'),
+    performers,
+    new Set(pieces.map((piece) => piece.slug)),
+    report,
+  );
+  const timeline = await loadTimeline(
+    join(contentDir, 'history', 'timeline.yaml'),
+    report,
+  );
+  return { courses, glossary, pieces, linkGroups, timeline, issues };
 }
 
 export function formatIssues(issues: readonly ContentIssue[]): string {
@@ -297,6 +320,114 @@ async function loadGlossary(
       a.initial.localeCompare(b.initial, 'en') ||
       a.pinyin.localeCompare(b.pinyin, 'en'),
   );
+}
+
+  async function loadLinkGroups(
+  dir: string,
+  performers: ReadonlySet<string>,
+  pieceSlugs: ReadonlySet<string>,
+  report: Report,
+): Promise<LinkGroup[]> {
+  const groups: LinkGroup[] = [];
+  for (const name of await listEntries(dir, 'file')) {
+    const file = join(dir, name);
+    const data = await readYamlFile(file, linkGroupSchema, report);
+    if (!data) continue;
+    const seen = new Map<string, number>();
+    const links: Link[] = [];
+    for (const entry of data.links) {
+      const seenAt = seen.get(entry.url);
+      if (seenAt !== undefined) {
+        report(
+          file,
+          `links.${seenAt}: the same URL already appears in links.${links.length}`,
+        );
+      }
+      seen.set(entry.url, links.length);
+
+      const platform = platformByKey(entry.platform);
+      if (!platform) {
+        report(
+          file,
+          `links.${links.length}.platform: "${entry.platform}" is not in the platform registry (src/common/platforms.ts)`,
+        );
+      } else if (!platform.urlPattern.test(entry.url)) {
+        report(
+          file,
+          `links.${links.length}.url: does not look like a ${platform.name} URL`,
+        );
+      } else if (entry.embeddable && !platform.embeddable) {
+        report(
+          file,
+          `links.${links.length}.embeddable: ${platform.name} does not offer an official embed yet`,
+        );
+      }
+      for (const performer of entry.performers) {
+        if (!performers.has(performer)) {
+          report(
+            file,
+            `links.${links.length}.performers: there is no content/performers/${performer}.md`,
+          );
+        }
+      }
+      for (const piece of entry.pieces) {
+        if (!pieceSlugs.has(piece)) {
+          report(file, `links.${links.length}.pieces: there is no piece "${piece}"`);
+        }
+      }
+      links.push({
+        title: entry.title,
+        url: entry.url,
+        platform: entry.platform,
+        platformName: platform?.name ?? entry.platform,
+        type: entry.type,
+        performers: entry.performers,
+        pieces: entry.pieces,
+        language: entry.language,
+        embeddable:
+          entry.embeddable && (platform?.embeddable ?? false),
+        checkedAt: entry.checked_at,
+        note: entry.note,
+      });
+    }
+    groups.push({
+      title: data.title,
+      description: data.description,
+      links,
+    });
+  }
+  return groups;
+}
+
+/**
+ * Like readYamlFile, but a missing file is fine: links and the timeline are optional
+ * content, and a repository without them is valid (an empty directory view).
+ */
+async function readOptionalYamlFile<T>(
+  file: string,
+  schema: ZodType<T>,
+  report: Report,
+): Promise<T | undefined> {
+  if (!(await exists(file))) return undefined;
+  return readYamlFile(file, schema, report);
+}
+
+/** Sorts timeline entries by date, keeping the loader's validation order for duplicates. */
+async function loadTimeline(
+  file: string,
+  report: Report,
+): Promise<TimelineEntry[]> {
+  const data = await readOptionalYamlFile(file, timelineFileSchema, report);
+  if (!data) return [];
+  return data.entries
+    .map((entry) => ({
+      date: entry.date,
+      year: Number(entry.date.slice(0, 4)),
+      title: entry.title,
+      description: entry.description,
+      sources: entry.sources,
+    }))
+    .sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title, 'zh'));
 }
 
 async function readYamlFile<T>(

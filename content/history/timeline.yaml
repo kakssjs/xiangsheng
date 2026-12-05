@@ -1,0 +1,42 @@
+# The Tianjin crosstalk timeline (outline §6, /explore/history). Every entry cites at
+# least one source (outline §9: "every fact on history and performer pages has a
+# source"); entries are sorted by date by the loader. Dates are YYYY, YYYY-MM or
+# YYYY-MM-DD; the year view groups them by decade. Sample entries for the scaffold —
+# a historian or teacher must review the facts and sources before publication.
+entries:
+  - date: "1900"
+    title: 相声传入天津
+    description: >-
+      二十世纪初，相声艺人随漕运和商路进入天津，在北市、三不管一带撂地演出，天津逐渐成为与北京并列的相声重镇。
+    sources:
+      - https://www.tj.gov.cn/tj/tjwh/
+  - date: "1920"
+    title: 茶园相声兴起
+    description: >-
+      茶园（茶馆）成为天津相声的主要演出场所，观众边喝茶边听活，要求演员的活“瓷实”，催生了“天津观众不好糊弄”的传统。
+    sources:
+      - https://www.tj.gov.cn/tj/tjwh/
+  - date: "1950"
+    title: 相声改进与说新唱新
+    description: >-
+      新中国成立后，相声界进行改进工作，剔除旧段子里低俗内容，创作歌颂型与建设题材的新段子，天津的曲艺团建制渐成。
+    sources:
+      - https://www.tj.gov.cn/tj/tjwh/
+  - date: "1979"
+    title: 传统段子恢复上演
+    description: >-
+      改革开放后传统段子恢复上演，《报菜名》《八扇屏》等经典活重新与观众见面，老艺人重返舞台带徒授艺。
+    sources:
+      - https://www.tj.gov.cn/tj/tjwh/
+  - date: "1990"
+    title: 茶馆相声复兴
+    description: >-
+      名流茶馆等场所恢复茶馆相声演出，天津观众重新养成了进茶馆听相声的习惯，为后来的茶馆相声繁荣打下基础。
+    sources:
+      - https://www.tj.gov.cn/tj/tjwh/
+  - date: "2000"
+    title: “北京学艺，天津练活”
+    description: >-
+      天津以茶馆观众的挑剔闻名，演员普遍先在天津练出扎实的活再成名；这一时期天津本地演员与剧场格局逐渐成形。
+    sources:
+      - https://www.tj.gov.cn/tj/tjwh/

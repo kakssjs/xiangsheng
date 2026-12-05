@@ -38,7 +38,7 @@
       <label class="mt-3 block text-sm">找节目或演员<input data-program-search type="search" class="mt-2 w-full rounded border border-ink/20 bg-white px-3 py-2" placeholder="例如：岳云鹏、天津、贯口"></label>
       <label class="mt-3 flex items-center gap-2 text-sm"><input data-favorites-only type="checkbox">只看收藏</label>
       <p data-program-count aria-live="polite" class="mt-2 text-xs text-ink-soft">共 {{ programs.size }} 段可点播节目</p>
-      <ol class="mt-3 space-y-2">
+      <ol class="mt-3 max-h-[32rem] space-y-2 overflow-y-auto pr-1">
         {% for program in programs %}
         <li data-program-item>
           <button data-program data-src="{{ program.embedUrl }}" data-url="{{ program.url }}" data-note="{{ program.note }}" type="button" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" class="w-full rounded border border-ink/15 bg-white/60 p-3 text-left text-sm hover:border-vermilion aria-pressed:border-vermilion aria-pressed:bg-vermilion/10"><span data-program-title>{{ program.title }}</span><span data-saved hidden class="mt-1 block text-xs text-jade">已收藏</span></button>

@@ -64,8 +64,8 @@
 
 <section class="mt-10" aria-labelledby="videos-heading">
   <h2 class="font-serif text-2xl font-bold">直接点播 · {{ directVideos.size }} 个真实视频</h2>
-  <p class="mt-2 text-sm text-ink-soft">在下方播放器点击播放即可，无需先跳转。使用B站官方播放器，部分视频可能要求登录或限制试看。</p>
-  <div class="mt-4 grid gap-5 sm:grid-cols-2">{% for video in directVideos %}<article class="rounded-lg border border-ink/15 bg-white/60 p-4"><h3 class="font-medium">{{ video.title }}</h3><iframe class="mt-3 aspect-video w-full rounded border-0" src="https://player.bilibili.com/player.html?bvid={{ video.bvid }}&amp;autoplay=0&amp;muted=0" title="{{ video.title }}：官方播放器" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe><p class="mt-2 text-xs leading-relaxed text-ink-soft">{{ video.note }}</p></article>{% endfor %}</div>
+  <p class="mt-2 text-sm text-ink-soft">先听下方精选，或<a href="/links">进入相声剧场，点播全部 {{ directVideos.size }} 段节目 →</a>。使用B站官方播放器，部分视频可能要求登录或限制试看。</p>
+  <div class="mt-4 grid gap-5 sm:grid-cols-2">{% for video in directVideos limit:5 %}<article class="rounded-lg border border-ink/15 bg-white/60 p-4"><h3 class="font-medium">{{ video.title }}</h3><iframe class="mt-3 aspect-video w-full rounded border-0" src="https://player.bilibili.com/player.html?bvid={{ video.bvid }}&amp;autoplay=0&amp;muted=0" title="{{ video.title }}：官方播放器" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe><p class="mt-2 text-xs leading-relaxed text-ink-soft">{{ video.note }}</p></article>{% endfor %}</div>
   <details class="mt-6"><summary class="cursor-pointer text-sm text-ink-soft">其他原站资源（不计入直接点播数量）</summary>
   <div class="flex flex-wrap items-end justify-between gap-3"><h2 id="videos-heading" class="font-serif text-2xl font-bold">更多真实视频 · {{ videoLinks.size }} 条观摩资源</h2><a href="/links">打开全部视频与播放器 →</a></div>
   <p class="mt-2 text-sm text-ink-soft">央视网官方演出、B站讲解与抖音曲艺社现场。B站提供官方内嵌播放器，其他平台点击原站播放；来源核对不代表所有地区均可免登录观看。</p>

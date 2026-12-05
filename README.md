@@ -4,7 +4,7 @@
 
 GitHub Pages 由 `.github/workflows/pages.yml` 在 `main` 更新后发布。手动构建：`npm run build`、`npm run media:sample`、`npm run build:pages`；产物为 `pages-dist/`。视频只进入部署产物，不提交到 Git。
 
-[相声剧场](https://kakssjs.github.io/xiangsheng/links/)集中点播已有官方视频，支持上一段/下一段、节目与演员搜索、本地收藏。收听模式保留官方播放器，收起介绍与节目单，切换模式不会重启当前节目；不抽取音频，锁屏和后台播放取决于浏览器与原平台。
+[相声剧场](https://kakssjs.github.io/xiangsheng/links/)集中点播15段官方视频，支持上一段/下一段、节目与演员搜索、本地收藏。首页展示5段精选，完整节目单在剧场内滚动浏览。收听模式保留官方播放器，收起介绍与节目单，切换模式不会重启当前节目；不抽取音频，锁屏和后台播放取决于浏览器与原平台。
 
 课程页复用已接入的 `BilibiliService` 获取原片标题、UP主与时长。GitHub Pages 在构建时调用同一服务并保存页面结果与 `/links/<group>/<index>.json` 快照；这不是实时后端。平台拒绝请求时会明确显示暂不可核验，保留原站播放器与链接。`/version.json` 记录本次发布的提交与生成时间，可核对线上是否为最新版本。
 

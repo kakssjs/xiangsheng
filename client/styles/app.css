@@ -51,3 +51,39 @@
     @apply border-l-4 border-paper-deep pl-4 text-ink-soft;
   }
 }
+
+/*
+ * The script of a lesson: each character with its reading in a <ruby> (src/common/script-ruby.ts).
+ * The readings are in the page already and only shown when the learner asks for them, by the
+ * 拼音 toggle, which sets data-show-pinyin on the list. Hidden readings take no space, so a
+ * line with them off is as tall as it was before they existed.
+ */
+@layer components {
+  [data-script] rt {
+    display: none;
+  }
+
+  [data-script][data-show-pinyin] rt {
+    display: block;
+    font-size: 0.6em;
+    line-height: 1.2;
+    text-align: center;
+    color: var(--color-jade);
+    font-family: var(--font-sans);
+    letter-spacing: 0;
+  }
+
+  [data-script][data-show-pinyin] ruby {
+    ruby-position: over;
+    margin-block: 0.2em;
+  }
+
+  /* A line's note is part of the button, so it must be a block of its own when shown. */
+  [data-script] [data-line-note] {
+    display: none;
+  }
+
+  [data-script][data-show-notes] [data-line-note] {
+    display: block;
+  }
+}

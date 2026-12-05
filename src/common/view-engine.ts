@@ -2,6 +2,7 @@ import type { NestExpressApplication } from '@nestjs/platform-express';
 import { Liquid } from 'liquidjs';
 import { jsonForScript } from './json-for-script.js';
 import { label, type LabelGroup } from './labels.js';
+import { toRuby, type Syllable } from './script-ruby.js';
 import { formatTime } from './time.js';
 import type { ViteAssets } from './vite-assets.js';
 
@@ -16,7 +17,8 @@ export interface ViewEngineOptions {
 
 /**
  * LiquidJS with HTML escaping on by default. Use `| raw` only for HTML the server
- * generates itself: rendered Markdown (raw HTML disabled) and asset tags.
+ * generates itself: rendered Markdown (raw HTML disabled), asset tags, the ruby annotations
+ * of a script line, and JSON written with `json_script`.
  */
 export function createViewEngine(options: ViewEngineOptions): Liquid {
   const engine = new Liquid({
@@ -40,6 +42,8 @@ export function createViewEngine(options: ViewEngineOptions): Liquid {
   engine.registerFilter('json_script', (value: unknown) =>
     jsonForScript(value),
   );
+  // Already safe for `| raw`: the characters and readings from the content file are escaped.
+  engine.registerFilter('ruby', (syllables: Syllable[]) => toRuby(syllables));
   return engine;
 }
 

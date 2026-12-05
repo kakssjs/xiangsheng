@@ -1,16 +1,5 @@
+import type { Syllable } from '../common/script-ruby.js';
 import type { Timing } from './content.schemas.js';
-
-/** One character of a script line with how it is read, for annotating the line with pinyin. */
-export interface Syllable {
-  /** The character as written. */
-  char: string;
-  /**
-   * How it is read, with tone marks: "jīn", "zán", "dǔr". Empty for punctuation and other
-   * characters that are not read as a syllable, for a 儿 that is part of the syllable
-   * before it, and for every character of a line the dictionary could not align with.
-   */
-  pinyin: string;
-}
 
 /**
  * A lesson's timing once its lines have been read: what `loadTiming` returns. Each line

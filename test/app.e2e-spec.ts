@@ -227,7 +227,10 @@ describe('Site (e2e)', () => {
     expect(response.text).toContain('href="https://www.youtube.com/@yunqushe"');
     expect(response.text).toContain('YouTube ·');
     expect(response.text).toContain('账号');
-    expect(response.text).toContain('确认于 2026-12-05');
+    expect(response.text).toContain('来源核对 2026-12-05');
+    expect(response.text).toContain('BV1Qy4y1Y7VA');
+    expect(response.text).toContain('7691556223061573294');
+    expect(response.text).toContain('<iframe');
     // The nav carries the directory entry.
     expect(response.text).toContain('href="/links"');
   });

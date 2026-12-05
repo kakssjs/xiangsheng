@@ -5,6 +5,14 @@
 @source "../../views";
 @source "..";
 
+@layer components {
+  [data-listening] [data-theater-layout] {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 48rem;
+    margin-inline: auto;
+  }
+}
+
 @layer base {
   a {
     color: var(--color-vermilion-deep);

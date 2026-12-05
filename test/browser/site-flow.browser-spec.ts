@@ -1,5 +1,15 @@
 import { expect, test } from '@playwright/test';
 
+test.beforeEach(async ({ page }) => {
+  // These tests cover local navigation and storage, not third-party video availability.
+  await page.route('https://player.bilibili.com/**', (route) =>
+    route.fulfill({
+      body: '<html lang="zh"><title>播放器</title></html>',
+      contentType: 'text/html',
+    }),
+  );
+});
+
 test('search supports direct queries, submissions and empty results', async ({
   page,
 }) => {

@@ -26,21 +26,25 @@ export class LinksController {
   @Get()
   @Render('pages/links')
   directory() {
+    const groups = this.content.listLinkGroups().map((group) => ({
+      ...group,
+      links: group.links.map((link) => ({
+        ...link,
+        embedUrl:
+          link.platform === 'bilibili' &&
+          link.embeddable &&
+          bvidFromUrl(link.url)
+            ? `https://player.bilibili.com/player.html?bvid=${bvidFromUrl(link.url)}&autoplay=0&muted=0`
+            : undefined,
+      })),
+    }));
+    const programs = groups
+      .flatMap((group) => group.links)
+      .filter((link) => link.embedUrl);
     return {
-      groups: this.content
-        .listLinkGroups()
-        .map((group) => ({
-          ...group,
-          links: group.links.map((link) => ({
-            ...link,
-            embedUrl:
-              link.platform === 'bilibili' &&
-              link.embeddable &&
-              bvidFromUrl(link.url)
-                ? `https://player.bilibili.com/player.html?bvid=${bvidFromUrl(link.url)}&autoplay=0&muted=0`
-                : undefined,
-          })),
-        })),
+      groups,
+      programs,
+      firstProgram: programs[0],
     };
   }
 

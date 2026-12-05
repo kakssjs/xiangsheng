@@ -1,12 +1,60 @@
 {% layout 'layouts/base' %}
-{% block title %}外链目录 · 津门相声学堂{% endblock %}
+{% block title %}相声剧场 · 津门相声学堂{% endblock %}
 {% block content %}
 <header class="mt-3">
-  <h1 class="font-serif text-3xl font-bold">外链目录</h1>
+  <p class="text-xs tracking-widest text-vermilion">一桌一扇 · 随时听一段</p>
+  <h1 class="mt-3 font-serif text-3xl font-bold">相声剧场</h1>
   <p class="mt-2 max-w-2xl text-sm text-ink-soft">
-    剧团、茶馆与演员的官方频道，以及经典演出的官方上传。只收录官方来源，本站不转载、不搬运、不提供下载；每条链接都标注最近一次确认可用的日期。
+    想放松，就选一段听；想学门道，就带着问题看。节目使用官方播放器，本站不搬运音视频。
   </p>
 </header>
+
+{% if firstProgram %}
+<section data-island="crosstalk-theater" class="mt-6" aria-label="相声点播台"
+  data-saved-label="已收藏，取消收藏" data-save-label="收藏这段" data-count-template="找到 {n} 段节目"
+  data-storage-error="当前浏览器无法保存收藏。" data-selected-template="已选择：{title}，请在播放器中确认播放。">
+  <div class="flex flex-wrap gap-2" role="group" aria-label="播放模式">
+    <button data-mode="watch" aria-pressed="true" type="button" class="rounded border border-ink/20 px-4 py-2 text-sm aria-pressed:bg-vermilion aria-pressed:text-white">看相声</button>
+    <button data-mode="listen" aria-pressed="false" type="button" class="rounded border border-ink/20 px-4 py-2 text-sm aria-pressed:bg-vermilion aria-pressed:text-white">听相声</button>
+  </div>
+  <p data-listen-note hidden class="mt-3 rounded bg-jade/10 p-3 text-sm">收听模式收起节目介绍和节目单，让你专心听声音。播放器保持可见，请开启音量；切换模式不会重启节目。锁屏、后台播放由浏览器和原平台决定。</p>
+  <div data-theater-layout class="mt-4 grid items-start gap-5 lg:grid-cols-[1.6fr_1fr]">
+    <div class="min-w-0 rounded-lg border border-ink/15 bg-white/60 p-3 sm:p-5">
+      <p class="text-xs text-vermilion">当前节目</p>
+      <h2 data-now-title class="mt-2 font-serif text-xl font-bold">{{ firstProgram.title }}</h2>
+      <iframe data-theater-player class="mt-4 aspect-video w-full rounded border-0 bg-ink" src="{{ firstProgram.embedUrl }}" title="{{ firstProgram.title }}官方播放器" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <div class="mt-4 flex flex-wrap gap-2" data-enhanced-controls hidden>
+        <button data-previous type="button" class="rounded border border-ink/20 px-3 py-2 text-sm">上一段</button>
+        <button data-next type="button" class="rounded border border-ink/20 px-3 py-2 text-sm">下一段</button>
+        <button data-favorite type="button" aria-pressed="false" class="rounded border border-jade/40 px-3 py-2 text-sm text-jade">收藏这段</button>
+      </div>
+      <p data-now-note class="mt-3 text-sm leading-relaxed text-ink-soft">{{ firstProgram.note }}</p>
+      <p data-theater-status aria-live="polite" class="mt-2 text-sm text-ink-soft"></p>
+      <p class="mt-3 text-xs leading-relaxed text-ink-soft">点击播放器播放并开启音量。切换节目会从头开始，可能需要再次点击播放；若加载失败或要求登录，可打开原站。</p>
+      <div class="mt-4 flex flex-wrap gap-4 text-sm"><a data-now-source href="{{ firstProgram.url }}" target="_blank" rel="noopener noreferrer">打开当前节目原站 ↗</a><a href="/learn">听完想学？去看观摩课 →</a></div>
+    </div>
+    <aside data-program-list class="min-w-0 rounded-lg border border-ink/10 bg-paper-deep/50 p-4" aria-label="节目单">
+      <h2 class="font-serif text-xl font-bold">点一段，乐一乐</h2>
+      <label class="mt-3 block text-sm">找节目或演员<input data-program-search type="search" class="mt-2 w-full rounded border border-ink/20 bg-white px-3 py-2" placeholder="例如：岳云鹏、天津、贯口"></label>
+      <label class="mt-3 flex items-center gap-2 text-sm"><input data-favorites-only type="checkbox">只看收藏</label>
+      <p data-program-count aria-live="polite" class="mt-2 text-xs text-ink-soft">共 {{ programs.size }} 段可点播节目</p>
+      <ol class="mt-3 space-y-2">
+        {% for program in programs %}
+        <li data-program-item>
+          <button data-program data-src="{{ program.embedUrl }}" data-url="{{ program.url }}" data-note="{{ program.note }}" type="button" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" class="w-full rounded border border-ink/15 bg-white/60 p-3 text-left text-sm hover:border-vermilion aria-pressed:border-vermilion aria-pressed:bg-vermilion/10"><span data-program-title>{{ program.title }}</span><span data-saved hidden class="mt-1 block text-xs text-jade">已收藏</span></button>
+          <a href="{{ program.url }}" target="_blank" rel="noopener noreferrer" class="mt-1 inline-block text-xs">原站播放 ↗</a>
+        </li>
+        {% endfor %}
+      </ol>
+      <p data-program-empty hidden class="mt-4 text-sm text-ink-soft">没有匹配节目。试试其他关键词，或取消“只看收藏”。</p>
+      <p class="mt-4 text-xs text-ink-soft">收藏保存在当前浏览器，清除网站数据后会移除。</p>
+    </aside>
+  </div>
+</section>
+{% endif %}
+
+<details class="mt-10 rounded-lg border border-ink/10 p-4">
+<summary class="cursor-pointer font-serif text-xl font-bold">更多官方资源与节目来源</summary>
 
 {% for group in groups %}
 <section class="mt-8" aria-labelledby="group-{{ forloop.index }}">
@@ -16,7 +64,6 @@
     {% for link in group.links %}
     <li class="rounded-lg border border-ink/10 bg-white/60 p-3">
       <a href="{{ link.url }}" rel="noopener" target="_blank" class="font-medium text-vermilion hover:underline">{{ link.title }}</a>
-      {% if link.embedUrl %}<iframe class="mt-3 aspect-video w-full rounded border-0" src="{{ link.embedUrl }}" title="{{ link.title }}官方播放器" loading="lazy" allow="fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>{% endif %}
       <p class="mt-1 text-xs text-ink-soft">
         {{ link.platformName }} ·
         {%- assign typeLabel = '' -%}
@@ -35,6 +82,7 @@
   </ul>
 </section>
 {% endfor %}
+</details>
 
 <footer class="mt-10 border-t border-ink/10 pt-4 text-sm text-ink-soft">
   发现视频失效或有版权问题？请通过<a href="/about/rights">版权与下架页面</a>提供的联系方式反馈。标注日期仅表示来源页面的核对日期，不保证当前仍可播放。

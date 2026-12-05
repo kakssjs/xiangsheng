@@ -1,0 +1,77 @@
+{% layout 'layouts/base' %}
+{% block title %}行话词典 · 津门相声学堂{% endblock %}
+{% block description %}相声常用行话与术语词典，附拼音、中英文释义与例句，可按关键词搜索或按首字母筛选。{% endblock %}
+{% block content %}
+<header>
+  <h1 class="font-serif text-3xl font-bold">行话词典</h1>
+  <p class="mt-2 text-ink-soft">说相声常听到的行话与行规，附拼音、中英文释义和例句。</p>
+</header>
+
+<section data-island="glossary-filter" aria-label="行话检索与词条列表" class="mt-6">
+  <div class="space-y-4 rounded-lg border border-ink/10 bg-white/60 p-4">
+    <div>
+      <label for="glossary-search" class="block text-sm font-medium text-ink-soft">搜索行话</label>
+      <input id="glossary-search" type="search" data-glossary-search
+        placeholder="输入行话、拼音或中英文释义…"
+        class="mt-1.5 w-full rounded border border-ink/20 bg-paper px-3 py-2 text-sm text-ink placeholder:text-ink-soft/70 focus:border-vermilion focus:outline-none">
+    </div>
+
+    {% if letters.size > 0 %}
+    <div role="group" aria-label="按首字母筛选" class="flex flex-wrap items-center gap-1.5 text-sm">
+      <span class="mr-1 text-ink-soft">首字母</span>
+      <button type="button" data-glossary-letter="" aria-pressed="true"
+        class="rounded border border-ink/20 px-2.5 py-1 hover:border-vermilion aria-pressed:border-vermilion aria-pressed:bg-vermilion aria-pressed:text-white">全部</button>
+      {% for letter in letters %}
+      <button type="button" data-glossary-letter="{{ letter }}" aria-pressed="false"
+        class="rounded border border-ink/20 px-2.5 py-1 tabular-nums hover:border-vermilion aria-pressed:border-vermilion aria-pressed:bg-vermilion aria-pressed:text-white">{{ letter }}</button>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <p data-glossary-count data-count-template="共 {n} 条行话" aria-live="polite" class="text-xs text-ink-soft">共 {{ totalCount }} 条行话</p>
+  </div>
+
+  {% if terms.size > 0 %}
+  <p data-glossary-empty hidden class="mt-6 rounded-lg border border-ink/10 bg-white/60 px-4 py-6 text-center text-sm text-ink-soft">
+    没有匹配的行话，请换个关键词或首字母试试。
+  </p>
+
+  <ul data-glossary-list class="mt-6 grid gap-4 sm:grid-cols-2">
+    {% for entry in terms %}
+    <li id="{{ entry.slug }}" data-glossary-item data-initial="{{ entry.initial }}"
+      data-search="{{ entry.term }} {{ entry.pinyin }} {{ entry.definitionZh }} {{ entry.definitionEn }} {{ entry.exampleZh }} {{ entry.exampleEn }}"
+      class="flex flex-col justify-between rounded-lg border border-ink/10 bg-white/60 p-4">
+      <div>
+        <div class="flex items-baseline justify-between gap-3">
+          <div class="flex flex-wrap items-baseline gap-2">
+            <h2 class="font-serif text-xl font-bold text-ink">{{ entry.term }}</h2>
+            <span class="text-sm text-vermilion">{{ entry.pinyin }}</span>
+          </div>
+          <span class="shrink-0 rounded bg-paper-deep px-1.5 py-0.5 text-xs font-medium text-ink-soft">{{ entry.initial }}</span>
+        </div>
+
+        <p class="mt-2.5 text-sm leading-relaxed text-ink">{{ entry.definitionZh }}</p>
+        <p lang="en" class="mt-1 text-sm leading-relaxed text-ink-soft">{{ entry.definitionEn }}</p>
+
+        <div class="mt-3 rounded border-l-2 border-vermilion/40 bg-paper-deep/60 px-3 py-2 text-sm">
+          <p class="text-ink"><span class="font-medium text-ink-soft">例：</span>{{ entry.exampleZh }}</p>
+          <p lang="en" class="mt-1 text-xs text-ink-soft">{{ entry.exampleEn }}</p>
+        </div>
+      </div>
+
+      {% if entry.lessons.size > 0 %}
+      <div class="mt-3 flex flex-wrap items-center gap-2 border-t border-ink/10 pt-2.5 text-xs text-ink-soft">
+        <span>相关课程：</span>
+        {% for lesson in entry.lessons %}
+        <a href="{{ lesson.href }}" class="text-vermilion hover:underline">{{ lesson.title }}</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+  {% else %}
+  <p class="mt-6 text-ink-soft">词典正在整理中。</p>
+  {% endif %}
+</section>
+{% endblock %}

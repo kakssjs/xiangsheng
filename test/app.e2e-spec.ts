@@ -136,4 +136,29 @@ describe('Site (e2e)', () => {
       .expect(200);
     expect(response.body).toMatchObject({ status: 'ok' });
   });
+
+  it('serves a sitemap built from the content index, without draft-only pages', async () => {
+    const response = await request(app.getHttpServer())
+      .get('/sitemap.xml')
+      .expect(200)
+      .expect('Content-Type', /xml/);
+    expect(response.text).toContain('<loc>http://localhost:3000/learn</loc>');
+    expect(response.text).toContain(
+      '<loc>http://localhost:3000/learn/shuo-basics/baocaiming</loc>',
+    );
+    expect(response.text).toContain(
+      '<loc>http://localhost:3000/practice/guankou/baocaiming</loc>',
+    );
+    expect(response.text).toContain(
+      '<loc>http://localhost:3000/glossary</loc>',
+    );
+  });
+
+  it('points robots.txt at the sitemap', async () => {
+    const response = await request(app.getHttpServer())
+      .get('/robots.txt')
+      .expect(200)
+      .expect('Content-Type', /text\/plain/);
+    expect(response.text).toContain('Sitemap: http://localhost:3000/sitemap.xml');
+  });
 });

@@ -7,6 +7,7 @@ import { ExploreModule } from './explore/explore.module.js';
 import { HealthModule } from './health/health.module.js';
 import { LearnModule } from './learn/learn.module.js';
 import { PracticeModule } from './practice/practice.module.js';
+import { SeoModule } from './seo/seo.module.js';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { PracticeModule } from './practice/practice.module.js';
     HealthModule,
     LearnModule,
     PracticeModule,
+    SeoModule,
   ],
   controllers: [AppController],
 })

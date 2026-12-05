@@ -77,6 +77,29 @@ describe('Site (e2e)', () => {
       .expect(404);
   });
 
+  it('lists the pieces to practise, each linking to its demo lesson', async () => {
+    const response = await browse('/practice').expect(200);
+    expect(response.text).toContain('href="/practice/guankou/baocaiming"');
+    expect(response.text).toContain('href="/learn/shuo-basics/baocaiming"');
+  });
+
+  it('renders the 贯口 trainer with its phrases, breath mark and the demo pace', async () => {
+    const response = await browse('/practice/guankou/baocaiming').expect(200);
+    expect(response.text).toContain('data-island="guankou-trainer"');
+    expect(response.text).toContain('data-chars="37"');
+    expect(response.text).toContain('data-demo-cpm="148"');
+    expect(response.text).toContain('蒸羊羔、');
+    expect(response.text).toContain('aria-label="气口"');
+    // Rights first: the page says where the script comes from.
+    expect(response.text).toContain('台本：传统段子');
+  });
+
+  it('has no trainer for a piece that does not exist', async () => {
+    await request(app.getHttpServer())
+      .get('/practice/guankou/no-such-piece')
+      .expect(404);
+  });
+
   it('shows browsers the 404 page', async () => {
     const response = await browse('/learn/shuo-basics/no-such-lesson').expect(
       404,

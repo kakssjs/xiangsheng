@@ -18,6 +18,11 @@ export class AppController {
     return {
       courses,
       watchLessons,
+      videoLinks: this.content
+        .listLinkGroups()
+        .flatMap((group) =>
+          group.links.filter((link) => link.type === 'video'),
+        ),
       termCount: terms.length,
       drillCount: RAOKOULING_DRILLS.length,
       dailyDrill: RAOKOULING_DRILLS[0],

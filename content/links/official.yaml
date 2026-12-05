@@ -36,3 +36,67 @@ links:
     language: zh
     checked_at: 2026-12-05
     note: 2026年春节特别节目官方原片，课程页配有捧逗接话的观摩任务。
+
+  - title: "[金秋相声大会]相声《绕口令》 表演：田立禾 张文霞"
+    url: https://tv.cctv.com/2016/10/06/VIDEYmJetXs63R1mUwlPO8CZ161006.shtml
+    platform: other
+    type: video
+    embeddable: false
+    checked_at: 2026-12-05
+    note: "央视网官方来源。观摩建议：先听完整表演，再挑一个短句模仿，记录停顿、语气或接话的变化；不是逐字授课讲义。"
+
+  - title: "[第七届全国电视相声大赛]相声《绕口令》 表演：冯阳、刘晰宇"
+    url: https://tv.cctv.com/2014/10/12/VIDE1413117002708391.shtml
+    platform: other
+    type: video
+    embeddable: false
+    checked_at: 2026-12-05
+    note: "央视网官方来源。观摩建议：先听完整表演，再挑一个短句模仿，记录停顿、语气或接话的变化；不是逐字授课讲义。"
+
+  - title: "相声《绕口令》表演：李菁、何云伟"
+    url: https://tv.cctv.com/2011/05/10/VIDEwxgjMhQHEoiRF7ESt0UN110510.shtml
+    platform: other
+    type: video
+    embeddable: false
+    checked_at: 2026-12-05
+    note: "央视网官方来源。观摩建议：先听完整表演，再挑一个短句模仿，记录停顿、语气或接话的变化；不是逐字授课讲义。"
+
+  - title: "相声《学唱日本戏》 嘻哈包袱铺"
+    url: https://tv.cctv.com/2010/12/16/VIDEdNYqFqH4QR05tt8lrnPz101216.shtml
+    platform: other
+    type: video
+    embeddable: false
+    checked_at: 2026-12-05
+    note: "央视网官方来源。观摩建议：先听完整表演，再挑一个短句模仿，记录停顿、语气或接话的变化；不是逐字授课讲义。"
+
+  - title: "[2013春节戏曲晚会]相声《学杂唱》"
+    url: https://tv.cctv.com/2013/02/09/VIDE1360423293524309.shtml
+    platform: other
+    type: video
+    embeddable: false
+    checked_at: 2026-12-05
+    note: "央视网官方来源。观摩建议：先听完整表演，再挑一个短句模仿，记录停顿、语气或接话的变化；不是逐字授课讲义。"
+
+  - title: "[嘉宾点评]魏文亮点评相声《追根溯源》 学唱学得好声音“带甜味”"
+    url: https://tv.cctv.com/2018/10/05/VIDEAwMNKY8DcZh1veb1KtUU181005.shtml
+    platform: other
+    type: video
+    embeddable: false
+    checked_at: 2026-12-05
+    note: "央视网官方来源。观摩建议：先听完整表演，再挑一个短句模仿，记录停顿、语气或接话的变化；不是逐字授课讲义。"
+
+  - title: "天津卫视相声春晚：老先生表演《薪火相传》"
+    url: https://www.bilibili.com/video/BV1Qy4y1Y7VA
+    platform: bilibili
+    type: video
+    embeddable: true
+    checked_at: 2026-12-05
+    note: "天津卫视官方账号发布。观察舞台表达与演员回应，使用B站官方播放器或原站链接。"
+
+  - title: "中潮曲艺社：潮汕方言相声现场"
+    url: https://www.douyin.com/video/7691556223061573294
+    platform: douyin
+    type: video
+    embeddable: false
+    checked_at: 2026-12-05
+    note: "中潮曲艺社创作者发布。观察方言与现场回应，不作为普通话正音示范；抖音原站播放，可能要求登录。"

@@ -48,6 +48,11 @@ describe('Site (e2e)', () => {
     expect(response.text).toContain('href="/practice/raokouling#drill-si-shi"');
     expect(response.text).toContain('href="/explore/history"');
     expect(response.text).toContain('href="/glossary#baofu"');
+    expect(response.text).toContain('直接点播 · 5 个真实视频');
+    expect(response.text.match(/<iframe /g)).toHaveLength(5);
+    expect(response.text).toContain('BV1LK421y7T6');
+    expect(response.text).toContain('BV1SK421C7Dt');
+    expect(response.text).toContain('其他原站资源（不计入直接点播数量）');
     expect(response.headers['content-security-policy']).toContain(
       "default-src 'self'",
     );

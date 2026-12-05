@@ -7,6 +7,7 @@ A website for learning Tianjin crosstalk (天津相声) through annotated demons
 - Pages are server-rendered with LiquidJS (`views/`). Interactive parts are TypeScript islands in `client/islands/`, built by Vite into `public/assets` and mounted on `[data-island]`. Don't add an SPA framework or another template engine.
 - Validation is zod only: environment (`src/config/env.schema.ts`), content files (`src/content/content.schemas.ts`), and request input through `StandardSchemaValidationPipe`. Don't add class-validator.
 - `content/` (YAML and Markdown) is the source of truth for courses and lessons; `npm run content:validate` must pass. Media files are never committed.
+- A piece to practise (`content/pieces/<slug>.yaml`) names the lesson lines its demo speaks (`source.lines`) and declares its script rights; the validator checks both.
 - `configureApp()` in `src/configure-app.ts` holds app-wide setup and is shared by `main.ts` and the e2e tests; put new global setup there.
 - Read configuration through `ConfigService<Env, true>`, not `process.env`. The app runs from the project root: `content/`, `views/`, `public/` and `media/` resolve from the working directory.
 - Helpers shared by server and browser live in `src/common/`; browser code may import them, but server code never imports from `client/`.

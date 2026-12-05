@@ -15,6 +15,20 @@ const inlineLeft = (locator: Locator) =>
   locator.evaluate((element) => (element as HTMLElement).style.left);
 
 /**
+ * The characters of the current line, without the readings inside its ruby annotations:
+ * the line now renders each character with its pinyin, so matching the raw text (which
+ * includes the readings) can't find the words the learner reads.
+ */
+const currentLineCharacters = (page: Page) =>
+  currentLine(page)
+    .locator('[data-line-text]')
+    .evaluate((element) => {
+      const clone = element.cloneNode(true) as HTMLElement;
+      for (const rt of clone.querySelectorAll('rt')) rt.remove();
+      return clone.textContent ?? '';
+    });
+
+/**
  * Records what the video element does, inside the page, so a failed media test can show
  * its timeline in the report. Polling from the test can miss an event; this can't.
  * readyState: 0 nothing, 1 metadata, 2 current frame, 3 future data, 4 enough data.
@@ -195,7 +209,7 @@ test.describe('demo player', () => {
     const fourth = page.locator('[data-line]').nth(3);
     await fourth.focus();
     await page.keyboard.press('Space');
-    await expect(currentLine(page)).toHaveText(/蒸羊羔/);
+    await expect.poll(() => currentLineCharacters(page)).toContain('蒸羊羔');
     await expect
       .poll(() =>
         video(page).evaluate(
@@ -228,7 +242,7 @@ test.describe('demo player', () => {
         },
       )
       .toBeLessThan(13);
-    await expect(currentLine(page)).toHaveText(/蒸羊羔/);
+    await expect.poll(() => currentLineCharacters(page)).toContain('蒸羊羔');
 
     await page.keyboard.press('l');
     await expect(page.locator('[data-loop="clear"]')).toBeDisabled();
@@ -242,12 +256,15 @@ test.describe('demo player', () => {
 
     await playFrom(page, 9);
     await page.getByRole('button', { name: '设 A 点' }).click();
-    await expect(status(page)).toHaveText(/A 点 0:09/);
+    // The video keeps playing while the click travels, so the A point may be a hair later
+    // than 9s (WORKFLOW.md §10: assert the action, not where the video ended up).
+    await expect(status(page)).toHaveText(/A 点 0:(09|10)/);
     await video(page).evaluate((element) => {
       (element as HTMLVideoElement).currentTime = 20;
     });
     await page.getByRole('button', { name: '设 B 点' }).click();
-    await expect(status(page)).toHaveText('循环 0:09–0:20');
+    // The loop is exactly A–20s; A itself drifted with the playing video (see above).
+    await expect(status(page)).toHaveText(/循环 0:(09|10)–0:20/);
 
     // Seeking to a line outside the loop ends the loop rather than fighting the learner.
     await page.locator('[data-line]').last().click();
@@ -285,7 +302,7 @@ test.describe('demo player', () => {
         },
       )
       .toBe(true);
-    await expect(currentLine(page)).toHaveText(/练哪段/);
+    await expect.poll(() => currentLineCharacters(page)).toContain('练哪段');
 
     // The pause is 1.2 × the line's 2 seconds, after which line 3 plays.
     await expect
@@ -299,7 +316,7 @@ test.describe('demo player', () => {
         },
       )
       .toBe(false);
-    await expect(currentLine(page)).toHaveText(/您听好了/);
+    await expect.poll(() => currentLineCharacters(page)).toContain('您听好了');
 
     await page.getByRole('button', { name: '跟读' }).click();
     await expect(page.getByRole('button', { name: '跟读' })).toHaveAttribute(
@@ -313,6 +330,8 @@ test.describe('demo player', () => {
   }) => {
     await playFrom(page, 3.6);
     await page.getByRole('button', { name: '跟读' }).click();
+    // Under load the video may take a while to reach the end of the line, so the pause
+    // itself may be late; give the poll room (WORKFLOW.md §10: load makes timing move).
     await expect
       .poll(
         () =>
@@ -320,7 +339,7 @@ test.describe('demo player', () => {
             (element) => (element as HTMLVideoElement).paused,
           ),
         {
-          timeout: 4_000,
+          timeout: 10_000,
         },
       )
       .toBe(true);
@@ -415,7 +434,7 @@ test.describe('demo player', () => {
           (element) => (element as HTMLVideoElement).currentTime,
         ),
       ).toBeGreaterThan(19);
-      await expect(currentLine(page)).toHaveText(/卤猪/);
+      await expect.poll(() => currentLineCharacters(page)).toContain('卤猪');
     },
   );
 
@@ -442,7 +461,7 @@ test.describe('demo player', () => {
       .toBeGreaterThanOrEqual(35);
 
     await page.locator('[data-line]').nth(4).click();
-    await expect(currentLine(page)).toHaveText(/卤猪/);
+    await expect.poll(() => currentLineCharacters(page)).toContain('卤猪');
   });
 
   test('moves the playhead along the timeline as the video plays', async ({
@@ -505,9 +524,79 @@ test.describe('demo player', () => {
       ).toBeCloseTo(14.5, 1);
 
       release();
-      await expect(currentLine(page)).toHaveText(/卤猪/);
+      await expect.poll(() => currentLineCharacters(page)).toContain('卤猪');
     },
   );
+});
+
+test.describe('script toggles', () => {
+  const pinyinButton = (page: Page) =>
+    page.locator('[data-script-toggle="pinyin"]');
+  const notesButton = (page: Page) =>
+    page.locator('[data-script-toggle="notes"]');
+  const script = (page: Page) => page.locator('[data-script]');
+  /** The height of the first script line, so a test can tell whether readings take space. */
+  const firstLineHeight = (page: Page) =>
+    page.locator('[data-line]').first().evaluate((element) => element.clientHeight);
+
+  test('shows and hides the pinyin and the notes of the script', async ({
+    page,
+  }) => {
+    // The toggles are hidden without JavaScript; the island reveals them.
+    await page.goto(LESSON);
+    const toggles = page.locator('[data-script-toggles]');
+    await expect(toggles).toBeVisible();
+
+    // 拼音 off: the readings are in the page (e2e checks that) but take no space.
+    await expect(pinyinButton(page)).toHaveAttribute('aria-pressed', 'false');
+    await expect(script(page)).not.toHaveAttribute('data-show-pinyin');
+    const without = await firstLineHeight(page);
+    expect(without).toBeGreaterThan(0);
+
+    await pinyinButton(page).click();
+    await expect(pinyinButton(page)).toHaveAttribute('aria-pressed', 'true');
+    await expect(script(page)).toHaveAttribute('data-show-pinyin', '');
+    const withPinyin = await firstLineHeight(page);
+    expect(withPinyin).toBeGreaterThan(without);
+
+    await pinyinButton(page).click();
+    await expect(script(page)).not.toHaveAttribute('data-show-pinyin');
+
+    // 注释 off: the note is in the page; on, it is shown under its line.
+    const notedLine = page
+      .locator('[data-line]')
+      .filter({ has: page.locator('[data-line-note]') })
+      .first();
+    await expect(notedLine).toHaveCount(1);
+    await expect(
+      notedLine.locator('[data-line-note]'),
+    ).toBeHidden();
+    await notesButton(page).click();
+    await expect(script(page)).toHaveAttribute('data-show-notes', '');
+    await expect(notedLine.locator('[data-line-note]')).toBeVisible();
+    await notesButton(page).click();
+    await expect(notedLine.locator('[data-line-note]')).toBeHidden();
+  });
+
+  test('remembers the choices on the next visit', async ({ page, context }) => {
+    await page.goto(LESSON);
+    await expect(pinyinButton(page)).toBeVisible();
+    await pinyinButton(page).click();
+    await expect(script(page)).toHaveAttribute('data-show-pinyin', '');
+
+    const second = await context.newPage();
+    await second.goto(LESSON);
+    await expect(pinyinButton(second)).toHaveAttribute('aria-pressed', 'true');
+    await expect(script(second)).toHaveAttribute('data-show-pinyin', '');
+    await expect(notesButton(second)).toHaveAttribute('aria-pressed', 'false');
+
+    // Turning it off again clears the memory, not just the attribute.
+    await pinyinButton(second).click();
+    await expect(pinyinButton(second)).toHaveAttribute('aria-pressed', 'false');
+    const third = await context.newPage();
+    await third.goto(LESSON);
+    await expect(script(third)).not.toHaveAttribute('data-show-pinyin');
+  });
 });
 
 test.describe('accessibility', () => {

@@ -186,6 +186,26 @@ describe('Site (e2e)', () => {
     await request(app.getHttpServer()).get('/links/no-such/0.json').expect(404);
   });
 
+  it('serves the search page with results for a Chinese query and by pinyin', async () => {
+    // Blank query: the page shows its hint instead of everything.
+    const empty = await browse('/search').expect(200);
+    expect(empty.text).toContain('输入关键词');
+
+    const found = await browse('/search?q=报菜名').expect(200);
+    expect(found.text).toContain('找到');
+    expect(found.text).toContain('href="/learn/shuo-basics/baocaiming"');
+
+    // Plain pinyin reaches the Chinese glossary terms.
+    const pinyin = await browse('/search?q=baofu').expect(200);
+    expect(pinyin.text).toContain('包袱');
+    expect(pinyin.text).toContain('href="/glossary#baofu"');
+  });
+
+  it('answers nothing for a query nothing matches', async () => {
+    const response = await browse('/search?q=xyz-nothing').expect(200);
+    expect(response.text).toContain('没有找到');
+  });
+
   it('reports health', async () => {
     const response = await request(app.getHttpServer())
       .get('/healthz')

@@ -9,6 +9,7 @@ import { HealthModule } from './health/health.module.js';
 import { LearnModule } from './learn/learn.module.js';
 import { PracticeModule } from './practice/practice.module.js';
 import { SeoModule } from './seo/seo.module.js';
+import { SearchModule } from './search/search.module.js';
 
 @Module({
   imports: [
@@ -19,6 +20,7 @@ import { SeoModule } from './seo/seo.module.js';
     LearnModule,
     LinksModule,
     PracticeModule,
+    SearchModule,
     SeoModule,
   ],
   controllers: [AppController],

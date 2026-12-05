@@ -8,6 +8,7 @@ interface Island {
 const islands: Record<string, () => Promise<Island>> = {
   'glossary-filter': () => import('./islands/glossary-filter.js'),
   'guankou-trainer': () => import('./islands/guankou-trainer.js'),
+  'raokouling-trainer': () => import('./islands/raokouling-trainer.js'),
   'lesson-player': () => import('./islands/lesson-player.js'),
 };
 

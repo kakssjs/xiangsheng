@@ -216,6 +216,20 @@ describe('Site (e2e)', () => {
     expect(rights.text).toContain('三个工作日');
   });
 
+  it('serves graded tongue twisters with timer controls and a practice link', async () => {
+    const hub = await browse('/practice').expect(200);
+    expect(hub.text).toContain('href="/practice/raokouling"');
+    const page = await browse('/practice/raokouling').expect(200);
+    expect(page.text).toContain('data-island="raokouling-trainer"');
+    expect(page.text).toContain('四是四，十是十');
+    expect(page.text).toContain('data-seconds="28"');
+    expect(page.text).toContain('data-confirm disabled');
+    const sitemap = await request(app.getHttpServer())
+      .get('/sitemap.xml')
+      .expect(200);
+    expect(sitemap.text).toContain('/practice/raokouling</loc>');
+  });
+
   it('reports health', async () => {
     const response = await request(app.getHttpServer())
       .get('/healthz')
@@ -245,6 +259,8 @@ describe('Site (e2e)', () => {
       .get('/robots.txt')
       .expect(200)
       .expect('Content-Type', /text\/plain/);
-    expect(response.text).toContain('Sitemap: http://localhost:3000/sitemap.xml');
+    expect(response.text).toContain(
+      'Sitemap: http://localhost:3000/sitemap.xml',
+    );
   });
 });

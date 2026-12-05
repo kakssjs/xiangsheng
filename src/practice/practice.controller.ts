@@ -8,6 +8,7 @@ import {
 import { buildTrainer, STAGES, type Stage } from '../common/guankou.js';
 import { GUANKOU_MESSAGES } from '../common/guankou-text.js';
 import { ContentService } from '../content/content.service.js';
+import { RAOKOULING_DRILLS } from './raokouling.js';
 
 /** What the page calls each stage. */
 const STAGE_LABELS = {
@@ -35,6 +36,12 @@ export class PracticeController {
             ?.lesson.title ?? '',
       })),
     };
+  }
+
+  @Get('raokouling')
+  @Render('pages/raokouling')
+  raokouling() {
+    return { drills: RAOKOULING_DRILLS };
   }
 
   @Get('guankou/:piece')

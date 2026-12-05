@@ -35,6 +35,7 @@ export class SeoController {
     }
     add('/glossary', 'monthly', '0.5');
     add('/practice', 'monthly', '0.5');
+    add('/practice/raokouling', 'monthly', '0.4');
     for (const piece of this.content.listPieces()) {
       add(`/practice/guankou/${piece.slug}`, 'monthly', '0.4');
     }

@@ -1,0 +1,24 @@
+# 贯口练习段落：samples for the 贯口 trainer (outline §11). One file per piece.
+#
+# `text` is the recitation, one entry per breath group: the demo speaks each entry in one
+# go, so this is also where the trainer shows a breath mark when the demo breathes there.
+# `source` names the lesson whose demo gives the pace to compare with and the breath marks.
+# Media is never committed; `source` only points at a lesson in this repository.
+title: 报菜名（开头）
+title_en: "Reciting Dish Names (opening)"
+type: guankou
+form: dankou
+# Traditional piece (传统段子): the opening of 《报菜名》, as used in the sample lesson.
+origin: traditional
+status: draft
+text:
+  - 蒸羊羔、蒸熊掌、蒸鹿尾儿、烧花鸭、烧雏鸡、烧子鹅
+  - 卤猪、卤鸭、酱鸡、腊肉、松花、小肚儿
+  - 晾肉、香肠儿……
+source:
+  course: shuo-basics
+  lesson: baocaiming
+  # Lines 4, 5 and 6 of the lesson's timing.yaml: the dish list, 卤猪… and 晾肉…
+  lines: [4, 5, 6]
+rights:
+  script: traditional

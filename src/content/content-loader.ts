@@ -6,11 +6,13 @@ import type { ZodType } from 'zod';
 import {
   courseFileSchema,
   lessonFrontMatterSchema,
+  pieceFileSchema,
   slugSchema,
   timingFileSchema,
+  type PieceFile,
   type Timing,
 } from './content.schemas.js';
-import type { Course, Lesson } from './content.types.js';
+import type { Course, Lesson, Piece } from './content.types.js';
 
 export interface ContentIssue {
   /** Path relative to the content folder, with forward slashes. */
@@ -20,6 +22,7 @@ export interface ContentIssue {
 
 export interface LoadedContent {
   courses: Course[];
+  pieces: Piece[];
   issues: ContentIssue[];
 }
 
@@ -74,7 +77,8 @@ export async function loadContent(contentDir: string): Promise<LoadedContent> {
       ),
     });
   }
-  return { courses, issues };
+  const pieces = await loadPieces(join(contentDir, 'pieces'), courses, report);
+  return { courses, pieces, issues };
 }
 
 export function formatIssues(issues: readonly ContentIssue[]): string {
@@ -144,6 +148,82 @@ async function loadLessons(
     });
   }
   return lessons.sort((a, b) => a.order - b.order);
+}
+
+/** content/pieces/<slug>.yaml, one file per piece. `source` must name a lesson that has timing. */
+async function loadPieces(
+  piecesDir: string,
+  courses: Course[],
+  report: Report,
+): Promise<Piece[]> {
+  const pieces: Piece[] = [];
+  for (const name of await listEntries(piecesDir, 'file')) {
+    if (!name.endsWith('.yaml')) continue;
+    const slug = name.slice(0, -'.yaml'.length);
+    const file = join(piecesDir, name);
+    if (!slugSchema.safeParse(slug).success) {
+      report(file, 'file name must be lowercase ASCII kebab-case');
+      continue;
+    }
+    const meta = await readYamlFile(file, pieceFileSchema, report);
+    if (!meta) continue;
+
+    const lesson = courses
+      .find((course) => course.slug === meta.source.course)
+      ?.lessons.find((item) => item.slug === meta.source.lesson);
+    if (!lesson) {
+      report(
+        file,
+        `source: there is no lesson ${meta.source.course}/${meta.source.lesson}`,
+      );
+      continue;
+    }
+    if (!lesson.timing) {
+      report(
+        file,
+        `source: lesson ${meta.source.course}/${meta.source.lesson} has no timing.yaml, so it has no pace or breath marks to compare with`,
+      );
+      continue;
+    }
+    if (!pieceFitsLesson(file, meta, lesson.timing, report)) continue;
+    pieces.push({ slug, ...meta, timing: lesson.timing });
+  }
+  return pieces.sort((a, b) => a.title.localeCompare(b.title, 'zh'));
+}
+
+/**
+ * Checks a piece against the timing of its source lesson: one line of text per source
+ * line, each source line inside the lesson's script, no line used twice, in order.
+ */
+function pieceFitsLesson(
+  file: string,
+  piece: PieceFile,
+  timing: Timing,
+  report: Report,
+): boolean {
+  let fits = true;
+  const fail = (message: string) => {
+    fits = false;
+    report(file, `source: ${message}`);
+  };
+  const { lines } = piece.source;
+  if (lines.length !== piece.text.length) {
+    fail(
+      `lines has ${lines.length} entries but the piece has ${piece.text.length} lines of text: each line of text needs the demo line that speaks it`,
+    );
+  }
+  lines.forEach((line, index) => {
+    if (line > timing.lines.length) {
+      fail(
+        `lines.${index}: the lesson's script has ${timing.lines.length} lines, not ${line}`,
+      );
+      return;
+    }
+    if (index > 0 && line <= lines[index - 1]) {
+      fail(`lines.${index}: source lines must be in order and must not repeat`);
+    }
+  });
+  return fits;
 }
 
 /** undefined: the lesson has no timing file. null: the file is invalid (already reported). */

@@ -115,5 +115,112 @@ describe('loadContent', () => {
         'courses/c/lessons/1-no-number: folder name must look like "01-lesson-slug"',
       ]);
     });
+
+    describe('pieces', () => {
+      /** A lesson with timing, which a piece needs as its source. */
+      const timedLesson = async () => {
+        await write('courses/c/lessons/01-a/lesson.md', placeholderDraft);
+        await write(
+          'courses/c/lessons/01-a/timing.yaml',
+          timing(
+            '  - { start: 0, end: 2, role: 甲, text: 一句 }\n' +
+              '  - { start: 2, end: 4, role: 乙, text: 两句 }\n',
+          ),
+        );
+      };
+      const piece = (extra: string) =>
+        'title: 一段\ntype: guankou\nform: dankou\norigin: traditional\nstatus: draft\n' +
+        'text:\n  - 一句\nsource: { course: c, lesson: a, lines: [1] }\n' +
+        `${extra}`;
+
+      it('loads a piece with the timing of its source lesson', async () => {
+        await timedLesson();
+        await write(
+          'pieces/dish-names.yaml',
+          piece('rights:\n  script: traditional\n'),
+        );
+        const { pieces, issues } = await loadContent(dir);
+        expect(issues).toEqual([]);
+        expect(pieces).toHaveLength(1);
+        expect(pieces[0]).toMatchObject({
+          slug: 'dish-names',
+          type: 'guankou',
+          source: { course: 'c', lesson: 'a' },
+        });
+        expect(pieces[0].timing?.lines).toHaveLength(2);
+      });
+
+      it('requires a licensed script to name its agreement', async () => {
+        await timedLesson();
+        await write(
+          'pieces/dish-names.yaml',
+          piece('rights:\n  script: licensed\n'),
+        );
+        expect(await messages()).toEqual([
+          'pieces/dish-names.yaml: rights.permission: required: the ID of the agreement in the rights register',
+        ]);
+      });
+
+      it('requires the rights block', async () => {
+        await timedLesson();
+        await write('pieces/dish-names.yaml', piece(''));
+        // zod reports every missing required key.
+        expect((await messages()).filter((m) => m.includes('rights'))).toEqual([
+          'pieces/dish-names.yaml: rights: Invalid input: expected object, received undefined',
+        ]);
+      });
+
+      it('points at a lesson that exists and has timing', async () => {
+        await timedLesson();
+        await write(
+          'pieces/dish-names.yaml',
+          piece('rights:\n  script: traditional\n').replace(
+            'lesson: a',
+            'lesson: no-such',
+          ),
+        );
+        const { pieces } = await loadContent(dir);
+        expect(pieces).toEqual([]);
+        expect(await messages()).toEqual([
+          'pieces/dish-names.yaml: source: there is no lesson c/no-such',
+        ]);
+      });
+
+      it('refuses a source lesson without timing', async () => {
+        await write('courses/c/lessons/01-a/lesson.md', placeholderDraft);
+        await write(
+          'pieces/dish-names.yaml',
+          piece('rights:\n  script: traditional\n'),
+        );
+        expect(await messages()).toEqual([
+          'pieces/dish-names.yaml: source: lesson c/a has no timing.yaml, so it has no pace or breath marks to compare with',
+        ]);
+      });
+
+      it('needs one source line for each line of text, inside the lesson and in order', async () => {
+        await timedLesson();
+        const rights = 'rights:\n  script: traditional\n';
+        await write(
+          'pieces/a-two-lines-of-text.yaml',
+          piece(rights).replace('  - 一句', '  - 一句\n  - 两句'),
+        );
+        await write(
+          'pieces/b-past-the-end.yaml',
+          piece(rights).replace('lines: [1]', 'lines: [3]'),
+        );
+        await write(
+          'pieces/c-out-of-order.yaml',
+          piece(rights)
+            .replace('  - 一句', '  - 一句\n  - 两句')
+            .replace('lines: [1]', 'lines: [2, 2]'),
+        );
+        expect((await loadContent(dir)).pieces).toEqual([]);
+        expect(await messages()).toEqual([
+          'pieces/a-two-lines-of-text.yaml: source: lines has 1 entries but the piece has 2 lines of text: each line of text needs the demo line that speaks it',
+          "pieces/b-past-the-end.yaml: source: lines.0: the lesson's script has 2 lines, not 3",
+          'pieces/c-out-of-order.yaml: source: lines.1: source lines must be in order and must not repeat',
+        ]);
+      });
+    });
   });
 });

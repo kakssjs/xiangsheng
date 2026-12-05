@@ -206,6 +206,16 @@ describe('Site (e2e)', () => {
     expect(response.text).toContain('没有找到');
   });
 
+  it('serves the about page and the rights page, linked from the footer', async () => {
+    const about = await browse('/about').expect(200);
+    expect(about.text).toContain('关于本站');
+    expect(about.text).toContain('href="/about/rights"');
+
+    const rights = await browse('/about/rights').expect(200);
+    expect(rights.text).toContain('版权与下架政策');
+    expect(rights.text).toContain('三个工作日');
+  });
+
   it('reports health', async () => {
     const response = await request(app.getHttpServer())
       .get('/healthz')

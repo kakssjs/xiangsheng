@@ -1,3 +1,5 @@
+import type { Timing } from './content.schemas.js';
+
 /** One character of a script line with how it is read, for annotating the line with pinyin. */
 export interface Syllable {
   /** The character as written. */
@@ -9,6 +11,14 @@ export interface Syllable {
    */
   pinyin: string;
 }
+
+/**
+ * A lesson's timing once its lines have been read: what `loadTiming` returns. Each line
+ * gains the readings of its characters, so pages need no dictionary to show pinyin.
+ */
+export type AnnotatedTiming = Omit<Timing, 'lines'> & {
+  lines: (Timing['lines'][number] & { syllables: Syllable[] })[];
+};
 
 /** Readings the author gave for characters in one line of timing.yaml: { 肚: dǔ }. */
 export type Readings = Record<string, string>;

@@ -1,7 +1,8 @@
-import type {
+﻿import type {
   PieceFile,
   PieceForm,
   PieceType,
+  Rights,
   Skill,
   Status,
   Timing,
@@ -56,4 +57,18 @@ export interface Piece {
   source: PieceFile['source'];
   rights: PieceFile['rights'];
   timing: Timing;
+}
+
+export interface GlossaryTerm {
+  slug: string;
+  term: string;
+  pinyin: string;
+  /** Uppercase ASCII initial letter derived from pinyin, e.g. "B" for "bāofu". */
+  initial: string;
+  definitionZh: string;
+  definitionEn: string;
+  exampleZh: string;
+  exampleEn: string;
+  /** Lesson references in "course-slug/lesson-slug" form. */
+  relatedLessons: string[];
 }

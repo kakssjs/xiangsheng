@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { formatIssues, loadContent } from '../src/content/content-loader.js';
 
 const contentDir = join(process.cwd(), 'content');
-const { courses, pieces, issues } = await loadContent(contentDir);
+const { courses, glossary, pieces, issues } = await loadContent(contentDir);
 if (issues.length > 0) {
   console.error(
     `Content has ${issues.length} problem(s) in ${contentDir}:\n${formatIssues(issues)}`,
@@ -16,6 +16,6 @@ if (issues.length > 0) {
     0,
   );
   console.log(
-    `Content OK: ${courses.length} course(s), ${lessons} lesson(s), ${pieces.length} piece(s).`,
+    `Content OK: ${courses.length} course(s), ${lessons} lesson(s), ${glossary.length} glossary term(s), ${pieces.length} piece(s).`,
   );
 }

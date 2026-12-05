@@ -6,6 +6,7 @@ interface Island {
 
 /** Islands by name. Each one loads only on pages that contain `<div data-island="name">`. */
 const islands: Record<string, () => Promise<Island>> = {
+  'glossary-filter': () => import('./islands/glossary-filter.js'),
   'guankou-trainer': () => import('./islands/guankou-trainer.js'),
   'lesson-player': () => import('./islands/lesson-player.js'),
 };

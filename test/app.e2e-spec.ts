@@ -37,6 +37,16 @@ describe('Site (e2e)', () => {
     expect(response.text).toContain('href="/learn/shuo-basics/baocaiming"');
   });
 
+  it('serves the glossary page with terms, pinyin, bilingual definitions, and nav link', async () => {
+    const response = await browse('/glossary').expect(200);
+    expect(response.text).toContain('href="/glossary"');
+    expect(response.text).toContain('data-island="glossary-filter"');
+    expect(response.text).toContain('包袱');
+    expect(response.text).toContain('bāofu');
+    expect(response.text).toContain('comedic gag');
+    expect(response.text).toContain('href="/learn/shuo-basics/baocaiming"');
+  });
+
   it('renders a lesson with the demo player and the timed script', async () => {
     const response = await browse('/learn/shuo-basics/baocaiming').expect(200);
     expect(response.text).toContain('data-island="lesson-player"');

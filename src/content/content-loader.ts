@@ -3,8 +3,10 @@ import { join, relative } from 'node:path';
 import MarkdownIt from 'markdown-it';
 import { parse as parseYaml } from 'yaml';
 import type { ZodType } from 'zod';
+import { pinyinInitial } from '../common/glossary.js';
 import {
   courseFileSchema,
+  glossaryFileSchema,
   lessonFrontMatterSchema,
   pieceFileSchema,
   slugSchema,
@@ -12,7 +14,7 @@ import {
   type PieceFile,
   type Timing,
 } from './content.schemas.js';
-import type { Course, Lesson, Piece } from './content.types.js';
+import type { Course, GlossaryTerm, Lesson, Piece } from './content.types.js';
 
 export interface ContentIssue {
   /** Path relative to the content folder, with forward slashes. */
@@ -22,6 +24,7 @@ export interface ContentIssue {
 
 export interface LoadedContent {
   courses: Course[];
+  glossary: GlossaryTerm[];
   pieces: Piece[];
   issues: ContentIssue[];
 }
@@ -77,8 +80,19 @@ export async function loadContent(contentDir: string): Promise<LoadedContent> {
       ),
     });
   }
+  const lessonRefs = new Set<string>();
+  for (const course of courses) {
+    for (const lesson of course.lessons) {
+      lessonRefs.add(`${course.slug}/${lesson.slug}`);
+    }
+  }
+  const glossary = await loadGlossary(
+    join(contentDir, 'glossary', 'terms.yaml'),
+    lessonRefs,
+    report,
+  );
   const pieces = await loadPieces(join(contentDir, 'pieces'), courses, report);
-  return { courses, pieces, issues };
+  return { courses, glossary, pieces, issues };
 }
 
 export function formatIssues(issues: readonly ContentIssue[]): string {
@@ -233,6 +247,44 @@ async function loadTiming(
 ): Promise<Timing | undefined | null> {
   if (!(await exists(file))) return undefined;
   return (await readYamlFile(file, timingFileSchema, report)) ?? null;
+}
+
+async function loadGlossary(
+  file: string,
+  lessonRefs: ReadonlySet<string>,
+  report: Report,
+): Promise<GlossaryTerm[]> {
+  if (!(await exists(file))) return [];
+  const data = await readYamlFile(file, glossaryFileSchema, report);
+  if (!data) return [];
+
+  const terms: GlossaryTerm[] = [];
+  for (const entry of data.terms) {
+    for (const ref of entry.related_lessons) {
+      if (!lessonRefs.has(ref)) {
+        report(
+          file,
+          `${entry.slug}: related_lessons: there is no lesson "${ref}"`,
+        );
+      }
+    }
+    terms.push({
+      slug: entry.slug,
+      term: entry.term,
+      pinyin: entry.pinyin,
+      initial: pinyinInitial(entry.pinyin),
+      definitionZh: entry.definition_zh,
+      definitionEn: entry.definition_en,
+      exampleZh: entry.example_zh,
+      exampleEn: entry.example_en,
+      relatedLessons: entry.related_lessons,
+    });
+  }
+  return terms.sort(
+    (a, b) =>
+      a.initial.localeCompare(b.initial, 'en') ||
+      a.pinyin.localeCompare(b.pinyin, 'en'),
+  );
 }
 
 async function readYamlFile<T>(

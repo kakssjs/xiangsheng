@@ -1,15 +1,16 @@
-import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+﻿import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { loadContent } from './content-loader.js';
 
 describe('loadContent', () => {
   it('accepts the content in this repository', async () => {
-    const { courses, issues } = await loadContent(
+    const { courses, glossary, issues } = await loadContent(
       join(process.cwd(), 'content'),
     );
     expect(issues).toEqual([]);
     expect(courses.length).toBeGreaterThan(0);
+    expect(glossary.length).toBeGreaterThan(0);
   });
 
   describe('with fixture files', () => {
@@ -113,6 +114,76 @@ describe('loadContent', () => {
         'courses/c/lessons/01-a/lesson.md: starts with a byte-order mark (BOM): save it as UTF-8 without BOM',
         'courses/c/lessons/01-a/lesson.md: performers: there is no content/performers/nobody.md',
         'courses/c/lessons/1-no-number: folder name must look like "01-lesson-slug"',
+      ]);
+    });
+
+    it('loads glossary terms sorted by initial and checks related_lessons', async () => {
+      await write('courses/c/lessons/01-first/lesson.md', placeholderDraft);
+      await write(
+        'glossary/terms.yaml',
+        'terms:\n' +
+          '  - slug: dougen\n' +
+          '    term: 逗哏\n' +
+          '    pinyin: dòugén\n' +
+          '    definition_zh: 叙述与制造笑料的一方。\n' +
+          '    definition_en: Lead comic.\n' +
+          '    example_zh: 逗哏在台上讲故事。\n' +
+          '    example_en: The dougen tells the story.\n' +
+          '    related_lessons: [c/first]\n' +
+          '  - slug: baofu\n' +
+          '    term: 包袱\n' +
+          '    pinyin: bāofu\n' +
+          '    definition_zh: 相声里的笑料。\n' +
+          '    definition_en: A gag.\n' +
+          '    example_zh: 把包袱抖响。\n' +
+          '    example_en: Land the baofu.\n',
+      );
+
+      const { glossary, issues } = await loadContent(dir);
+      expect(issues).toEqual([]);
+      expect(glossary.map((item) => item.slug)).toEqual(['baofu', 'dougen']);
+      expect(glossary[0].initial).toBe('B');
+      expect(glossary[1].relatedLessons).toEqual(['c/first']);
+    });
+
+    it('rejects duplicate glossary slugs and unknown related_lessons', async () => {
+      await write(
+        'glossary/terms.yaml',
+        'terms:\n' +
+          '  - slug: baofu\n' +
+          '    term: 包袱\n' +
+          '    pinyin: bāofu\n' +
+          '    definition_zh: 笑料。\n' +
+          '    definition_en: Gag.\n' +
+          '    example_zh: 抖包袱。\n' +
+          '    example_en: Deliver a gag.\n' +
+          '    related_lessons: [c/missing]\n' +
+          '  - slug: baofu\n' +
+          '    term: 包袱二\n' +
+          '    pinyin: bāofu\n' +
+          '    definition_zh: 重复。\n' +
+          '    definition_en: Duplicate.\n' +
+          '    example_zh: 例句。\n' +
+          '    example_en: Example.\n',
+      );
+      expect(await messages()).toEqual([
+        'glossary/terms.yaml: terms.1.slug: duplicate glossary slug "baofu"',
+      ]);
+
+      await write(
+        'glossary/terms.yaml',
+        'terms:\n' +
+          '  - slug: baofu\n' +
+          '    term: 包袱\n' +
+          '    pinyin: bāofu\n' +
+          '    definition_zh: 笑料。\n' +
+          '    definition_en: Gag.\n' +
+          '    example_zh: 抖包袱。\n' +
+          '    example_en: Deliver a gag.\n' +
+          '    related_lessons: [c/missing]\n',
+      );
+      expect(await messages()).toEqual([
+        'glossary/terms.yaml: baofu: related_lessons: there is no lesson "c/missing"',
       ]);
     });
 

@@ -1,0 +1,224 @@
+terms:
+  - slug: banyan
+    term: 板眼
+    pinyin: bǎnyǎn
+    definition_zh: 中国传统音乐与曲艺中的节拍，“板”指强拍，“眼”指弱拍，也用来形容表演节奏稳健有章法。
+    definition_en: Strong and weak beats (meter) in traditional Chinese music and quyi; also describes steady, well-paced performance rhythm.
+    example_zh: 唱太平歌词得讲究板眼，板不稳整段就散了。
+    example_en: Singing Taiping lyrics requires strict attention to banyan; if the beat wavers, the whole piece falls apart.
+
+  - slug: baofu
+    term: 包袱
+    pinyin: bāofu
+    definition_zh: 相声里的笑料或喜剧转折。“系包袱”是铺垫悬念，“抖包袱”是出其不意地揭示笑点。
+    definition_en: A comedic gag or punchline. "Tying the bundle" (系包袱) sets up the expectation; "shaking it open" (抖包袱) delivers the laugh.
+    example_zh: 前面铺了半天，就等最后这一句把包袱抖响。
+    example_en: All that setup earlier was just waiting for this final line to land the baofu.
+
+  - slug: chicun
+    term: 尺寸
+    pinyin: chǐcun
+    definition_zh: 演员说话、停顿、接话的快慢与轻重分寸。尺寸对了，包袱才响。
+    definition_en: Pace, timing, and proportion in delivery and pauses. When the chicun is right, the gag lands cleanly.
+    example_zh: 这段对口最吃尺寸，捧哏晚接半秒味儿就变了。
+    example_en: This duo routine depends heavily on chicun; if the straight man comes in half a beat late, the flavor changes.
+    related_lessons:
+      - shuo-basics/baocaiming
+
+  - slug: dagua
+    term: 大褂
+    pinyin: dàguà
+    definition_zh: 相声演员登台穿的传统长袍。穿大褂站到桌后，讲究精气神与台风。
+    definition_en: The traditional long gown worn by crosstalk performers on stage, symbolizing poise and stage presence.
+    example_zh: 演员一穿上大褂，站到台口精气神就出来了。
+    example_en: As soon as the performer puts on the dagua and steps to the stage, their stage presence shines through.
+
+  - slug: dankou
+    term: 单口
+    pinyin: dānkǒu
+    definition_zh: 一位演员独立表演的相声形式，常以故事见长，兼顾叙述与模拟人物。
+    definition_en: Solo crosstalk performed by a single artist, often story-driven and combining narration with character imitation.
+    example_zh: 老先生说单口，一个人能演活一屋子人。
+    example_en: When a veteran performs dankou, one person can bring a whole room of characters to life.
+
+  - slug: di
+    term: 底
+    pinyin: dǐ
+    definition_zh: 一段相声最后压轴的大包袱，也叫“攒底”，全段铺垫往往都为它服务。
+    definition_en: The closing punchline at the end of a piece, toward which the entire routine builds.
+    example_zh: 这段活前面的垫话轻快，底翻得也干净利落。
+    example_en: The warm-up in this piece is brisk, and the final di lands cleanly.
+
+  - slug: dianhua
+    term: 垫话
+    pinyin: diànhuà
+    definition_zh: 正式进入正活之前用来拉近观众、引出话题的开场闲谈。
+    definition_en: The opening warm-up banter before the main body of the routine, used to connect with the audience and introduce the topic.
+    example_zh: 演员先用天津早点聊了几句垫话，很快就把场子热起来了。
+    example_en: The performer warmed up the room quickly with a few lines of dianhua about Tianjin breakfast.
+
+  - slug: dingchangshi
+    term: 定场诗
+    pinyin: dìngchǎngshī
+    definition_zh: 单口相声或评书开场时念的短诗，用来稳住场子、点明气氛或引出正文。
+    definition_en: A short opening verse recited at the start of a solo piece to settle the room and set the tone.
+    example_zh: 醒木一拍，先念四句定场诗，台下立马静下来。
+    example_en: With a tap of the wooden block and four lines of dingchangshi, the audience immediately settles down.
+
+  - slug: dougen
+    term: 逗哏
+    pinyin: dòugén
+    definition_zh: 对口相声中负责主要叙述与制造笑料的一方，台本中常标作“甲”。
+    definition_en: The lead comic in duo crosstalk who drives the narrative and sets up most gags (marked 甲 in scripts).
+    example_zh: 逗哏在台上讲得眉飞色舞，得靠捧哏在旁边稳住节奏。
+    example_en: While the dougen tells the story with animated energy, the partner beside them keeps the rhythm steady.
+
+  - slug: duikou
+    term: 对口
+    pinyin: duìkǒu
+    definition_zh: 两位演员一逗一捧合作表演的相声形式，是最常见的一种编制。
+    definition_en: Duo crosstalk performed by two partners—a lead comic (dougen) and a straight man (penggen)—the most common format.
+    example_zh: 对口相声讲究两人严丝合缝，像一个人长了两张嘴。
+    example_en: Duikou crosstalk requires seamless coordination, as if two mouths belonged to one mind.
+
+  - slug: guankou
+    term: 贯口
+    pinyin: guànkǒu
+    definition_zh: 节奏紧凑、一气呵成的大段背诵词，最考验吐字清晰度、气口安排与节奏控制。
+    definition_en: A rapid, unbroken recitation of a long passage that tests articulation, breath control, and rhythm.
+    example_zh: 《报菜名》是检验贯口基本功的经典段子。
+    example_en: '"Baocaiming" (The Menu) is a classic piece for testing guankou fundamentals.'
+    related_lessons:
+      - shuo-basics/baocaiming
+
+  - slug: guankouhuo
+    term: 贯口活
+    pinyin: guànkǒuhuó
+    definition_zh: 以大段贯口为核心看点的相声段子，例如《报菜名》《地理图》。
+    definition_en: Crosstalk pieces built around extended rapid recitation (guankou), such as "Baocaiming" and "Dilitu".
+    example_zh: 刚学相声时，老师常拿贯口活来练嘴皮子和气量。
+    example_en: Beginners often practice guankouhuo to build diction and breath capacity.
+    related_lessons:
+      - shuo-basics/baocaiming
+
+  - slug: liuhuo
+    term: 柳活
+    pinyin: liǔhuó
+    definition_zh: 以演唱见长的相声段子，内容常涉及戏曲、太平歌词或民歌小调。
+    definition_en: Crosstalk pieces centered on singing—traditional opera, Taiping lyrics, or folk tunes.
+    example_zh: 他嗓子亮，使一段柳活特别见功力。
+    example_en: With his bright voice, his skill really shines in a liuhuo piece.
+
+  - slug: penggen
+    term: 捧哏
+    pinyin: pěnggén
+    definition_zh: 对口相声中配合逗哏、负责接话、烘托和把控节奏的一方，台本中常标作“乙”。
+    definition_en: The supporting partner (straight man) in duo crosstalk who reacts, anchors the pace, and sets off the lead comic (marked 乙 in scripts).
+    example_zh: 好捧哏不是只会说“嗯啊”，而是在关键处垫一脚、托一把。
+    example_en: A great penggen does more than nod along—they step in at the exact moment to lift the joke.
+
+  - slug: piaobar
+    term: 瓢把儿
+    pinyin: piáobàr
+    definition_zh: 从开场垫话自然过渡到正活的衔接段落。
+    definition_en: The transitional bridge that moves smoothly from the opening warm-up (dianhua) into the main routine (zhenghuo).
+    example_zh: 瓢把儿接得顺，观众不知不觉就被带进了正活。
+    example_en: When the piaobar is smooth, the audience slips into the main story without noticing the seam.
+
+  - slug: pupingdianwen
+    term: 铺平垫稳
+    pinyin: pū píng diàn wěn
+    definition_zh: 在抖包袱之前把背景、人物和逻辑交代清楚，让后面的反转显得合理又可信。
+    definition_en: Laying the setup carefully and steadily so the eventual twist feels both logical and surprising.
+    example_zh: 包袱要想响，前面必须铺平垫稳，不能急着抢笑。
+    example_en: For a gag to hit hard, the setup must be puping dianwen—never rush to grab a laugh too early.
+
+  - slug: qikou
+    term: 气口
+    pinyin: qìkǒu
+    definition_zh: 表演中悄悄换气、停顿的点位。找准气口，长段贯口才能连贯不断、字字清楚。
+    definition_en: Planned breathing and micro-pause points during delivery, essential for keeping long passages clear and unbroken.
+    example_zh: 《报菜名》里“四小碗儿”前面偷一口气，就是关键的气口。
+    example_en: Sneaking a quick breath right before "four small bowls" in Baocaiming is a crucial qikou.
+    related_lessons:
+      - shuo-basics/baocaiming
+
+  - slug: qunkou
+    term: 群口
+    pinyin: qúnkǒu
+    definition_zh: 三位或三位以上演员同台表演的相声形式，台本中常以甲、乙、丙、丁区分角色。
+    definition_en: Group crosstalk performed by three or more artists, labeled 甲, 乙, 丙, 丁 in scripts.
+    example_zh: 群口人多热闹，但更讲究相互让戏，不能各说各的。
+    example_en: Qunkou is lively, but the performers must yield space to one another rather than talking over each other.
+
+  - slug: sanfansidou
+    term: 三翻四抖
+    pinyin: sān fān sì dǒu
+    definition_zh: 相声常用的包袱结构：前三次按规律层层蓄势，第四次突然打破预期，把笑点抖出来。
+    definition_en: 'A classic gag structure: build expectation three times along a pattern, then break it on the fourth for the payoff.'
+    example_zh: 一连问三回都是同样的答法，第四回一拐弯，正是三翻四抖。
+    example_en: Three identical answers in a row followed by a sudden twist on the fourth—that's sanfan sidou.
+
+  - slug: shicheng
+    term: 师承
+    pinyin: shīchéng
+    definition_zh: 拜师学艺形成的传承脉络，在相声界中代表艺术流派与艺德的延续。
+    definition_en: Master–apprentice lineage in crosstalk, representing the transmission of style, repertoire, and artistic discipline.
+    example_zh: 查一查津门老艺人的师承，就能看出各派风格是怎么传下来的。
+    example_en: Tracing the shicheng of veteran Tianjin artists reveals how each school's style was passed down.
+
+  - slug: shuoxuedouchang
+    term: 说学逗唱
+    pinyin: shuō xué dòu chàng
+    definition_zh: 相声的四门基本功：说（口条叙述）、学（摹声拟态）、逗（组织包袱）、唱（曲艺戏曲演唱）。
+    definition_en: 'The four foundational skills of crosstalk: speaking, imitating, joking, and singing.'
+    example_zh: 初学相声先练“说”，把说学逗唱的底子打牢。
+    example_en: Beginners start with speaking to build a solid foundation across all four skills of shuoxuedouchang.
+
+  - slug: taipinggeci
+    term: 太平歌词
+    pinyin: tàipíng gēcí
+    definition_zh: 相声演员在台上清唱的传统曲调，常以两块竹板（玉子）击节伴奏。
+    definition_en: Traditional folk-style songs sung by crosstalk performers, accompanied by a pair of small bamboo clappers (yuzi).
+    example_zh: 过去茶馆里开场，常先来一段太平歌词招揽听客。
+    example_en: In old teahouses, performers often opened with a Taiping geci to draw in listeners.
+
+  - slug: tuizihuo
+    term: 腿子活
+    pinyin: tuǐzi huó
+    definition_zh: 偏重身段动作、扮相和角色扮演的相声段子。
+    definition_en: Crosstalk pieces that emphasize physical acting, stage movement, and character portrayal.
+    example_zh: 演腿子活时，演员一个眼神和步法就能把人物立住。
+    example_en: In a tuizihuo piece, a single glance and step can establish the character on stage.
+
+  - slug: xiangua
+    term: 现挂
+    pinyin: xiànguà
+    definition_zh: 演员根据现场观众反应或突发情况即兴编出的包袱。
+    definition_en: An on-the-spot ad-lib inspired by the audience's reaction or an unexpected moment in the room.
+    example_zh: 台下刚好有人咳嗽，演员顺势接了一句现挂，满场大笑。
+    example_en: Someone in the audience coughed, and the performer tossed in a quick xiangua that brought the house down.
+
+  - slug: xingmu
+    term: 醒木
+    pinyin: xǐngmù
+    definition_zh: 单口相声或评书演员用来拍桌提醒注意、划分段落的小木块。
+    definition_en: A small wooden block tapped on the table by solo performers to command attention and mark transitions.
+    example_zh: 醒木轻轻一响，一段新的故事就开了头。
+    example_en: With a crisp tap of the xingmu, a new chapter of the story begins.
+
+  - slug: zagua
+    term: 砸挂
+    pinyin: záguà
+    definition_zh: 演员在台上拿搭档、同行或熟人的特点打趣制造笑料，分寸要亲切而不失礼。
+    definition_en: Playfully teasing a partner or colleague on stage for laughs—kept affectionate and within bounds.
+    example_zh: 两位相熟的老搭档互相砸挂，台下观众听得格外亲切。
+    example_en: When two longtime partners trade zagua, the audience feels the warmth behind the teasing.
+
+  - slug: zhenghuo
+    term: 正活
+    pinyin: zhènghuó
+    definition_zh: 垫话和瓢把儿之后进入的正式主体段落，是一段相声的核心内容。
+    definition_en: The main body of a crosstalk piece following the warm-up and transition.
+    example_zh: 垫话不宜太长，三两分钟后就得稳稳切入正活。
+    example_en: The warm-up shouldn't drag on; after a couple of minutes, it's time to move steadily into the zhenghuo.

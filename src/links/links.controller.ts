@@ -47,12 +47,24 @@ export class LinksController {
     }
     const bvid = bvidFromUrl(link.url);
     if (!bvid) throw new NotFoundException();
-    const video = await this.bilibili.getVideo(bvid);
-    return {
-      url: link.url,
-      platform: link.platform,
-      checkedAt: link.checkedAt,
-      detail: video,
-    };
+    try {
+      const video = await this.bilibili.getVideo(bvid);
+      return {
+        url: link.url,
+        platform: link.platform,
+        checkedAt: link.checkedAt,
+        detail: video,
+      };
+    } catch {
+      // The API is unreachable (rate limits, network): the directory link is still
+      // valid, so answer with the card data and no detail rather than a 500.
+      return {
+        url: link.url,
+        platform: link.platform,
+        checkedAt: link.checkedAt,
+        detail: null,
+        note: 'metadata lookup is unavailable in this environment',
+      };
+    }
   }
 }

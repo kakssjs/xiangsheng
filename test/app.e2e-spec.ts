@@ -3,6 +3,7 @@ import { Test } from '@nestjs/testing';
 import request from 'supertest';
 import { AppModule } from './../src/app.module.js';
 import { configureApp } from './../src/configure-app.js';
+import { BilibiliService } from './../src/links/bilibili.service.js';
 
 describe('Site (e2e)', () => {
   let app: NestExpressApplication;
@@ -10,7 +11,21 @@ describe('Site (e2e)', () => {
   beforeAll(async () => {
     const moduleRef = await Test.createTestingModule({
       imports: [AppModule],
-    }).compile();
+    })
+      // The e2e app must not call the real API: CI egress is rate-limited by the
+      // platform (HTTP 412), and tests must be independent of the network anyway.
+      .overrideProvider(BilibiliService)
+      .useValue({
+        getVideo: async () => ({
+          bvid: 'BV1xT4y1E7ha',
+          title: 'E2E stub',
+          owner: 'stub',
+          ownerId: '0',
+          duration: 40,
+          url: 'https://www.bilibili.com/video/BV1xT4y1E7ha',
+        }),
+      })
+      .compile();
     app = moduleRef.createNestApplication<NestExpressApplication>();
     configureApp(app);
     await app.init();
@@ -150,20 +165,21 @@ describe('Site (e2e)', () => {
     expect(response.text).toContain('https://www.tj.gov.cn/tj/tjwh/');
   });
 
-  it('answers link metadata for bilibili entries in the directory', async () => {
-    // Group 0, link 1: the bilibili video entry in content/links/official.yaml.
+  it('answers link metadata for bilibili entries in the directory, with the API stubbed', async () => {
+    // The e2e app must not call the real API (CI egress is rate-limited by the platform);
+    // the module overrides BilibiliService with one that always answers.
     const response = await request(app.getHttpServer())
       .get('/links/0/1.json')
       .expect(200);
     expect(response.body).toMatchObject({
       platform: 'bilibili',
       url: 'https://www.bilibili.com/video/BV1xT4y1E7ha',
+      detail: {
+        bvid: 'BV1xT4y1E7ha',
+        title: 'E2E stub',
+      },
     });
-    // The detail comes from the real API when online; e2e runs offline, so it may be null.
-    // Either way the route resolves for a link the directory has.
-    expect('detail' in response.body).toBe(true);
   });
-
   it('answers 404 for metadata of a link the directory does not have', async () => {
     await request(app.getHttpServer()).get('/links/99/0.json').expect(404);
     await request(app.getHttpServer()).get('/links/0/99.json').expect(404);

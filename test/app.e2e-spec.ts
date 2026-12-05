@@ -17,12 +17,12 @@ describe('Site (e2e)', () => {
       .overrideProvider(BilibiliService)
       .useValue({
         getVideo: async () => ({
-          bvid: 'BV1xT4y1E7ha',
+          bvid: 'BV1EP4y1G7mK',
           title: 'E2E stub',
           owner: 'stub',
           ownerId: '0',
           duration: 40,
-          url: 'https://www.bilibili.com/video/BV1xT4y1E7ha',
+          url: 'https://www.bilibili.com/video/BV1EP4y1G7mK/',
         }),
       })
       .compile();
@@ -75,6 +75,42 @@ describe('Site (e2e)', () => {
       response.text.replace(/<rt>[^<]*<\/rt>/g, '').replace(/<[^>]+>/g, ''),
     ).toContain('蒸羊羔、蒸熊掌、蒸鹿尾儿');
     expect(response.text).toContain('<h2>本课目标</h2>');
+  });
+
+  it('renders the creator video with sound enabled, attribution and an original-site fallback', async () => {
+    const page = await browse('/learn/shuo-basics/raokouling-rumen').expect(
+      200,
+    );
+    expect(page.text).toContain(
+      'https://player.bilibili.com/player.html?bvid=BV1EP4y1G7mK',
+    );
+    expect(page.text).toContain('muted=0');
+    expect(page.text).toContain('新西兰曲艺社');
+    expect(page.text).toContain(
+      'href="https://www.bilibili.com/video/BV1EP4y1G7mK/"',
+    );
+    expect(page.text).not.toContain('data-island="lesson-player"');
+    expect(page.text).not.toContain('baocaiming-sample.mp4');
+    expect(page.headers['content-security-policy']).toContain(
+      'https://player.bilibili.com',
+    );
+  });
+
+  it('keeps CCTV recordings at the official source and pairs them with practice tasks', async () => {
+    const page = await browse('/learn/shuo-basics/baocaiming-tinglian').expect(
+      200,
+    );
+    expect(page.text).toContain(
+      'https://tv.cctv.com/2014/11/05/VIDE1415197086681997.shtml',
+    );
+    expect(page.text).toContain('分三轮跟练');
+    expect(page.text).toContain('自我检查');
+    expect(page.text).not.toContain('<iframe');
+    expect(page.text).not.toContain('<video');
+    const catalog = await browse('/learn/shuo-basics').expect(200);
+    expect(catalog.text.indexOf('/baocaiming-tinglian"')).toBeLessThan(
+      catalog.text.indexOf('/baocaiming"'),
+    );
   });
 
   it('annotates the script with pinyin and shows the notes of a line', async () => {
@@ -173,9 +209,9 @@ describe('Site (e2e)', () => {
       .expect(200);
     expect(response.body).toMatchObject({
       platform: 'bilibili',
-      url: 'https://www.bilibili.com/video/BV1xT4y1E7ha',
+      url: 'https://www.bilibili.com/video/BV1EP4y1G7mK/',
       detail: {
-        bvid: 'BV1xT4y1E7ha',
+        bvid: 'BV1EP4y1G7mK',
         title: 'E2E stub',
       },
     });

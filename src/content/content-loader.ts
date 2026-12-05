@@ -153,6 +153,13 @@ async function loadLessons(
       parsed && validate(lessonFrontMatterSchema, parsed.data, file, report);
     const timing = await loadTiming(join(dir, 'timing.yaml'), report);
     if (!meta || timing === null) continue;
+    if (meta.source && timing) {
+      report(
+        file,
+        'external observation lessons must not reuse a local timing.yaml',
+      );
+      continue;
+    }
 
     for (const performer of meta.performers) {
       if (!performers.has(performer)) {
@@ -179,6 +186,7 @@ async function loadLessons(
       durationMin: meta.duration_min,
       status: meta.status,
       video: meta.video,
+      source: meta.source,
       poster: meta.poster,
       performers: meta.performers,
       rights: meta.rights,

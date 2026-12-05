@@ -28,6 +28,7 @@ const LABELS = {
     original: '自制示范',
     licensed: '已授权',
     placeholder: '占位视频',
+    linked: '原站观摩（不转载）',
   } satisfies Record<RightsVideo, string>,
   beat: {
     breath: '气口',

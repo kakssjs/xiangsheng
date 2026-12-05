@@ -39,10 +39,33 @@ export const courseFileSchema = z.strictObject({
 
 export const rightsSchema = z.strictObject({
   script: z.enum(['traditional', 'original', 'licensed']),
-  video: z.enum(['original', 'licensed', 'placeholder']),
+  video: z.enum(['original', 'licensed', 'placeholder', 'linked']),
   /** ID of the agreement in the private rights register, which is kept outside this repository. */
   permission: z.string().min(1).optional(),
 });
+
+/** Public source pages, linked or played through the platform's official player only. */
+export const videoSourceSchema = z
+  .strictObject({
+    platform: z.enum(['bilibili', 'cctv']),
+    url: z.url(),
+    title: z.string().min(1),
+    publisher: z.string().min(1),
+    checked_at: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+  })
+  .superRefine((source, ctx) => {
+    const allowed =
+      source.platform === 'bilibili'
+        ? /^https:\/\/www\.bilibili\.com\/video\/BV[0-9A-Za-z]{10}\/?$/
+        : /^https:\/\/tv\.cctv\.com\/\d{4}\/\d{2}\/\d{2}\/VIDE[A-Za-z0-9]+\.shtml$/;
+    if (!allowed.test(source.url))
+      ctx.addIssue({
+        code: 'custom',
+        path: ['url'],
+        message: 'must be a canonical watch URL on the declared platform',
+      });
+  });
+export type VideoSource = z.infer<typeof videoSourceSchema>;
 
 /** Front matter of content/courses/<course>/lessons/<nn>-<lesson>/lesson.md */
 export const lessonFrontMatterSchema = z
@@ -53,12 +76,30 @@ export const lessonFrontMatterSchema = z
     level: levelSchema,
     duration_min: z.number().positive(),
     status: statusSchema,
-    video: mediaKeySchema,
+    video: mediaKeySchema.optional(),
+    source: videoSourceSchema.optional(),
     poster: mediaKeySchema.optional(),
     performers: z.array(slugSchema).default([]),
     rights: rightsSchema,
   })
   .superRefine((lesson, ctx) => {
+    if (lesson.rights.video === 'linked') {
+      if (!lesson.source || lesson.video || lesson.poster)
+        ctx.addIssue({
+          code: 'custom',
+          path: ['source'],
+          message:
+            'linked video requires a source and must not include local video or poster media',
+        });
+      return;
+    }
+    if (!lesson.video || lesson.source)
+      ctx.addIssue({
+        code: 'custom',
+        path: ['video'],
+        message:
+          'local video is required; external sources must declare rights.video: linked',
+      });
     if (lesson.rights.video === 'placeholder') {
       if (lesson.status !== 'draft') {
         ctx.addIssue({

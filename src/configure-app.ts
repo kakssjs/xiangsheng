@@ -6,6 +6,7 @@ import { HtmlExceptionFilter } from './common/html-exception.filter.js';
 import { setupViews } from './common/view-engine.js';
 import { ViteAssets } from './common/vite-assets.js';
 import type { Env } from './config/env.schema.js';
+import { embedFrameOrigins } from './common/platforms.js';
 
 /**
  * App-wide HTTP setup, shared by main.ts and the e2e tests so the tests exercise it too.
@@ -57,6 +58,7 @@ function cspDirectives(
   return {
     mediaSrc: media,
     imgSrc: [...media, 'data:'],
+    frameSrc: ["'self'", ...embedFrameOrigins()],
     // Upgrading requests to HTTPS would break plain-HTTP local development.
     upgradeInsecureRequests: isProduction ? [] : null,
   };

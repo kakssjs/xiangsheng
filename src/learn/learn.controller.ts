@@ -9,6 +9,7 @@ import {
 import { toWebVtt } from '../common/captions.js';
 import { SPEEDS, SKIP_SECONDS, sectionSpans } from '../common/player.js';
 import { PLAYER_MESSAGES } from '../common/player-text.js';
+import { bvidFromUrl } from '../common/bilibili.js';
 import { ContentService } from '../content/content.service.js';
 
 @Controller('learn')
@@ -26,7 +27,14 @@ export class LearnController {
   course(@Param('course') courseSlug: string) {
     const course = this.content.getCourse(courseSlug);
     if (!course) throw new NotFoundException();
-    return { course };
+    return {
+      course: {
+        ...course,
+        lessons: [...course.lessons].sort(
+          (a, b) => Number(a.status === 'draft') - Number(b.status === 'draft'),
+        ),
+      },
+    };
   }
 
   @Get(':course/:lesson')
@@ -40,6 +48,10 @@ export class LearnController {
     // The player island reads the speeds back from the rendered buttons.
     return {
       ...found,
+      embedUrl:
+        found.lesson.source?.platform === 'bilibili'
+          ? `https://player.bilibili.com/player.html?bvid=${bvidFromUrl(found.lesson.source.url)}&page=1&autoplay=0&muted=0&danmaku=0`
+          : undefined,
       speeds: SPEEDS,
       skipSeconds: SKIP_SECONDS,
       messages: PLAYER_MESSAGES,

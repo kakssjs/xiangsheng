@@ -1,0 +1,53 @@
+/* Only scan our own templates and browser code for class names. */
+@import 'tailwindcss' source(none);
+@import './tokens.css';
+
+@source "../../views";
+@source "..";
+
+@layer base {
+  a {
+    color: var(--color-vermilion-deep);
+    /* Links in running text must not stand out by colour alone (WCAG 1.4.1). */
+    text-decoration-line: underline;
+    text-underline-offset: 3px;
+  }
+
+  a:hover {
+    color: var(--color-vermilion);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-vermilion);
+    outline-offset: 2px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+/* Teaching notes rendered from Markdown (lesson.md). */
+@layer components {
+  .lesson-notes h2 {
+    @apply mt-8 font-serif text-xl font-bold;
+  }
+
+  .lesson-notes :is(p, ul, ol, blockquote) {
+    @apply mt-3 leading-relaxed;
+  }
+
+  .lesson-notes ul {
+    @apply list-disc pl-6;
+  }
+
+  .lesson-notes ol {
+    @apply list-decimal pl-6;
+  }
+
+  .lesson-notes blockquote {
+    @apply border-l-4 border-paper-deep pl-4 text-ink-soft;
+  }
+}

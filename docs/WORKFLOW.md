@@ -58,7 +58,7 @@ npm config set registry https://registry.npmjs.org
 
 ## 3. Phase 0 bootstrap
 
-`nest new` generates its own `README.md`, `AGENTS.md` and `CLAUDE.md`. To keep this repository's README, scaffold into a sibling folder and copy everything except the scaffold's README. Run these from the project folder in PowerShell.
+`nest new` generates its own `README.md`, `AGENTS.md` and `CLAUDE.md`. To keep this repository's README, scaffold into a temporary folder and copy everything except the scaffold's README. Run these from the project folder in PowerShell.
 
 **1. Put the planning docs under version control first.**
 
@@ -69,18 +69,18 @@ git add README.md docs
 git commit -m "docs: add project outline, workflow and README"
 ```
 
-**2. Scaffold NestJS 12 (ESM with Vitest) into a sibling folder without installing.** `--skills claude` adds the official NestJS agent skills under `.claude/skills`; use `--skip-skills` to leave them out.
+**2. Scaffold NestJS 12 (ESM with Vitest) in a temporary folder, without installing.** The CLI only writes below the folder it runs in, so it runs from `%TEMP%`. `--skills claude` makes the generated `AGENTS.md` mention the NestJS agent skills, which are installed in step 5.
 
 ```powershell
-npx @nestjs/cli@latest new xiangsheng --directory ..\xiangsheng-scaffold --type esm --package-manager npm --skip-git --skip-install --no-observe --skills claude --no-interactive
+Push-Location $env:TEMP; npx @nestjs/cli@latest new xiangsheng --directory xiangsheng-scaffold --type esm --package-manager npm --skip-git --skip-install --no-observe --skills claude --no-interactive; Pop-Location
 ```
 
 **3. Drop the scaffold's README, copy the rest in, and remove the temporary folder.** Robocopy exit codes 0–7 mean success.
 
 ```powershell
-Remove-Item ..\xiangsheng-scaffold\README.md
-robocopy ..\xiangsheng-scaffold . /E
-Remove-Item -Recurse -Force ..\xiangsheng-scaffold
+Remove-Item "$env:TEMP\xiangsheng-scaffold\README.md"
+robocopy "$env:TEMP\xiangsheng-scaffold" . /E
+Remove-Item -Recurse -Force "$env:TEMP\xiangsheng-scaffold"
 ```
 
 **4. Make sure `.gitignore` contains at least the following** (Git setup was skipped, so check that it exists):
@@ -98,10 +98,11 @@ playwright-report/
 test-results/
 ```
 
-**5. Install, check that the sample app runs, then commit.** The sample route at http://localhost:3000 returns "Hello World!".
+**5. Install, add the NestJS agent skills (under `.claude/skills`; they need the installed packages), check that the sample app runs, then commit.** The sample route at http://localhost:3000 returns "Hello World!".
 
 ```powershell
 npm install
+npx @nestjs/skills@latest add --agent claude
 npm run lint
 npm test
 npm run start:dev
@@ -114,17 +115,17 @@ git commit -m "chore: scaffold NestJS 12 app"
 
 **Then finish Phase 0** (outline §16), in this order:
 
-- [ ] Append project rules to the generated `AGENTS.md`: links to these docs and the key conventions from §5. The generated `CLAUDE.md` already imports it (`@AGENTS.md`).
-- [ ] The generated `AGENTS.md` also describes NestJS Observe, an optional hosted telemetry service. Nothing is sent unless you link it; keep or delete that section.
-- [ ] Add `.editorconfig` and `.env.example`.
-- [ ] Config module with a zod-validated environment.
-- [ ] Views: LiquidJS engine, base layout, header and footer partials, 404 and 500 pages.
-- [ ] Client build: Vite and Tailwind; `client/main.ts` mounts islands; a manifest-based asset helper for templates.
-- [ ] `ContentModule`, its schemas and `content:validate`, plus one sample lesson with `timing.yaml` and a short local demo video.
-- [ ] The lesson page with the demo player island (speed, A-B loop, synced script). This is the vertical slice.
-- [ ] `/healthz`, JSON logging in production, helmet with a CSP.
-- [ ] CI workflow (§12).
-- [ ] `docs/adr/` files for ADR-001 to ADR-006 (copied from the outline).
+- [x] Append project rules to the generated `AGENTS.md`: links to these docs and the key conventions from §5. The generated `CLAUDE.md` already imports it (`@AGENTS.md`).
+- [ ] The generated `AGENTS.md` also describes NestJS Observe, an optional hosted telemetry service. Nothing is sent unless you link it; keep or delete that section (for now `AGENTS.md` says it is an option, not a decision).
+- [x] Add `.editorconfig` and `.env.example`.
+- [x] Config module with a zod-validated environment.
+- [x] Views: LiquidJS engine, base layout, header and footer partials, 404 and 500 pages.
+- [x] Client build: Vite and Tailwind; `client/main.ts` mounts islands; a manifest-based asset helper for templates.
+- [x] `ContentModule`, its schemas and `content:validate`, plus one sample lesson with `timing.yaml`. Its placeholder video is git-ignored: create it with `npm run media:sample` (needs ffmpeg).
+- [x] The lesson page with the demo player island (speed, skips, single-line and A-B loops, shadowing, keyboard shortcuts, a timeline with sections and beats, WebVTT captions, and a script that follows the video). This is the vertical slice.
+- [x] `/healthz`, JSON logging in production, helmet with a CSP.
+- [x] CI workflow (§12): `.github/workflows/ci.yml` runs `npm run check`.
+- [x] ADRs: ADR-001 to ADR-006 stay in the outline's table; new decisions and revisions get their own file in `docs/adr/`, starting with ADR-007.
 
 ## 4. Everyday commands
 
@@ -141,8 +142,11 @@ git commit -m "chore: scaffold NestJS 12 app"
 | `npm run typecheck` | `tsc --noEmit` | Added in P0 |
 | `npm test` | Vitest unit tests | Scaffold |
 | `npm run test:e2e` | Vitest and Supertest against the running app | Scaffold |
-| `npm run test:browser` | Playwright flows (player, trainers) | Added in P0–P1 |
-| `npm run content:validate` | Validate every file under `content/` | Added in P0 |
+| `npm run check` | Everything CI runs: lint, typecheck, unit tests, content validation, build, e2e | Added in P0 |
+| `npm run test:browser` | Playwright browser tests: the demo player's behaviour in a real browser, the lesson page at 360, 768 and 1280 px, and an axe accessibility scan. Starts the built app itself on port 3100. Needs `npm run media:sample` once and a fresh `npm run build` first (it runs `node dist/main`) | Added in P0 |
+| `npm run test:browser:ui` | The same tests in Playwright's interactive window | Added in P0 |
+| `npm run content:validate` | Validate every file under `content/` (runs directly with tsx, so it's safe while the dev server runs) | Added in P0 |
+| `npm run media:sample` | Create the sample lesson's placeholder video and poster in `media/` (needs ffmpeg) | Added in P0 |
 | `npm run content:import-srt -- <file.srt> <timing.yaml>` | Turn a subtitle file whose lines start with `甲：` or `乙：` into `timing.yaml` lines | Added in P1 |
 | `npm run db:migrate`, `npm run db:seed` | Database migrations and seed data | Added in P2 |
 
@@ -164,13 +168,14 @@ The app runs at http://localhost:3000 (the scaffold's default `PORT`).
 **Templates (LiquidJS)**
 
 - Pages extend layouts and include partials; partials take explicit parameters (`{% render %}`).
-- Output is escaped by default. Use `| raw` only for HTML produced by our own Markdown renderer.
+- Output is escaped by default. Use `| raw` only for HTML the server generates itself: rendered Markdown (raw HTML disabled) and asset tags.
 - No business logic in templates: controllers pass ready-to-render view models.
 
 **Client islands**
 
 - One entry per island in `client/islands/`, mounted on `[data-island="name"]` and loaded with a dynamic `import()` so each page downloads only what it uses.
-- Data comes from a `<script type="application/json">` element next to the island (P1) or from `/api/v1` (P2 onward). No global state library.
+- Islands enhance server-rendered markup and read their data from it (`data-*` attributes), from a `<script type="application/json">` block for data that isn't displayed, or from `/api/v1` (P2 onward). No global state library.
+- Helpers shared by server and browser live in `src/common/`. Browser code may import them; server code never imports from `client/`.
 - UI strings come from the page rather than being hard-coded, so the English UI needs no code changes.
 
 **Styling**
@@ -278,6 +283,13 @@ ffmpeg -ss 00:00:05 -i lesson.mp4 -frames:v 1 -q:v 2 lesson.jpg
 
 A bug fix starts with a failing test when practical. Never delete or skip a test to get a green build.
 
+**Browser tests with video.** The player's tests play the sample video, which behaves differently from ordinary pages:
+
+- `playFrom()` in `test/browser/lesson-player.browser-spec.ts` returns only once the clock has really moved. `paused` turns false the moment play is requested, while the video may still be loading; seeking again in that window stalls playback under load.
+- Assert what an action does (the video moved by about five seconds; the playhead matches the video's position), not where the video ends up. The video keeps playing while a click travels.
+- A test that must hold the video request back is annotated `navigates-itself` and opens the page itself, so its route is in place before the page asks for the video.
+- When one fails, the report ends with the video's event timeline (`play`, `seeking`, `waiting`, `playing`, `pause` with `readyState`). Read it before changing anything: it tells a pause from a stall from missing data.
+
 ## 11. Definition of done
 
 A change is done when:
@@ -299,7 +311,7 @@ CI runs on every pull request and on `main`, on GitHub Actions or Gitee Go (open
 4. `npm run content:validate`
 5. `npm run build`
 6. `npm run test:e2e`
-7. `npm run test:browser` (on `main` and before releases)
+7. `npm run test:browser`, in a second CI job, after `npx playwright install --with-deps chromium` and `npm run media:sample`
 
 **Release flow**
 

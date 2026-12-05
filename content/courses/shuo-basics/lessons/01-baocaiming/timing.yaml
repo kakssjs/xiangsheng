@@ -1,0 +1,21 @@
+# Timing for the 40-second placeholder video (npm run media:sample).
+# The dish list is the traditional opening of 《报菜名》; the dialogue around it is sample text.
+duration: 40
+sections:
+  - { start: 0, label: 垫话 }
+  - { start: 9, label: 正活 }
+  - { start: 31, label: 底 }
+beats:
+  - { at: 14.5, kind: breath, note: 句尾偷气，不要停顿 }
+  - { at: 35, kind: baofu, note: 停半拍再抖 }
+lines:
+  - { start: 0.5, end: 3.5, role: 甲, text: 今天咱们练一段贯口。 }
+  - { start: 3.5, end: 5.5, role: 乙, text: 练哪段？ }
+  - { start: 5.5, end: 9, role: 甲, text: 《报菜名》，您听好了。 }
+  - { start: 9, end: 14.5, role: 甲, text: 蒸羊羔、蒸熊掌、蒸鹿尾儿、烧花鸭、烧雏鸡、烧子鹅 }
+  - { start: 14.5, end: 20, role: 甲, text: 卤猪、卤鸭、酱鸡、腊肉、松花、小肚儿 }
+  - { start: 20, end: 24, role: 甲, text: 晾肉、香肠儿…… }
+  - { start: 24, end: 27, role: 乙, text: 您先喘口气儿。 }
+  - { start: 27, end: 31, role: 甲, text: 喘气儿可以，不能让您听出来。 }
+  - { start: 31, end: 35, role: 乙, text: 那您刚才那口气儿呢？ }
+  - { start: 35, end: 39, role: 甲, text: 偷着喘的！ }

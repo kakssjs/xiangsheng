@@ -1,0 +1,129 @@
+{% layout 'layouts/base' %}
+{% block title %}{{ lesson.title }} · {{ course.title }} · 津门相声学堂{% endblock %}
+{% block content %}
+<nav aria-label="面包屑" class="text-sm text-ink-soft">
+  <a href="/learn">课程</a> / <a href="/learn/{{ course.slug }}">{{ course.title }}</a> / <span aria-current="page">{{ lesson.title }}</span>
+</nav>
+
+<header class="mt-3">
+  <h1 class="font-serif text-3xl font-bold">{{ lesson.title }}</h1>
+  {% if lesson.titleEn %}<p lang="en" class="text-ink-soft">{{ lesson.titleEn }}</p>{% endif %}
+  <p class="mt-2 text-sm text-ink-soft">{{ lesson.skill | label: 'skill' }} · 难度 {{ lesson.level }} · 约 {{ lesson.durationMin }} 分钟</p>
+</header>
+
+{% if lesson.status == 'draft' %}
+<p role="note" class="mt-4 rounded border border-vermilion/40 bg-vermilion/5 px-4 py-3 text-sm">
+  草稿：本课是示例内容，只在开发环境显示，发布前须由老师提供示范并审定。
+</p>
+{% endif %}
+
+{%- comment -%}
+  The demo player. Without JavaScript this is a native video (with captions), the timeline and
+  the full script; client/islands/lesson-player.ts adds speed, skips, loops, shadowing and
+  keyboard shortcuts, and makes the script follow the video.
+{%- endcomment -%}
+<section data-island="lesson-player" aria-label="示范与台本" class="mt-6 grid gap-6 lg:grid-cols-[3fr_2fr]">
+  <div data-player-stage class="space-y-4">
+    <video data-player-video class="aspect-video w-full rounded-lg bg-ink" controls preload="metadata" playsinline
+      src="{{ lesson.video | media_url }}"{% if lesson.poster %} poster="{{ lesson.poster | media_url }}"{% endif %}>
+      {% if captionsUrl %}<track kind="captions" src="{{ captionsUrl }}" srclang="zh" label="中文" default>{% endif %}
+      你的浏览器无法播放这段视频。
+    </video>
+    <script type="application/json" data-player-messages>{{ messages | json_script | raw }}</script>
+
+    {%- comment -%}
+      A map of the demo: sections as labelled blocks, beats as ticks. Positions come from the
+      server (sectionSpans) and the island, never from inline styles.
+    {%- endcomment -%}
+    {% if lesson.timing and sections.size > 0 %}
+    <div data-timeline class="rounded-lg border border-ink/10 bg-white/60 p-3 text-sm">
+      <div class="flex items-baseline justify-between gap-3">
+        <h2 class="font-medium text-ink-soft">段落</h2>
+        <span class="text-xs tabular-nums text-ink-soft">全长 {{ lesson.timing.duration | mmss }}</span>
+      </div>
+      <div data-timeline-track data-duration="{{ lesson.timing.duration }}" class="relative mt-3 h-8 overflow-hidden rounded bg-paper-deep">
+        {% for section in sections %}
+        <button type="button" data-seek="{{ section.start }}" data-left="{{ section.left }}" data-width="{{ section.width }}"
+          aria-label="{{ section.label }}，{{ section.start | mmss }}"
+          class="absolute inset-y-0 truncate bg-vermilion/15 px-1.5 text-left text-xs leading-8 hover:bg-vermilion/30 sm:px-2">
+          {{ section.label }} <span class="hidden tabular-nums text-ink-soft sm:inline">{{ section.start | mmss }}</span>
+        </button>
+        {% endfor %}
+        {% for beat in lesson.timing.beats %}
+        <span data-beat="{{ beat.kind }}" data-at="{{ beat.at }}" aria-hidden="true" class="absolute inset-y-0 w-0.5 -translate-x-1/2 bg-ink/70"></span>
+        {% endfor %}
+        <span data-timeline-playhead aria-hidden="true" class="absolute inset-y-0 w-0.5 bg-vermilion"></span>
+      </div>
+    </div>
+    {% endif %}
+
+    {% if lesson.timing and lesson.timing.beats.size > 0 %}
+    <details class="rounded-lg border border-ink/10 bg-white/60 p-3 text-sm">
+      <summary class="cursor-pointer font-medium text-ink-soft">气口、包袱等记号（{{ lesson.timing.beats.size }} 处）</summary>
+      <ul class="mt-2 space-y-1">
+        {% for beat in lesson.timing.beats %}
+        <li>
+          <button type="button" data-seek="{{ beat.at }}" class="flex w-full items-baseline gap-3 rounded px-2 py-1.5 text-left hover:bg-paper-deep">
+            <span class="shrink-0 rounded bg-ink/80 px-1.5 text-xs font-bold text-white">{{ beat.kind | label: 'beat' }}</span>
+            <span class="grow">{{ beat.note }}</span>
+            <span class="shrink-0 text-xs tabular-nums text-ink-soft">{{ beat.at | mmss }}</span>
+          </button>
+        </li>
+        {% endfor %}
+      </ul>
+    </details>
+    {% endif %}
+
+    <div data-player-controls hidden class="space-y-3 text-sm">
+      <div role="group" aria-label="播放速度" class="flex flex-wrap items-center gap-2">
+        <span class="w-10 text-ink-soft">速度</span>
+        {% for rate in speeds %}
+        <button type="button" data-speed="{{ rate }}" aria-pressed="{% if rate == 1 %}true{% else %}false{% endif %}"
+          class="rounded border border-ink/20 px-2.5 py-1 tabular-nums hover:border-vermilion aria-pressed:border-vermilion aria-pressed:bg-vermilion aria-pressed:text-white">{{ rate }}×</button>
+        {% endfor %}
+      </div>
+      <div role="group" aria-label="循环练习" class="flex flex-wrap items-center gap-2">
+        <span class="w-10 text-ink-soft">循环</span>
+        <button type="button" data-loop="line" class="rounded border border-ink/20 px-2.5 py-1 hover:border-vermilion">循环当前句</button>
+        <button type="button" data-loop="a" class="rounded border border-ink/20 px-2.5 py-1 hover:border-vermilion">设 A 点</button>
+        <button type="button" data-loop="b" class="rounded border border-ink/20 px-2.5 py-1 hover:border-vermilion">设 B 点</button>
+        <button type="button" data-loop="clear" disabled class="rounded border border-ink/20 px-2.5 py-1 hover:border-vermilion disabled:opacity-40 disabled:hover:border-ink/20">取消循环</button>
+        <span data-loop-status aria-live="polite" class="text-ink-soft"></span>
+      </div>
+      <div role="group" aria-label="走带与显示" class="flex flex-wrap items-center gap-2">
+        <span class="w-10 text-ink-soft">播放</span>
+        <button type="button" data-skip="-{{ skipSeconds }}" class="rounded border border-ink/20 px-2.5 py-1 hover:border-vermilion">后退 {{ skipSeconds }} 秒</button>
+        <button type="button" data-skip="{{ skipSeconds }}" class="rounded border border-ink/20 px-2.5 py-1 hover:border-vermilion">前进 {{ skipSeconds }} 秒</button>
+        <button type="button" data-shadow aria-pressed="false" class="rounded border border-ink/20 px-2.5 py-1 hover:border-vermilion aria-pressed:border-jade aria-pressed:bg-jade aria-pressed:text-white">跟读</button>
+        <button type="button" data-fullscreen class="rounded border border-ink/20 px-2.5 py-1 hover:border-vermilion">全屏</button>
+      </div>
+    </div>
+  </div>
+
+  {% if lesson.timing %}
+  <div>
+    <h2 class="text-sm font-medium text-ink-soft">台本 <span class="font-normal">（点一句，跳到那里）</span></h2>
+    <ol data-script class="relative mt-2 max-h-[28rem] space-y-1 overflow-y-auto rounded-lg border border-ink/10 bg-white/60 p-2">
+      {% for line in lesson.timing.lines %}
+      <li>
+        <button type="button" data-line data-start="{{ line.start }}" data-end="{{ line.end }}"
+          class="flex w-full items-baseline gap-3 rounded px-2 py-1.5 text-left hover:bg-paper-deep aria-[current=true]:bg-vermilion/10 aria-[current=true]:shadow-[inset_3px_0_0_var(--color-vermilion)]">
+          <span class="shrink-0 rounded px-1.5 text-xs font-bold text-white {% if line.role == '甲' %}bg-vermilion{% else %}bg-jade{% endif %}">{{ line.role }}</span>
+          <span class="grow">{{ line.text }}</span>
+          <span class="shrink-0 text-xs tabular-nums text-ink-soft">{{ line.start | mmss }}</span>
+        </button>
+      </li>
+      {% endfor %}
+    </ol>
+  </div>
+  {% endif %}
+</section>
+
+<article class="lesson-notes mt-10 max-w-3xl">
+  {{ lesson.bodyHtml | raw }}
+</article>
+
+<footer class="mt-10 border-t border-ink/10 pt-4 text-sm text-ink-soft">
+  台本：{{ lesson.rights.script | label: 'script' }} · 视频：{{ lesson.rights.video | label: 'video' }}
+</footer>
+{% endblock %}

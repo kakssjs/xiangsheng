@@ -1,0 +1,38 @@
+# Runs the same checks as `npm run check` (docs/WORKFLOW.md §12), then the browser tests.
+# GitHub Actions is the default until decision D7 (repository host) is made.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+
+  # The player's tests play the sample video in a real browser, so they need a browser and
+  # ffmpeg (for npm run media:sample).
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
+      - run: npm run media:sample
+      # test:browser starts the built app (node dist/main), so build first.
+      - run: npm run build
+      - run: npm run test:browser

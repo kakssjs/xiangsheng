@@ -1,0 +1,21 @@
+{% layout 'layouts/base' %}
+{% block content %}
+<section class="py-6">
+  <h1 class="font-serif text-3xl font-bold sm:text-4xl">学天津相声，从看懂一段示范开始</h1>
+  <p class="mt-3 max-w-2xl text-lg text-ink-soft">看示范、慢放、循环、模仿、练习：把“说学逗唱”拆开来学，再去茶馆听现场。</p>
+  <p class="mt-6">
+    <a href="/learn" class="inline-block rounded bg-vermilion px-5 py-2.5 font-medium text-white no-underline hover:bg-vermilion-deep hover:text-white">开始学习</a>
+  </p>
+</section>
+
+<section class="mt-8" aria-labelledby="courses-heading">
+  <h2 id="courses-heading" class="font-serif text-2xl font-bold">课程</h2>
+  {% if courses.size > 0 %}
+  <ul class="mt-4 grid gap-4 sm:grid-cols-2">
+    {% for course in courses %}{% render 'partials/course-card', course: course %}{% endfor %}
+  </ul>
+  {% else %}
+  <p class="mt-4 text-ink-soft">课程正在准备中。</p>
+  {% endif %}
+</section>
+{% endblock %}

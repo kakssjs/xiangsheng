@@ -1,0 +1,13 @@
+{% layout 'layouts/base' %}
+{% block title %}课程 · 津门相声学堂{% endblock %}
+{% block content %}
+<h1 class="font-serif text-3xl font-bold">课程</h1>
+<p class="mt-2 text-ink-soft">按“说学逗唱”和捧逗配合分课，每课围绕一段示范。</p>
+{% if courses.size > 0 %}
+<ul class="mt-6 grid gap-4 sm:grid-cols-2">
+  {% for course in courses %}{% render 'partials/course-card', course: course %}{% endfor %}
+</ul>
+{% else %}
+<p class="mt-6 text-ink-soft">课程正在准备中。</p>
+{% endif %}
+{% endblock %}

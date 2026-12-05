@@ -322,7 +322,7 @@ async function loadGlossary(
   );
 }
 
-async function loadLinkGroups(
+  async function loadLinkGroups(
   dir: string,
   performers: ReadonlySet<string>,
   pieceSlugs: ReadonlySet<string>,
@@ -399,12 +399,25 @@ async function loadLinkGroups(
   return groups;
 }
 
+/**
+ * Like readYamlFile, but a missing file is fine: links and the timeline are optional
+ * content, and a repository without them is valid (an empty directory view).
+ */
+async function readOptionalYamlFile<T>(
+  file: string,
+  schema: ZodType<T>,
+  report: Report,
+): Promise<T | undefined> {
+  if (!(await exists(file))) return undefined;
+  return readYamlFile(file, schema, report);
+}
+
 /** Sorts timeline entries by date, keeping the loader's validation order for duplicates. */
 async function loadTimeline(
   file: string,
   report: Report,
 ): Promise<TimelineEntry[]> {
-  const data = await readYamlFile(file, timelineFileSchema, report);
+  const data = await readOptionalYamlFile(file, timelineFileSchema, report);
   if (!data) return [];
   return data.entries
     .map((entry) => ({

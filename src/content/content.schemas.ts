@@ -91,6 +91,23 @@ export const BEAT_KINDS = [
 ] as const;
 export type BeatKind = (typeof BEAT_KINDS)[number];
 
+/**
+ * A reading an author gives for one character, with tone marks: "dǔ", not "du3" or "DǓ".
+ * Lower-case letters with their tone marks; a final "r" is erhua ("qìr").
+ */
+const readingSchema = z
+  .string()
+  .regex(
+    /^[\p{Ll}\p{M}]+r?$/u,
+    'must be one syllable in lower-case pinyin with tone marks, e.g. "dǔ" (a final r marks erhua)',
+  );
+
+/** Readings for characters of one line, each keyed by one character of that line. */
+const readingsSchema = z.record(z.string().length(1), readingSchema);
+
+/** A note on how a line is said: a Tianjin pronunciation, a dialect word, what a phrase means. */
+const lineNoteSchema = z.string().trim().min(1).max(200);
+
 /** content/courses/<course>/lessons/<nn>-<lesson>/timing.yaml. Times are seconds from the start of the video. */
 export const timingFileSchema = z
   .strictObject({
@@ -114,6 +131,8 @@ export const timingFileSchema = z
           end: secondsSchema,
           role: z.enum(ROLES),
           text: z.string().min(1),
+          note: lineNoteSchema.optional(),
+          readings: readingsSchema.optional(),
         }),
       )
       .min(1),
@@ -151,6 +170,18 @@ export const timingFileSchema = z
     timing.beats.forEach((beat, index) => {
       if (beat.at > timing.duration) {
         report(['beats', index, 'at'], 'is past the end of the video');
+      }
+    });
+    // A reading is for a character of this line. One for a character that isn't there would
+    // never be used, so it is reported rather than quietly ignored.
+    timing.lines.forEach((line, index) => {
+      for (const char of Object.keys(line.readings ?? {})) {
+        if (!line.text.includes(char)) {
+          report(
+            ['lines', index, 'readings', char],
+            `the line has no "${char}" to give a reading to`,
+          );
+        }
       }
     });
   });

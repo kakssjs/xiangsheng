@@ -5,6 +5,7 @@ import { envSchema } from './config/env.schema.js';
 import { ContentModule } from './content/content.module.js';
 import { HealthModule } from './health/health.module.js';
 import { LearnModule } from './learn/learn.module.js';
+import { PracticeModule } from './practice/practice.module.js';
 
 @Module({
   imports: [
@@ -12,6 +13,7 @@ import { LearnModule } from './learn/learn.module.js';
     ContentModule,
     HealthModule,
     LearnModule,
+    PracticeModule,
   ],
   controllers: [AppController],
 })

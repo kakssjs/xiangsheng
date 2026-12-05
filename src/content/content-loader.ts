@@ -13,6 +13,7 @@ import {
   slugSchema,
   timingFileSchema,
   linkGroupSchema,
+  timelineFileSchema,
   type PieceFile,
   type Timing,
 } from './content.schemas.js';
@@ -23,6 +24,7 @@ import type {
   Link,
   LinkGroup,
   Piece,
+  TimelineEntry,
 } from './content.types.js';
 import { dictionary } from './pinyin-pro-dictionary.js';
 import { toSyllables, type AnnotatedTiming } from './pinyin.js';
@@ -38,6 +40,7 @@ export interface LoadedContent {
   glossary: GlossaryTerm[];
   pieces: Piece[];
   linkGroups: LinkGroup[];
+  timeline: TimelineEntry[];
   issues: ContentIssue[];
 }
 
@@ -110,7 +113,11 @@ export async function loadContent(contentDir: string): Promise<LoadedContent> {
     new Set(pieces.map((piece) => piece.slug)),
     report,
   );
-  return { courses, glossary, pieces, linkGroups, issues };
+  const timeline = await loadTimeline(
+    join(contentDir, 'history', 'timeline.yaml'),
+    report,
+  );
+  return { courses, glossary, pieces, linkGroups, timeline, issues };
 }
 
 export function formatIssues(issues: readonly ContentIssue[]): string {
@@ -390,6 +397,24 @@ async function loadLinkGroups(
     });
   }
   return groups;
+}
+
+/** Sorts timeline entries by date, keeping the loader's validation order for duplicates. */
+async function loadTimeline(
+  file: string,
+  report: Report,
+): Promise<TimelineEntry[]> {
+  const data = await readYamlFile(file, timelineFileSchema, report);
+  if (!data) return [];
+  return data.entries
+    .map((entry) => ({
+      date: entry.date,
+      year: Number(entry.date.slice(0, 4)),
+      title: entry.title,
+      description: entry.description,
+      sources: entry.sources,
+    }))
+    .sort((a, b) => a.date.localeCompare(b.date) || a.title.localeCompare(b.title, 'zh'));
 }
 
 async function readYamlFile<T>(

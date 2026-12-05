@@ -316,3 +316,33 @@ export const linkGroupSchema = z.strictObject({
   description: z.string().min(1).max(300).optional(),
   links: z.array(linkEntrySchema).min(1),
 });
+
+/** One entry in content/history/timeline.yaml (outline §9): a dated fact with its sources. */
+export const timelineEntrySchema = z.strictObject({
+  /** Sortable date: YYYY for a year, YYYY-MM or YYYY-MM-DD for a finer date. */
+  date: z.string().regex(/^\d{4}(-\d{2})?(-\d{2})?$/, 'must be YYYY, YYYY-MM or YYYY-MM-DD'),
+  title: z.string().min(1).max(120),
+  description: z.string().min(1).max(600),
+  /** Where the fact comes from; every timeline entry cites at least one source (§9, §15). */
+  sources: z.array(z.url()).min(1),
+});
+
+/** content/history/timeline.yaml */
+export const timelineFileSchema = z
+  .strictObject({
+    entries: z.array(timelineEntrySchema).min(1),
+  })
+  .superRefine((file, ctx) => {
+    const seen = new Set<string>();
+    file.entries.forEach((entry, index) => {
+      const key = `${entry.date}|${entry.title}`;
+      if (seen.has(key)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['entries', index],
+          message: `duplicate timeline entry "${entry.title}" (${entry.date})`,
+        });
+      }
+      seen.add(key);
+    });
+  });

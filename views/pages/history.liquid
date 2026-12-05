@@ -1,0 +1,35 @@
+{% layout 'layouts/base' %}
+{% block title %}天津相声历史 · 津门相声学堂{% endblock %}
+{% block content %}
+<header class="mt-3">
+  <h1 class="font-serif text-3xl font-bold">天津相声历史</h1>
+  <p class="mt-2 max-w-2xl text-sm text-ink-soft">
+    从撂地到茶园，从改进到复兴：天津相声百年的主要节点，按年代排列。每条史实都注明来源；本页示例条目发布前须由老师或历史研究者审定。
+  </p>
+</header>
+
+<div class="mt-6 max-w-3xl">
+  {% for decade in decades %}
+  <section class="relative border-l-2 border-paper-deep pl-6 pb-8" aria-labelledby="decade-{{ decade.label }}">
+    <h2 id="decade-{{ decade.label }}" class="font-serif text-xl font-bold text-vermilion">{{ decade.label }}</h2>
+    <ol class="mt-4 space-y-6">
+      {% for entry in decade.entries %}
+      <li>
+        <div class="flex items-baseline gap-3">
+          <span class="shrink-0 rounded bg-ink/80 px-1.5 text-xs font-bold tabular-nums text-white">{{ entry.date }}</span>
+          <h3 class="font-medium">{{ entry.title }}</h3>
+        </div>
+        <p class="mt-1 text-sm leading-relaxed text-ink-soft">{{ entry.description }}</p>
+        <p class="mt-1 text-xs text-ink-soft">
+          来源：
+          {% for source in entry.sources %}
+          <a href="{{ source }}" rel="noopener" target="_blank" class="text-vermilion hover:underline">{{ source }}</a>{% if not forloop.last %} · {% endif %}
+          {% endfor %}
+        </p>
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -141,6 +141,15 @@ describe('Site (e2e)', () => {
     expect(response.text).toContain('href="/links"');
   });
 
+  it('serves the history timeline grouped by decade with cited sources', async () => {
+    const response = await browse('/explore/history').expect(200);
+    expect(response.text).toContain('天津相声历史');
+    expect(response.text).toContain('1900s');
+    expect(response.text).toContain('相声传入天津');
+    // Every fact cites its source (outline §9).
+    expect(response.text).toContain('https://www.tj.gov.cn/tj/tjwh/');
+  });
+
   it('reports health', async () => {
     const response = await request(app.getHttpServer())
       .get('/healthz')

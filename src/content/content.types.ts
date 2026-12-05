@@ -98,3 +98,14 @@ export interface LinkGroup {
   description?: string;
   links: Link[];
 }
+
+/** One dated entry of the Tianjin crosstalk timeline, as the page sees it. */
+export interface TimelineEntry {
+  /** The date as written in the file: YYYY, YYYY-MM or YYYY-MM-DD. */
+  date: string;
+  /** The year, for grouping entries into decades. */
+  year: number;
+  title: string;
+  description: string;
+  sources: string[];
+}

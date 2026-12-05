@@ -15,6 +15,7 @@ import type {
   Lesson,
   LinkGroup,
   Piece,
+  TimelineEntry,
 } from './content.types.js';
 
 /**
@@ -33,6 +34,7 @@ export class ContentService implements OnModuleInit, OnModuleDestroy {
   private glossary: GlossaryTerm[] = [];
   private pieces: Piece[] = [];
   private linkGroups: LinkGroup[] = [];
+  private timeline: TimelineEntry[] = [];
   private watcher?: FSWatcher;
   private reloadTimer?: NodeJS.Timeout;
 
@@ -43,9 +45,8 @@ export class ContentService implements OnModuleInit, OnModuleDestroy {
   }
 
   async onModuleInit(): Promise<void> {
-    const { courses, glossary, pieces, linkGroups, issues } = await loadContent(
-      this.contentDir,
-    );
+    const { courses, glossary, pieces, linkGroups, timeline, issues } =
+      await loadContent(this.contentDir);
     if (issues.length > 0) {
       throw new Error(
         `Content has ${issues.length} problem(s) (see "npm run content:validate"):\n${formatIssues(issues)}`,
@@ -55,8 +56,9 @@ export class ContentService implements OnModuleInit, OnModuleDestroy {
     this.glossary = glossary;
     this.pieces = pieces;
     this.linkGroups = linkGroups;
+    this.timeline = timeline;
     this.logger.log(
-      `Loaded ${courses.length} course(s), ${glossary.length} glossary term(s), ${pieces.length} piece(s) and ${linkGroups.length} link group(s) from ${this.contentDir}`,
+      `Loaded ${courses.length} course(s), ${glossary.length} glossary term(s), ${pieces.length} piece(s), ${linkGroups.length} link group(s) and ${timeline.length} timeline entr(y/ies) from ${this.contentDir}`,
     );
     if (this.reloadOnChange) this.watchForChanges();
   }
@@ -104,6 +106,10 @@ export class ContentService implements OnModuleInit, OnModuleDestroy {
     return this.linkGroups;
   }
 
+  listTimeline(): TimelineEntry[] {
+    return this.timeline;
+  }
+
   private isVisible(item: Pick<Course, 'status'>): boolean {
     return this.includeDrafts || item.status === 'published';
   }
@@ -117,7 +123,7 @@ export class ContentService implements OnModuleInit, OnModuleDestroy {
 
   private async reload(): Promise<void> {
     try {
-      const { courses, glossary, pieces, linkGroups, issues } =
+      const { courses, glossary, pieces, linkGroups, timeline, issues } =
         await loadContent(this.contentDir);
       if (issues.length > 0) {
         this.logger.error(
@@ -129,6 +135,7 @@ export class ContentService implements OnModuleInit, OnModuleDestroy {
       this.glossary = glossary;
       this.pieces = pieces;
       this.linkGroups = linkGroups;
+      this.timeline = timeline;
       this.logger.log('Content reloaded');
     } catch (error) {
       this.logger.error(

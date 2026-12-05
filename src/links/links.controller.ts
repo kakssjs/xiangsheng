@@ -1,4 +1,10 @@
-import { Controller, Get, NotFoundException, Param, Render } from '@nestjs/common';
+import {
+  Controller,
+  Get,
+  NotFoundException,
+  Param,
+  Render,
+} from '@nestjs/common';
 import { ContentService } from '../content/content.service.js';
 import { BilibiliService } from './bilibili.service.js';
 import { bvidFromUrl } from '../common/bilibili.js';
@@ -20,13 +26,29 @@ export class LinksController {
   @Get()
   @Render('pages/links')
   directory() {
-    // No embeds on the directory page: a link card always shows the official URL, so the
-    // learner lands on the platform itself and the CSP never needs frame-src here.
-    return { groups: this.content.listLinkGroups() };
+    return {
+      groups: this.content
+        .listLinkGroups()
+        .map((group) => ({
+          ...group,
+          links: group.links.map((link) => ({
+            ...link,
+            embedUrl:
+              link.platform === 'bilibili' &&
+              link.embeddable &&
+              bvidFromUrl(link.url)
+                ? `https://player.bilibili.com/player.html?bvid=${bvidFromUrl(link.url)}&autoplay=0&muted=0`
+                : undefined,
+          })),
+        })),
+    };
   }
 
   @Get(':group/:index.json')
-  async linkMetadata(@Param('group') group: string, @Param('index') index: string) {
+  async linkMetadata(
+    @Param('group') group: string,
+    @Param('index') index: string,
+  ) {
     const groupPosition = Number(group);
     const linkPosition = Number(index);
     if (!Number.isInteger(groupPosition) || !Number.isInteger(linkPosition)) {

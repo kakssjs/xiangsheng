@@ -61,6 +61,12 @@
   <p class="mt-3 text-xs leading-relaxed text-ink-soft">原平台播放 · 独立观摩问题与练习 · 内嵌受限时可打开原站</p>
 </section>
 
+<section class="mt-10" aria-labelledby="videos-heading">
+  <div class="flex flex-wrap items-end justify-between gap-3"><h2 id="videos-heading" class="font-serif text-2xl font-bold">更多真实视频 · {{ videoLinks.size }} 条观摩资源</h2><a href="/links">打开全部视频与播放器 →</a></div>
+  <p class="mt-2 text-sm text-ink-soft">央视网官方演出、B站讲解与抖音曲艺社现场。B站提供官方内嵌播放器，其他平台点击原站播放；来源核对不代表所有地区均可免登录观看。</p>
+  <ul class="mt-4 grid gap-3 sm:grid-cols-2">{% for video in videoLinks %}<li class="rounded-lg border border-ink/15 bg-white/60 p-4"><span class="text-xs text-jade">{% if video.platform == 'other' %}央视网{% else %}{{ video.platformName }}{% endif %} · 真人视频</span><h3 class="mt-2 font-medium"><a href="{{ video.url }}" target="_blank" rel="noopener noreferrer">{{ video.title }} ↗</a></h3><p class="mt-2 text-xs leading-relaxed text-ink-soft">{{ video.note }}</p></li>{% endfor %}</ul>
+</section>
+
 <section class="mt-10" aria-labelledby="skills-heading">
   <p class="text-xs tracking-widest text-vermilion">02 / 先认门道，再下功夫</p>
   <h2 id="skills-heading" class="mt-2 font-serif text-2xl font-bold">说、学、逗、唱，从哪里入门？</h2>

@@ -1,31 +1,113 @@
 {% layout 'layouts/base' %}
 {% block content %}
-<section class="py-6">
-  <h1 class="font-serif text-3xl font-bold sm:text-4xl">学天津相声，从看懂一段示范开始</h1>
-  <p class="mt-3 max-w-2xl text-lg text-ink-soft">看真人讲解与演出，带着问题听，暂停模仿，再用词典与练习工具巩固：先说清楚，再学节奏与捧逗。</p>
-  <p class="mt-6">
-    <a href="/learn/shuo-basics/raokouling-rumen" class="inline-block rounded bg-vermilion px-5 py-2.5 font-medium text-white no-underline hover:bg-vermilion-deep hover:text-white">从真人视频开始学习</a>
-  </p>
+<section class="grid items-center gap-6 border-b border-ink/15 pb-8 lg:grid-cols-[1.15fr_1fr]" aria-labelledby="home-title">
+  <div class="py-4">
+    <p class="text-xs font-medium tracking-[0.2em] text-vermilion">津门相声学堂 · 从听到说</p>
+    <h1 id="home-title" class="mt-4 font-serif text-4xl leading-tight font-bold sm:text-5xl">相声，听出门道。<br><span class="text-vermilion">开口，也有章法。</span></h1>
+    <p class="mt-5 max-w-lg leading-relaxed text-ink-soft">一桌、一扇，两个人的一来一往。看真人讲解，听清尺寸与气口，再从一段绕口令开始，把“说学逗唱”慢慢练进日常。</p>
+    <div class="mt-6 flex flex-wrap items-center gap-4">
+      <a href="/learn/shuo-basics/raokouling-rumen" class="inline-block rounded bg-vermilion px-5 py-3 text-sm font-medium text-white no-underline hover:bg-vermilion-deep hover:text-white">从真人视频开始学习 →</a>
+      <a href="/practice/raokouling" class="text-sm font-medium">先练一段绕口令</a>
+    </div>
+    <dl class="mt-7 flex flex-wrap gap-x-7 gap-y-3 border-t border-ink/10 pt-4">
+      <div><dt class="text-xs text-ink-soft">真人观摩课</dt><dd class="mt-1 font-serif text-2xl">{{ watchLessons.size }} <span class="font-sans text-xs text-ink-soft">节</span></dd></div>
+      <div><dt class="text-xs text-ink-soft">相声行话</dt><dd class="mt-1 font-serif text-2xl">{{ termCount }} <span class="font-sans text-xs text-ink-soft">条</span></dd></div>
+      <div><dt class="text-xs text-ink-soft">绕口令练习</dt><dd class="mt-1 font-serif text-2xl">{{ drillCount }} <span class="font-sans text-xs text-ink-soft">组</span></dd></div>
+    </dl>
+  </div>
+  <figure class="overflow-hidden rounded-t-[6rem] rounded-b-lg border border-ink/15 bg-paper-deep/70 p-4 sm:p-6">
+    <svg viewBox="0 0 420 300" class="w-full" role="img" aria-label="一桌一扇，两人对口的相声舞台插画">
+      <path d="M25 248V92Q25 22 95 22H325Q395 22 395 92V248" fill="none" class="stroke-vermilion/35" stroke-width="2"/>
+      <path d="M40 246V96Q40 38 99 38H321Q380 38 380 96V246" fill="none" class="stroke-vermilion/20"/>
+      <path d="M23 70Q74 95 60 238L23 247ZM397 70Q346 95 360 238L397 247Z" class="fill-vermilion/15"/>
+      <circle cx="147" cy="100" r="24" class="fill-paper stroke-ink" stroke-width="2"/>
+      <path d="M124 95Q122 68 148 69Q173 71 172 96Q158 81 124 95Z" class="fill-ink"/>
+      <path d="M124 130Q143 120 162 131L183 245H101Z" class="fill-jade"/>
+      <path d="M146 128V245M125 132L144 148L161 132" fill="none" class="stroke-paper/70" stroke-width="1.5"/>
+      <path d="M129 148L98 177L74 151M159 148L187 170L208 146" fill="none" class="stroke-jade" stroke-width="15" stroke-linecap="round"/>
+      <path d="M73 150L65 137M210 147L220 134" class="stroke-ink" stroke-width="3" stroke-linecap="round"/>
+      <path d="M59 144L40 115Q67 101 91 118L73 148Z" class="fill-paper stroke-ink" stroke-width="1.5"/>
+      <path d="M72 146L50 116M72 146L65 112M72 146L81 116" fill="none" class="stroke-ink/50"/>
+      <circle cx="282" cy="106" r="23" class="fill-paper stroke-ink" stroke-width="2"/>
+      <path d="M260 101Q258 76 284 76Q307 78 305 104Q280 87 260 101Z" class="fill-ink"/>
+      <path d="M262 136Q281 126 302 138L319 245H243Z" class="fill-vermilion"/>
+      <path d="M282 134V245M263 137L281 151L298 137" fill="none" class="stroke-paper/70" stroke-width="1.5"/>
+      <path d="M265 152L247 179L226 171M300 153L317 182L297 194" fill="none" class="stroke-vermilion" stroke-width="14" stroke-linecap="round"/>
+      <path d="M138 104H141M154 104H157M274 110H277M288 110H291" class="stroke-ink" stroke-width="3" stroke-linecap="round"/>
+      <path d="M143 116Q150 120 156 114M277 120Q283 124 290 118" fill="none" class="stroke-ink" stroke-width="1.5"/>
+      <path d="M212 177H334V190H212ZM222 190H324V248H222Z" class="fill-paper stroke-ink" stroke-width="2"/>
+      <path d="M222 200H324M235 211V236M248 211V236M261 211V236M274 211V236M287 211V236M300 211V236M313 211V236" class="stroke-vermilion/45"/>
+      <path d="M246 171H268V177H246Z" class="fill-vermilion"/>
+      <path d="M302 162H316V176H302ZM316 164Q331 164 320 173" fill="none" class="stroke-ink" stroke-width="2"/>
+      <path d="M31 251H389M48 260H372" class="stroke-ink" stroke-width="2"/>
+      <text x="210" y="286" text-anchor="middle" class="fill-vermilion font-serif text-sm" letter-spacing="8">说学逗唱 · 有来有往</text>
+    </svg>
+    <figcaption class="mt-2 flex items-center justify-between border-t border-ink/10 pt-3 text-xs text-ink-soft"><span>对口相声 · 舞台示意</span><a href="/glossary#penggen">认识捧逗 →</a></figcaption>
+  </figure>
 </section>
 
-<section class="mt-8 rounded-lg border border-ink/10 bg-white/60 p-4" aria-labelledby="watch-heading">
-  <h2 id="watch-heading" class="font-serif text-2xl font-bold">三节观摩课，有声音，也有练法</h2>
-  <ol class="mt-4 space-y-3">
+<section class="mt-9" aria-labelledby="watch-heading">
+  <div class="flex flex-wrap items-end justify-between gap-3"><div><p class="text-xs tracking-widest text-vermilion">01 / 看一段，学一点</p><h2 id="watch-heading" class="mt-2 font-serif text-2xl font-bold">真人观摩，有声音，也有练法</h2></div><a href="/learn/shuo-basics" class="text-sm">全部课程 →</a></div>
+  <ol class="mt-5 grid gap-4 sm:grid-cols-3">
     {% for lesson in watchLessons %}
-    <li><a href="/learn/{{ lesson.courseSlug }}/{{ lesson.slug }}">{{ lesson.title }}</a><p class="text-sm text-ink-soft">{{ lesson.source.publisher }} · 观摩与练习约 {{ lesson.durationMin }} 分钟</p></li>
+    <li class="flex flex-col rounded-lg border border-ink/15 bg-white/60 p-5">
+      <div class="flex items-center justify-between border-b border-ink/10 pb-3"><span class="font-serif text-3xl text-vermilion/75">0{{ forloop.index }}</span><span class="rounded-full border border-ink/15 px-2 py-1 text-xs text-ink-soft">{% if lesson.source.platform == 'bilibili' %}B站讲解{% else %}央视演出{% endif %} · {{ lesson.durationMin }} 分钟</span></div>
+      <h3 class="mt-4 grow font-serif text-lg leading-relaxed font-bold"><a href="/learn/{{ lesson.courseSlug }}/{{ lesson.slug }}" class="text-ink no-underline hover:text-vermilion">{{ lesson.title }}</a></h3>
+      <p class="mt-3 text-xs leading-relaxed text-ink-soft">{{ lesson.source.publisher }}</p>
+      <a href="/learn/{{ lesson.courseSlug }}/{{ lesson.slug }}" class="mt-5 text-sm font-medium">看原片，按步骤练 →</a>
+    </li>
     {% endfor %}
   </ol>
-  <p class="mt-4 text-sm text-ink-soft">视频由原平台播放；本站提供独立的观摩问题、练习步骤与自检，不代表演员在本站授课。内嵌受限时可直接打开原站。</p>
+  <p class="mt-3 text-xs leading-relaxed text-ink-soft">原平台播放 · 独立观摩问题与练习 · 内嵌受限时可打开原站</p>
 </section>
 
-<section class="mt-8" aria-labelledby="courses-heading">
+<section class="mt-10" aria-labelledby="skills-heading">
+  <p class="text-xs tracking-widest text-vermilion">02 / 先认门道，再下功夫</p>
+  <h2 id="skills-heading" class="mt-2 font-serif text-2xl font-bold">说、学、逗、唱，从哪里入门？</h2>
+  <div class="mt-5 grid gap-px overflow-hidden rounded-lg border border-ink/15 bg-ink/15 sm:grid-cols-2 lg:grid-cols-4">
+    <a href="/practice/raokouling" class="bg-paper px-5 py-5 text-ink no-underline hover:bg-paper-deep"><span class="font-serif text-4xl text-vermilion">说</span><h3 class="mt-3 font-medium">字清楚，话连贯</h3><p class="mt-2 text-sm leading-relaxed text-ink-soft">从绕口令、贯口开始，练吐字，也练语流里的停连。</p><span class="mt-4 block text-xs text-vermilion">进入绕口令练习 →</span></a>
+    <a href="/glossary#shuoxuedouchang" class="bg-paper px-5 py-5 text-ink no-underline hover:bg-paper-deep"><span class="font-serif text-4xl text-jade">学</span><h3 class="mt-3 font-medium">听语气，认人物</h3><p class="mt-2 text-sm leading-relaxed text-ink-soft">认识模仿与学唱，留意不同口音和人物的表达。</p><span class="mt-4 block text-xs text-vermilion">从行话词典了解 →</span></a>
+    <a href="/learn/shuo-basics/pengdou-tingbian" class="bg-paper px-5 py-5 text-ink no-underline hover:bg-paper-deep"><span class="font-serif text-4xl text-vermilion">逗</span><h3 class="mt-3 font-medium">有铺垫，有回应</h3><p class="mt-2 text-sm leading-relaxed text-ink-soft">听一次接话，想想笑声从哪儿来，别只忙着背下一句。</p><span class="mt-4 block text-xs text-vermilion">观摩捧逗配合 →</span></a>
+    <a href="/glossary#taipinggeci" class="bg-paper px-5 py-5 text-ink no-underline hover:bg-paper-deep"><span class="font-serif text-4xl text-jade">唱</span><h3 class="mt-3 font-medium">先认识板眼</h3><p class="mt-2 text-sm leading-relaxed text-ink-soft">从太平歌词、板眼等词条认识曲艺里的唱与节奏。</p><span class="mt-4 block text-xs text-vermilion">词典入门 →</span></a>
+  </div>
+</section>
+
+<section class="mt-10 grid gap-6 lg:grid-cols-2" aria-label="开口练习与行话入门">
+  <div class="rounded-lg bg-ink p-6 text-paper sm:p-7">
+    <p class="text-xs tracking-widest text-paper-deep">03 / 今天就开口</p>
+    <h2 class="mt-3 font-serif text-2xl font-bold">先把这句话，说清楚。</h2>
+    <p class="mt-1 text-sm text-paper-deep">{{ dailyDrill.title }} · 入门练习</p>
+    <blockquote class="mt-6 border-l-2 border-paper-deep/50 pl-4 font-serif text-xl leading-loose">{{ dailyDrill.text }}</blockquote>
+    <p class="mt-5 text-sm leading-relaxed text-paper-deep">{{ dailyDrill.focus }}</p>
+    <p class="mt-2 text-xs leading-relaxed text-paper-deep">先慢读，再计时；清楚比快更重要。完成记录只保存在当前浏览器。</p>
+    <a href="/practice/raokouling#drill-{{ dailyDrill.slug }}" class="mt-6 inline-block rounded bg-paper px-4 py-2.5 text-sm font-medium text-ink no-underline hover:bg-paper-deep hover:text-ink">进入练习，开始计时 →</a>
+  </div>
+  <div class="py-1">
+    <div class="flex items-end justify-between gap-3"><div><p class="text-xs tracking-widest text-vermilion">04 / 听懂行话</p><h2 class="mt-2 font-serif text-2xl font-bold">听相声，也要懂这几个词</h2></div><a href="/glossary" class="shrink-0 text-sm">全部 {{ termCount }} 条 →</a></div>
+    <dl class="mt-3 divide-y divide-ink/15">
+      {% for term in featuredTerms %}
+      <div class="py-4"><dt class="flex flex-wrap items-baseline gap-3"><a href="/glossary#{{ term.slug }}" class="font-serif text-xl font-bold text-ink">{{ term.term }}</a><span class="text-xs text-vermilion">{{ term.pinyin }}</span></dt><dd class="mt-2 text-sm leading-relaxed text-ink-soft">{{ term.definitionZh }}</dd></div>
+      {% endfor %}
+    </dl>
+  </div>
+</section>
+
+<section class="mt-10 grid items-start gap-6 lg:grid-cols-2" aria-labelledby="courses-heading">
+<div>
   <h2 id="courses-heading" class="font-serif text-2xl font-bold">课程</h2>
   {% if courses.size > 0 %}
-  <ul class="mt-4 grid gap-4 sm:grid-cols-2">
+<ul class="mt-4 space-y-4">
     {% for course in courses %}{% render 'partials/course-card', course: course %}{% endfor %}
   </ul>
   {% else %}
   <p class="mt-4 text-ink-soft">课程正在准备中。</p>
   {% endif %}
+</div>
+<aside class="rounded-lg border border-jade/30 bg-jade/5 p-6">
+  <p class="text-xs tracking-widest text-jade">05 / 再走近天津一点</p>
+  <h2 class="mt-3 font-serif text-2xl font-bold">从茶馆到舞台，<br>相声也有自己的来路。</h2>
+  <p class="mt-4 text-sm leading-relaxed text-ink-soft">为什么要听现场？茶馆里的观众怎样和演员相互回应？沿着已有的历史时间线，认识相声与天津的联系，再带着问题去听一段。</p>
+  <div class="mt-5 flex flex-wrap gap-4 text-sm"><a href="/explore/history">看相声历史时间线 →</a><a href="/links">找原站观摩资源 →</a></div>
+</aside>
 </section>
 {% endblock %}

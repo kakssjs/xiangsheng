@@ -2,10 +2,13 @@ import 'reflect-metadata';
 import { cp, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { join, extname, resolve } from 'node:path';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import { NestFactory } from '@nestjs/core';
 import { JSDOM } from 'jsdom';
 import { AppModule } from '../dist/app.module.js';
 import { configureApp } from '../dist/configure-app.js';
+import { ContentService } from '../dist/content/content.service.js';
+import { LinksController } from '../dist/links/links.controller.js';
 
 // Render the existing controllers and Liquid templates; do not maintain a second site.
 const site = new URL(
@@ -52,6 +55,25 @@ const notice =
   'GitHub 展示版：真人观摩课通过B站或央视网原站播放。站内搜索需要运行服务端；旧播放器样例仍为无声技术素材。';
 
 try {
+  // Pages has no Node server: publish snapshots of the existing metadata API at build time.
+  const generatedAt = new Date().toISOString();
+  const groups = app.get(ContentService).listLinkGroups();
+  const links = app.get(LinksController);
+  for (const [groupIndex, group] of groups.entries()) {
+    for (const [linkIndex, link] of group.links.entries()) {
+      if (link.platform !== 'bilibili') continue;
+      const metadata = await links.linkMetadata(
+        String(groupIndex),
+        String(linkIndex),
+      );
+      const directory = join(output, 'links', String(groupIndex));
+      await mkdir(directory, { recursive: true });
+      await writeFile(
+        join(directory, `${linkIndex}.json`),
+        JSON.stringify({ ...metadata, snapshot: true, generatedAt }, null, 2),
+      );
+    }
+  }
   for (const route of pending) {
     if (visited.has(route)) continue;
     const response = await fetch(`${origin}${route}`);
@@ -80,10 +102,16 @@ try {
         );
       }
     }
-    const note = document.createElement('p');
-    note.className = 'mx-auto max-w-5xl px-4 py-3 text-sm text-ink-soft';
-    note.textContent = notice;
-    document.querySelector('main').before(note);
+    const note = document.createElement('details');
+    note.className = 'mx-auto max-w-5xl px-4 pb-4 text-xs text-ink-soft';
+    const summary = document.createElement('summary');
+    summary.className = 'cursor-pointer';
+    summary.textContent = '演示说明';
+    const description = document.createElement('p');
+    description.className = 'mt-2 leading-relaxed';
+    description.textContent = notice;
+    note.append(summary, description);
+    document.querySelector('body > footer')?.append(note);
     if (route === '/search') {
       const hint = document.createElement('p');
       hint.className = 'mt-4 text-sm text-ink-soft';
@@ -112,6 +140,19 @@ try {
     'The export must include the existing content pages',
   );
   await writeFile(join(output, '.nojekyll'), '');
+  await writeFile(
+    join(output, 'version.json'),
+    JSON.stringify(
+      {
+        commit: execFileSync('git', ['rev-parse', 'HEAD'], {
+          encoding: 'utf8',
+        }).trim(),
+        generatedAt,
+      },
+      null,
+      2,
+    ),
+  );
   await writeFile(
     join(output, 'robots.txt'),
     `User-agent: *\nDisallow:\nSitemap: ${site.href}sitemap.xml\n`,

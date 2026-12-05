@@ -42,6 +42,12 @@ describe('Site (e2e)', () => {
   it('serves the home page with the course list and security headers', async () => {
     const response = await browse('/').expect(200);
     expect(response.text).toContain('说的基本功');
+    expect(response.text).toContain('今天就开口');
+    expect(response.text).toContain('四是四，十是十');
+    expect(response.text).toContain('27');
+    expect(response.text).toContain('href="/practice/raokouling#drill-si-shi"');
+    expect(response.text).toContain('href="/explore/history"');
+    expect(response.text).toContain('href="/glossary#baofu"');
     expect(response.headers['content-security-policy']).toContain(
       "default-src 'self'",
     );
@@ -86,6 +92,9 @@ describe('Site (e2e)', () => {
     );
     expect(page.text).toContain('muted=0');
     expect(page.text).toContain('新西兰曲艺社');
+    expect(page.text).toContain('B站视频信息：E2E stub');
+    expect(page.text).toContain('UP主：stub');
+    expect(page.text).toContain('原片时长 0:40');
     expect(page.text).toContain(
       'href="https://www.bilibili.com/video/BV1EP4y1G7mK/"',
     );
@@ -111,6 +120,37 @@ describe('Site (e2e)', () => {
     expect(catalog.text.indexOf('/baocaiming-tinglian"')).toBeLessThan(
       catalog.text.indexOf('/baocaiming"'),
     );
+  });
+
+  it('keeps the lesson and source link usable when the Bilibili API rejects a request', async () => {
+    const lookup = vi
+      .spyOn(app.get(BilibiliService), 'getVideo')
+      .mockRejectedValueOnce(new Error('HTTP 412'));
+    try {
+      const page = await browse('/learn/shuo-basics/raokouling-rumen').expect(
+        200,
+      );
+      expect(page.text).toContain('暂时无法核对B站视频信息');
+      expect(page.text).toContain('打开原站，观看有声视频');
+      expect(page.text).not.toContain('B站视频信息：E2E stub');
+    } finally {
+      lookup.mockRestore();
+    }
+  });
+
+  it('distinguishes an unavailable video from an API transport error', async () => {
+    const lookup = vi
+      .spyOn(app.get(BilibiliService), 'getVideo')
+      .mockResolvedValueOnce(null);
+    try {
+      const page = await browse('/learn/shuo-basics/raokouling-rumen').expect(
+        200,
+      );
+      expect(page.text).toContain('B站暂未返回可用视频');
+      expect(page.text).not.toContain('暂时无法核对B站视频信息');
+    } finally {
+      lookup.mockRestore();
+    }
   });
 
   it('annotates the script with pinyin and shows the notes of a line', async () => {

@@ -22,7 +22,7 @@ export class SearchService {
     return runSearch(this.buildIndex(), query);
   }
 
-  private buildIndex(): SearchDocument[] {
+  buildIndex(): SearchDocument[] {
     const documents: SearchDocument[] = [];
     for (const course of this.content.listCourses()) {
       documents.push(

@@ -286,7 +286,7 @@ export type Rights = z.infer<typeof rightsSchema>;
 export type RightsScript = Rights['script'];
 export type RightsVideo = Rights['video'];
 export type Timing = z.infer<typeof timingFileSchema>;
-export type PieceType = z.infer<typeof PIECE_TYPES>;
+export type PieceType = z.infer<typeof pieceFileSchema>['type'];
 export type PieceForm = z.infer<typeof pieceFileSchema>['form'];
 export type PieceFile = z.infer<typeof pieceFileSchema>;
 

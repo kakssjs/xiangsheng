@@ -64,8 +64,14 @@ export class LearnController {
       }
     }
     // The player island reads the speeds back from the rendered buttons.
+    const lessons = found.course.lessons.filter(
+      (lesson) => lesson.status !== 'draft',
+    );
+    const index = lessons.findIndex((lesson) => lesson.slug === lessonSlug);
     return {
       ...found,
+      previousLesson: index > 0 ? lessons[index - 1] : undefined,
+      nextLesson: index >= 0 ? lessons[index + 1] : undefined,
       sourceVideo,
       sourceLookup,
       embedUrl: bvid

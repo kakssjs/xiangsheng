@@ -72,7 +72,9 @@ export class BilibiliApiClient {
     }
     const body = (await response.json()) as BilibiliViewResponse;
     // 0 ok; -400 bad id; -404 not found; 62002 not viewable. All "no video here".
-    if (body.code !== 0 || !body.data) return null;
+    if ([-400, -404, 62002].includes(body.code)) return null;
+    if (body.code !== 0) throw new Error(`bilibili API code ${body.code} for ${id}`);
+    if (!body.data) return null;
     const video = body.data;
     return {
       bvid: video.bvid,

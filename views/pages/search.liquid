@@ -1,6 +1,7 @@
 {% layout 'layouts/base' %}
 {% block title %}搜索 · 津门相声学堂{% endblock %}
 {% block content %}
+<section data-island="site-search" data-count-template="找到 {n} 条结果" data-empty-message="输入关键词搜索课程、词语或段子，也支持拼音。">
 <header class="mt-3">
   <h1 class="font-serif text-3xl font-bold">搜索</h1>
   <form action="/search" method="get" role="search" class="mt-4 flex max-w-xl gap-2">
@@ -11,6 +12,8 @@
   </form>
 </header>
 
+<p data-search-status aria-live="polite" class="mt-6 text-sm text-ink-soft"></p>
+<div data-search-output>
 {% if query == '' %}
 <p class="mt-6 text-sm text-ink-soft">输入关键词搜索课程、课时、行话词典和练习段落。拼音也可以（如 baofu 找“包袱”）。</p>
 {% elsif resultCount == 0 %}
@@ -34,4 +37,8 @@
   {% endfor %}
 </ul>
 {% endif %}
+</div>
+<template><article class="mt-3 rounded-lg border border-ink/10 bg-white/60 p-3"><a class="font-medium text-vermilion"></a><p class="mt-1 text-sm text-ink-soft"></p></article></template>
+<script type="application/json" data-search-index>{{ searchIndex | json_script | raw }}</script>
+</section>
 {% endblock %}

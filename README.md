@@ -1,6 +1,6 @@
 # 津门相声学堂 · Tianjin Crosstalk Academy
 
-**[打开在线展示](https://kakssjs.github.io/xiangsheng/)**：新增三节真人视频观摩课，采用B站创作者讲解和央视网两版《报菜名》，配独立观摩问题、练习与自检。视频在原平台播放，不转载；旧无声样例只供播放器技术演示。站内搜索需要运行服务端。
+**[打开在线展示](https://kakssjs.github.io/xiangsheng/)**：真人视频观摩配独立观摩问题、练习与自检。B站视频支持站内播放，其他视频可打开原站，不转载；旧无声样例只供播放器技术演示。站内搜索在浏览器运行，支持中文和拼音。
 
 GitHub Pages 由 `.github/workflows/pages.yml` 在 `main` 更新后发布。手动构建：`npm run build`、`npm run media:sample`、`npm run build:pages`；产物为 `pages-dist/`。视频只进入部署产物，不提交到 Git。
 

@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { formatIssues, loadContent } from '../src/content/content-loader.js';
 
 const contentDir = join(process.cwd(), 'content');
-const { courses, issues } = await loadContent(contentDir);
+const { courses, glossary, issues } = await loadContent(contentDir);
 
 if (issues.length > 0) {
   console.error(
@@ -16,5 +16,7 @@ if (issues.length > 0) {
     (count, course) => count + course.lessons.length,
     0,
   );
-  console.log(`Content OK: ${courses.length} course(s), ${lessons} lesson(s).`);
+  console.log(
+    `Content OK: ${courses.length} course(s), ${lessons} lesson(s), ${glossary.length} glossary term(s).`,
+  );
 }

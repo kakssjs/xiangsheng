@@ -161,3 +161,41 @@ export type Rights = z.infer<typeof rightsSchema>;
 export type RightsScript = Rights['script'];
 export type RightsVideo = Rights['video'];
 export type Timing = z.infer<typeof timingFileSchema>;
+
+const lessonRefSchema = z
+  .string()
+  .regex(
+    /^[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*$/,
+    'must be "course-slug/lesson-slug"',
+  );
+
+/** One entry in content/glossary/terms.yaml */
+export const glossaryTermSchema = z.strictObject({
+  slug: slugSchema,
+  term: z.string().min(1),
+  pinyin: z.string().min(1),
+  definition_zh: z.string().min(1),
+  definition_en: z.string().min(1),
+  example_zh: z.string().min(1),
+  example_en: z.string().min(1),
+  related_lessons: z.array(lessonRefSchema).default([]),
+});
+
+/** content/glossary/terms.yaml */
+export const glossaryFileSchema = z
+  .strictObject({
+    terms: z.array(glossaryTermSchema).min(1),
+  })
+  .superRefine((file, ctx) => {
+    const seen = new Set<string>();
+    file.terms.forEach((entry, index) => {
+      if (seen.has(entry.slug)) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['terms', index, 'slug'],
+          message: `duplicate glossary slug "${entry.slug}"`,
+        });
+      }
+      seen.add(entry.slug);
+    });
+  });

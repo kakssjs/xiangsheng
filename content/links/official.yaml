@@ -100,3 +100,27 @@ links:
     embeddable: false
     checked_at: 2026-12-05
     note: "中潮曲艺社创作者发布。观察方言与现场回应，不作为普通话正音示范；抖音原站播放，可能要求登录。"
+
+  - title: "2024天津相声春晚：《相声怎么说》——张鹤伦、郎鹤炎"
+    url: https://www.bilibili.com/video/BV1LK421y7T6/
+    platform: bilibili
+    type: video
+    embeddable: true
+    checked_at: 2026-12-05
+    note: "天津卫视官方账号发布。使用B站官方播放器在本站点播；播放权限与登录要求由原平台决定。"
+
+  - title: "2024天津相声春晚：《三个臭皮匠》——岳云鹏、孙越"
+    url: https://www.bilibili.com/video/BV1SK421C7Dt/
+    platform: bilibili
+    type: video
+    embeddable: true
+    checked_at: 2026-12-05
+    note: "天津卫视官方账号发布。使用B站官方播放器在本站点播；播放权限与登录要求由原平台决定。"
+
+  - title: "对口白话《谁的菜》"
+    url: https://www.bilibili.com/video/BV16tZuBMEiC/
+    platform: bilibili
+    type: video
+    embeddable: true
+    checked_at: 2026-12-05
+    note: "央视网官方账号发布。使用B站官方播放器在本站点播；播放权限与登录要求由原平台决定。"

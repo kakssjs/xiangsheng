@@ -7,6 +7,7 @@
   "license": "UNLICENSED",
   "type": "module",
   "scripts": {
+    "build:pages": "node scripts/export-pages.mjs",
     "build": "vite build && nest build",
     "check": "npm run lint && npm run typecheck && npm test && npm run content:validate && npm run build && npm run test:e2e",
     "content:validate": "tsx scripts/validate-content.ts",

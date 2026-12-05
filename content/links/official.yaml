@@ -124,3 +124,83 @@ links:
     embeddable: true
     checked_at: 2026-12-05
     note: "央视网官方账号发布。使用B站官方播放器在本站点播；播放权限与登录要求由原平台决定。"
+
+  - title: "2024天津相声春晚：《爱情计划》——郭德纲、于谦"
+    url: https://www.bilibili.com/video/BV18t421p79s/
+    platform: bilibili
+    type: video
+    embeddable: true
+    checked_at: 2026-12-06
+    note: "天津卫视官方账号发布，原片约15分47秒。官方播放器有声点播；登录与播放权限由原平台决定。"
+
+  - title: "2024天津相声春晚：《厢里箱外》——孟鹤堂、周九良"
+    url: https://www.bilibili.com/video/BV1jB421z7Ua/
+    platform: bilibili
+    type: video
+    embeddable: true
+    checked_at: 2026-12-06
+    note: "天津卫视官方账号发布，原片约14分58秒。官方播放器有声点播；登录与播放权限由原平台决定。"
+
+  - title: "2024天津相声春晚：《霸王别介》——郭德纲、于谦、高峰"
+    url: https://www.bilibili.com/video/BV1J7421N7ZB/
+    platform: bilibili
+    type: video
+    embeddable: true
+    checked_at: 2026-12-06
+    note: "天津卫视官方账号发布，原片约17分钟。官方播放器有声点播；登录与播放权限由原平台决定。"
+
+  - title: "2024天津相声春晚：《鱼跃龙门》——烧饼、曹鹤阳、张九龄、王九龙、杨九郎、秦霄贤、刘筱亭、尚筱菊"
+    url: https://www.bilibili.com/video/BV18p421o7bA/
+    platform: bilibili
+    type: video
+    embeddable: true
+    checked_at: 2026-12-06
+    note: "天津卫视官方账号发布，群口节目，原片约17分钟。官方播放器有声点播；登录与播放权限由原平台决定。"
+
+  - title: "2024天津相声春晚：《我的机器人搭档》——张国立、高峰、栾云平"
+    url: https://www.bilibili.com/video/BV1um411D7MS/
+    platform: bilibili
+    type: video
+    embeddable: true
+    checked_at: 2026-12-06
+    note: "天津卫视官方账号发布，原片约14分10秒。官方播放器有声点播；登录与播放权限由原平台决定。"
+
+  - title: "2024天津相声春晚：《我是文豪》——郭德纲、于谦"
+    url: https://www.bilibili.com/video/BV1gz421d71m/
+    platform: bilibili
+    type: video
+    embeddable: true
+    checked_at: 2026-12-06
+    note: "天津卫视官方账号发布，原片约16分01秒。官方播放器有声点播；登录与播放权限由原平台决定。"
+
+  - title: "2025天津相声春晚：《小曲漫谈》——郭德纲、于谦、德云社全员"
+    url: https://www.bilibili.com/video/BV1riFKekExz/
+    platform: bilibili
+    type: video
+    embeddable: true
+    checked_at: 2026-12-06
+    note: "天津卫视官方账号发布，相声与学唱节目，原片约7分43秒。官方播放器有声点播；登录与播放权限由原平台决定。"
+
+  - title: "2025天津相声春晚：《爽剧人生》——郭德纲、于谦"
+    url: https://www.bilibili.com/video/BV1p5FTe2Evh/
+    platform: bilibili
+    type: video
+    embeddable: true
+    checked_at: 2026-12-06
+    note: "天津卫视官方账号发布，原片约14分12秒。官方播放器有声点播；登录与播放权限由原平台决定。"
+
+  - title: "2025天津相声春晚：《新牛郎织女》——岳云鹏、孙越"
+    url: https://www.bilibili.com/video/BV17xFTeuE58/
+    platform: bilibili
+    type: video
+    embeddable: true
+    checked_at: 2026-12-06
+    note: "天津卫视官方账号发布，原片约14分13秒。官方播放器有声点播；登录与播放权限由原平台决定。"
+
+  - title: "2023天津相声春晚：《信口开河》——梁龙、张鹤伦"
+    url: https://www.bilibili.com/video/BV1QY411X7ys/
+    platform: bilibili
+    type: video
+    embeddable: true
+    checked_at: 2026-12-06
+    note: "参演者二手玫瑰乐队官方账号发布，跨界相声节目，原片约9分36秒。官方播放器有声点播；登录与播放权限由原平台决定。"

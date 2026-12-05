@@ -18,7 +18,7 @@ test('switches programs, wraps the queue and changes modes without restarting pl
   const programs = page.locator('[data-program]');
   const player = page.locator('[data-theater-player]');
   const first = await player.getAttribute('src');
-  expect(await programs.count()).toBeGreaterThan(1);
+  await expect(programs).toHaveCount(15);
   await page.locator('[data-next]').click();
   await expect(player).toHaveAttribute(
     'src',
@@ -52,7 +52,7 @@ test('searches and persists favorites, with an honest empty state', async ({
     'true',
   );
   await page.locator('[data-program-search]').fill('岳云鹏');
-  await expect(page.locator('[data-program-item]:visible')).toHaveCount(1);
+  await expect(page.locator('[data-program-item]:visible')).toHaveCount(2);
   await page.locator('[data-program-search]').fill('no-matching-program');
   await expect(page.locator('[data-program-empty]')).toBeVisible();
 });

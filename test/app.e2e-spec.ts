@@ -42,6 +42,12 @@ describe('Site (e2e)', () => {
   it('serves the home page with the course list and security headers', async () => {
     const response = await browse('/').expect(200);
     expect(response.text).toContain('说的基本功');
+    expect(response.text).toContain('今天就开口');
+    expect(response.text).toContain('四是四，十是十');
+    expect(response.text).toContain('27');
+    expect(response.text).toContain('href="/practice/raokouling#drill-si-shi"');
+    expect(response.text).toContain('href="/explore/history"');
+    expect(response.text).toContain('href="/glossary#baofu"');
     expect(response.headers['content-security-policy']).toContain(
       "default-src 'self'",
     );

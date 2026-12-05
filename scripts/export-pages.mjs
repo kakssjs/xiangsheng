@@ -102,10 +102,16 @@ try {
         );
       }
     }
-    const note = document.createElement('p');
-    note.className = 'mx-auto max-w-5xl px-4 py-3 text-sm text-ink-soft';
-    note.textContent = notice;
-    document.querySelector('main').before(note);
+    const note = document.createElement('details');
+    note.className = 'mx-auto max-w-5xl px-4 pb-4 text-xs text-ink-soft';
+    const summary = document.createElement('summary');
+    summary.className = 'cursor-pointer';
+    summary.textContent = '演示说明';
+    const description = document.createElement('p');
+    description.className = 'mt-2 leading-relaxed';
+    description.textContent = notice;
+    note.append(summary, description);
+    document.querySelector('body > footer')?.append(note);
     if (route === '/search') {
       const hint = document.createElement('p');
       hint.className = 'mt-4 text-sm text-ink-soft';

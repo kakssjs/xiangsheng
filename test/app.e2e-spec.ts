@@ -150,6 +150,26 @@ describe('Site (e2e)', () => {
     expect(response.text).toContain('https://www.tj.gov.cn/tj/tjwh/');
   });
 
+  it('answers link metadata for bilibili entries in the directory', async () => {
+    // Group 0, link 1: the bilibili video entry in content/links/official.yaml.
+    const response = await request(app.getHttpServer())
+      .get('/links/0/1.json')
+      .expect(200);
+    expect(response.body).toMatchObject({
+      platform: 'bilibili',
+      url: 'https://www.bilibili.com/video/BV1xT4y1E7ha',
+    });
+    // The detail comes from the real API when online; e2e runs offline, so it may be null.
+    // Either way the route resolves for a link the directory has.
+    expect('detail' in response.body).toBe(true);
+  });
+
+  it('answers 404 for metadata of a link the directory does not have', async () => {
+    await request(app.getHttpServer()).get('/links/99/0.json').expect(404);
+    await request(app.getHttpServer()).get('/links/0/99.json').expect(404);
+    await request(app.getHttpServer()).get('/links/no-such/0.json').expect(404);
+  });
+
   it('reports health', async () => {
     const response = await request(app.getHttpServer())
       .get('/healthz')

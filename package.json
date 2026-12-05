@@ -10,6 +10,7 @@
     "build": "vite build && nest build",
     "check": "npm run lint && npm run typecheck && npm test && npm run content:validate && npm run build && npm run test:e2e",
     "content:validate": "tsx scripts/validate-content.ts",
+    "links:check": "tsx scripts/check-links.ts",
     "deploy": "nest deploy",
     "dev": "concurrently --kill-others-on-fail --names client,server --prefix-colors magenta,blue \"vite build --watch\" \"nest start --watch\"",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\" \"client/**/*.{ts,css}\" \"scripts/**/*.ts\"",

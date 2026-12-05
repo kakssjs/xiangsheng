@@ -4,6 +4,7 @@ import { AppController } from './app.controller.js';
 import { envSchema } from './config/env.schema.js';
 import { ContentModule } from './content/content.module.js';
 import { ExploreModule } from './explore/explore.module.js';
+import { LinksModule } from './links/links.module.js';
 import { HealthModule } from './health/health.module.js';
 import { LearnModule } from './learn/learn.module.js';
 import { PracticeModule } from './practice/practice.module.js';
@@ -16,6 +17,7 @@ import { SeoModule } from './seo/seo.module.js';
     ExploreModule,
     HealthModule,
     LearnModule,
+    LinksModule,
     PracticeModule,
     SeoModule,
   ],

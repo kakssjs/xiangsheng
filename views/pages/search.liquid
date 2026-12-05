@@ -1,0 +1,37 @@
+{% layout 'layouts/base' %}
+{% block title %}搜索 · 津门相声学堂{% endblock %}
+{% block content %}
+<header class="mt-3">
+  <h1 class="font-serif text-3xl font-bold">搜索</h1>
+  <form action="/search" method="get" role="search" class="mt-4 flex max-w-xl gap-2">
+    <input type="search" name="q" value="{{ query }}" aria-label="搜索关键词"
+      placeholder="课程、词语或段子，如：报菜名、包袱、baofu"
+      class="w-full rounded border border-ink/20 bg-white/80 px-3 py-2 text-sm focus:border-vermilion focus:outline-none" />
+    <button type="submit" class="rounded bg-vermilion px-4 py-2 text-sm font-medium text-white hover:bg-vermilion/85">搜索</button>
+  </form>
+</header>
+
+{% if query == '' %}
+<p class="mt-6 text-sm text-ink-soft">输入关键词搜索课程、课时、行话词典和练习段落。拼音也可以（如 baofu 找“包袱”）。</p>
+{% elsif resultCount == 0 %}
+<p class="mt-6 text-sm text-ink-soft">没有找到与“{{ query }}”相关的内容。试试“报菜名”“包袱”或拼音 baofu。</p>
+{% else %}
+<p class="mt-6 text-sm text-ink-soft">找到 {{ resultCount }} 条结果：</p>
+<ul class="mt-3 max-w-3xl space-y-3">
+  {% for result in results %}
+  <li class="rounded-lg border border-ink/10 bg-white/60 p-3">
+    <a href="{{ result.href }}" class="font-medium text-vermilion hover:underline">{{ result.title }}</a>
+    <p class="mt-1 text-xs text-ink-soft">
+      {%- case result.type -%}
+        {%- when 'course' -%} 课程
+        {%- when 'lesson' -%} 课时
+        {%- when 'glossary' -%} 词典
+        {%- else -%} 段子
+      {%- endcase -%}
+    </p>
+    <p class="mt-1 text-sm leading-relaxed text-ink-soft">{{ result.description }}</p>
+  </li>
+  {% endfor %}
+</ul>
+{% endif %}
+{% endblock %}

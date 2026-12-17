@@ -33,6 +33,7 @@ jobs:
       - run: npm run check
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
       - run: npm run media:sample
+      - run: npm run media:home
       - run: npm run build:pages
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

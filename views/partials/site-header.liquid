@@ -1,17 +1,33 @@
-<header class="border-b border-ink/10 bg-paper-deep/60">
-  <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
-    <a href="/" class="font-serif text-xl font-bold text-ink no-underline first-letter:text-vermilion">
+<header class="border-b border-ink/10 {% if isHome %}home-header{% else %}bg-paper-deep/60{% endif %}">
+  <div class="mx-auto flex flex-wrap items-center justify-between {% if isHome %}home-width gap-y-1 py-3 lg:py-4{% else %}max-w-5xl gap-3 px-4 py-4 sm:px-6{% endif %}">
+    <a href="/" class="text-ink no-underline {% if isHome %}home-brand{% else %}font-serif text-xl font-bold first-letter:text-vermilion{% endif %}">
+      {% if isHome %}
+      <svg viewBox="0 0 56 46" class="w-12 text-vermilion" fill="currentColor" aria-hidden="true">
+        <path d="M2 22Q7 4 27 3Q46 2 54 21L36 32Q28 23 20 32Z"/>
+        <path d="M28 38 8 15M28 38 17 7M28 38 27 3M28 38 38 6M28 38 48 13" stroke="var(--color-paper)" stroke-width="1.5"/>
+        <path d="M2 22 34 42M54 21 22 42M20 31 28 38 36 31M24 29 28 38 32 29M28 28V38" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+      {% endif %}
       {{ siteName }}
     </a>
-    <nav aria-label="主导航">
-      <ul class="flex flex-wrap gap-x-5 gap-y-2 text-sm">
+    <nav aria-label="主导航" {% if isHome %}class="max-lg:order-last max-lg:w-full"{% endif %}>
+      <ul class="flex flex-wrap {% if isHome %}justify-between text-sm sm:text-base lg:gap-x-8 xl:gap-x-10{% else %}gap-x-5 gap-y-2 text-sm{% endif %}">
+        {% if isHome %}<li><a href="/" aria-current="page">首页</a></li>{% endif %}
         <li><a href="/learn">课程</a></li>
         <li><a href="/practice">练习</a></li>
         <li><a href="/glossary">词典</a></li>
         <li><a href="/explore/history">相声史</a></li>
-        <li><a href="/links">看·听相声</a></li>
-        <li><a href="/search">搜索</a></li>
+        <li><a href="/links">{% if isHome %}相声剧场{% else %}看·听相声{% endif %}</a></li>
+        {% unless isHome %}<li><a href="/search">搜索</a></li>{% endunless %}
       </ul>
     </nav>
+    {% if isHome %}
+    <form action="/search" role="search" class="flex w-[47%] max-w-56 items-center rounded-full border border-ink/20 bg-white/50 pl-4 focus-within:border-vermilion">
+      <input type="search" name="q" aria-label="搜索关键词" placeholder="搜课程、行话" maxlength="200" class="w-full min-w-0 text-sm placeholder:text-ink-soft/85">
+      <button type="submit" aria-label="搜索" class="grid size-10 shrink-0 cursor-pointer place-items-center hover:text-vermilion">
+        <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      </button>
+    </form>
+    {% endif %}
   </div>
 </header>

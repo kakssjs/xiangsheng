@@ -1,6 +1,7 @@
 /* Only scan our own templates and browser code for class names. */
 @import 'tailwindcss' source(none);
 @import './tokens.css';
+@import './home.css';
 
 @source "../../views";
 @source "..";

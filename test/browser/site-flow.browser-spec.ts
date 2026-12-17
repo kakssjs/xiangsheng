@@ -10,6 +10,64 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
+test('home shows the stage and the three courses without covering their titles', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const stage = page.getByRole('img', { name: /两位天津演员/ });
+  await expect(stage).toBeVisible();
+  await expect(page.locator('.course-cover h3')).toHaveText([
+    '说的基本功',
+    '捧逗与包袱入门',
+    '人物与舞台表达',
+  ]);
+  await page.evaluate(() =>
+    Promise.all([...document.images].map((img) => img.decode())),
+  );
+  for (const width of [360, 640, 768, 1024, 1280]) {
+    await page.setViewportSize({ width, height: 820 });
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+    for (const cover of await page.locator('.course-cover').all()) {
+      const title = await cover.getByRole('heading').boundingBox();
+      const art = await cover.locator('img').boundingBox();
+      expect(
+        title &&
+          art &&
+          (title.x + title.width <= art.x || art.y + art.height <= title.y),
+      ).toBe(true);
+    }
+  }
+});
+
+test('home opens published lessons in order and sends searches to the site index', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await expect(page.getByRole('link', { name: '开始第一课' })).toHaveAttribute(
+    'href',
+    '/learn/shuo-basics/raokouling-rumen',
+  );
+  await expect(page.getByRole('link', { name: '去听相声' })).toHaveAttribute(
+    'href',
+    '/links',
+  );
+  const directories = page.locator('details[name="home-courses"]');
+  await expect(directories).toHaveCount(3);
+  for (const [index, count] of [6, 3, 3].entries()) {
+    const directory = directories.nth(index);
+    await directory.locator('summary').press('Enter');
+    await expect(directory.getByRole('link')).toHaveCount(count);
+    await expect(directory.getByRole('link').first()).toBeVisible();
+  }
+  await page.getByRole('searchbox').fill('baofu');
+  await page.getByRole('searchbox').press('Enter');
+  await expect(
+    page.locator('[data-search-output] a[href="/glossary#baofu"]'),
+  ).toBeVisible();
+});
+
 test('search supports direct queries, submissions and empty results', async ({
   page,
 }) => {

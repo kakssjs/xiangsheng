@@ -33,6 +33,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: sudo apt-get update && sudo apt-get install -y --no-install-recommends ffmpeg
       - run: npm run media:sample
+      - run: npm run media:home
       # test:browser starts the built app (node dist/main), so build first.
       - run: npm run build
       - run: npm run test:browser

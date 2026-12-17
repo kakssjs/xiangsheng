@@ -2,7 +2,7 @@
 
 **[打开在线展示](https://kakssjs.github.io/xiangsheng/)**：真人视频观摩配独立观摩问题、练习与自检。B站视频支持站内播放，其他视频可打开原站，不转载；旧无声样例只供播放器技术演示。站内搜索在浏览器运行，支持中文和拼音。
 
-GitHub Pages 由 `.github/workflows/pages.yml` 在 `main` 更新后发布。手动构建：`npm run build`、`npm run media:sample`、`npm run build:pages`；产物为 `pages-dist/`。视频只进入部署产物，不提交到 Git。
+GitHub Pages 由 `.github/workflows/pages.yml` 在 `main` 更新后发布。手动构建时依次运行 `npm run build`、`npm run media:sample`、`npm run media:home`、`npm run build:pages`，产物为 `pages-dist/`。示例视频与首页插画只进入部署产物，不提交到 Git。
 
 [学习路径](https://kakssjs.github.io/xiangsheng/learn/)现有3门课、12个正式课时：说的基本功6课、捧逗与包袱入门3课、人物与舞台表达3课。课时配观摩目标、原创练习与自检，沿用本地完成记录；旧无声技术样例不计入正式课时。
 
@@ -71,10 +71,11 @@ Install dependencies:
 npm install
 ```
 
-Create the sample lesson's placeholder video (media files are not committed):
+Create the sample lesson's placeholder video and fetch the homepage illustrations from the project's GitHub release. The site serves both locally. `media:home` checks SHA-256 hashes and reuses matching files in `media/home/`. If a local file differs, move it aside before retrying.
 
 ```powershell
 npm run media:sample
+npm run media:home
 ```
 
 Start the dev server, which rebuilds the server, browser code and content on every change:

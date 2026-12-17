@@ -1,0 +1,209 @@
+@layer components {
+  .home-header,
+  .homepage {
+    --brush: 'STXingkai', 'Xingkai SC', 'STKaiti', 'KaiTi', var(--font-serif);
+  }
+
+  .home-width {
+    width: min(90%, 75rem);
+    margin-inline: auto;
+  }
+
+  .home-brand {
+    @apply flex items-center gap-2 whitespace-nowrap;
+    font: clamp(1.75rem, 8vw, 2.25rem) / 1 var(--brush);
+    -webkit-text-stroke: 0.6px;
+  }
+
+  .home-header nav a {
+    @apply relative block py-2.5 font-medium text-ink no-underline hover:text-vermilion;
+  }
+
+  .home-header nav [aria-current='page'] {
+    @apply font-bold text-vermilion;
+  }
+
+  .home-header [aria-current='page']::after {
+    content: '';
+    @apply absolute inset-x-1 bottom-0 h-[3px] rounded-full bg-vermilion;
+  }
+
+  .home-stage {
+    @apply relative isolate overflow-hidden border-b border-ink/10;
+    background: linear-gradient(
+      105deg,
+      var(--color-paper) 12%,
+      #f9ecd4 45%,
+      #fee3bd
+    );
+  }
+
+  .stage-copy {
+    @apply relative z-10 pt-8 pb-5;
+  }
+
+  .stage-kicker {
+    @apply mb-4 flex items-center gap-3 text-sm font-medium tracking-[0.18em] text-vermilion-deep;
+  }
+
+  .stage-kicker::before {
+    content: '';
+    @apply h-px w-9 bg-vermilion;
+  }
+
+  .home-stage h1 {
+    font: clamp(2.75rem, 11vw, 4rem) / 1.12 var(--brush);
+    letter-spacing: 0.035em;
+    -webkit-text-stroke: 0.016em;
+    white-space: nowrap;
+  }
+
+  .stage-seal {
+    @apply ml-2 inline-block -rotate-6 rounded-sm border-2 border-current p-0.5 align-middle font-serif font-bold text-vermilion;
+    writing-mode: vertical-rl;
+    font-size: 0.26em;
+    line-height: 1.05;
+    letter-spacing: 0.08em;
+  }
+
+  .stage-intro {
+    @apply mt-4 text-sm leading-relaxed text-ink-soft lg:text-base lg:leading-7;
+  }
+
+  .stage-actions {
+    @apply mt-5 flex flex-wrap gap-3 lg:mt-7 lg:gap-4;
+  }
+
+  .stage-actions a {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-sm font-medium no-underline lg:min-h-12 lg:px-6 lg:text-base;
+  }
+
+  .stage-art {
+    @apply block w-full;
+    mask-image: linear-gradient(to bottom, transparent, black 12%);
+  }
+
+  @media (width >= 48rem) {
+    .stage-copy {
+      @apply flex flex-col justify-center py-8;
+      width: 42%;
+      min-height: clamp(23rem, 37.5vw, 34rem);
+    }
+
+    .home-stage h1 {
+      font-size: clamp(2.75rem, 5.65vw, 4.875rem);
+    }
+
+    .stage-art {
+      @apply absolute inset-y-0 right-0 h-full object-cover;
+      width: min(58%, 55rem);
+      mask-image: linear-gradient(to right, transparent, black 20%);
+    }
+  }
+
+  @media (width >= 95rem) {
+    .stage-art {
+      right: calc(50% - 47.5rem);
+      mask-image: linear-gradient(
+        to right,
+        transparent,
+        black 23%,
+        black 88%,
+        transparent
+      );
+    }
+  }
+
+  .home-section-head {
+    @apply mb-5 flex items-center gap-4;
+  }
+
+  .home-section-head h2 {
+    @apply flex items-center gap-3 font-serif text-2xl font-bold tracking-wide sm:text-3xl;
+  }
+
+  .home-section-head h2::before {
+    content: '';
+    @apply h-6 w-1.5 rounded-sm bg-vermilion;
+  }
+
+  .home-section-head a {
+    @apply ml-auto whitespace-nowrap text-sm font-medium no-underline hover:underline;
+  }
+
+  .home-course {
+    @apply isolate overflow-hidden rounded-2xl border border-ink/10;
+    container-type: inline-size;
+    --accent: var(--color-vermilion-deep);
+    background-color: #f6e4cd;
+  }
+
+  .home-course[data-skill='pengdou'] {
+    --accent: #245a54;
+    background-color: #e0ebe1;
+  }
+
+  .home-course[data-skill='stage'] {
+    background-color: #f3ded3;
+  }
+
+  .course-cover {
+    @apply relative block pt-5 pb-2 pl-5 text-ink no-underline hover:text-vermilion-deep lg:pt-6 lg:pl-6;
+    padding-right: 39%;
+  }
+
+  .course-index {
+    @apply text-sm font-medium;
+    color: var(--accent);
+  }
+
+  .course-cover h3 {
+    @apply my-2 font-serif font-bold;
+    font-size: clamp(1.125rem, 6.8cqi, 1.5rem);
+  }
+
+  .course-cover img {
+    @apply pointer-events-none absolute top-4 right-[3%] aspect-square h-auto w-[34%] max-w-36 object-cover object-left mix-blend-multiply;
+  }
+
+  @container (width < 18rem) {
+    .course-cover {
+      @apply flex flex-col pr-3;
+    }
+
+    .course-cover img {
+      @apply static order-first mb-3 w-1/2 self-center;
+    }
+  }
+
+  .home-course[data-skill='pengdou'] img {
+    object-position: center;
+  }
+
+  .home-course[data-skill='stage'] img {
+    object-position: right;
+  }
+
+  .home-course summary {
+    @apply flex w-fit cursor-pointer items-center gap-2 px-5 py-4 text-sm font-medium hover:underline lg:px-6;
+    color: var(--accent);
+  }
+
+  .home-course summary::after {
+    content: '';
+    @apply -mt-1 size-2 rotate-45 border-r-2 border-b-2;
+  }
+
+  .home-course details[open] summary::after {
+    @apply mt-1 rotate-225;
+  }
+
+  .home-course details ol {
+    @apply bg-white/40;
+  }
+
+  .course-cover:focus-visible,
+  .home-course summary:focus-visible {
+    outline-offset: -3px;
+  }
+}

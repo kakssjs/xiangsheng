@@ -15,6 +15,7 @@
     "deploy": "nest deploy",
     "dev": "concurrently --kill-others-on-fail --names client,server --prefix-colors magenta,blue \"vite build --watch\" \"nest start --watch\"",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\" \"client/**/*.{ts,css}\" \"scripts/**/*.ts\"",
+    "media:home": "node scripts/fetch-home-art.mjs",
     "media:sample": "tsx scripts/make-sample-media.ts",
     "start": "nest start",
     "start:dev": "nest start --watch",

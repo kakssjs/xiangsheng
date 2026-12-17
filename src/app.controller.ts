@@ -11,14 +11,30 @@ export class AppController {
   @Get()
   @Render('pages/home')
   home() {
-    const courses = this.content.listCourses();
-    const terms = this.content.listGlossary();
-    const watchLessons = courses.flatMap((course) =>
-      course.lessons.filter((lesson) => lesson.source),
+    // The home page follows the learning path, not the alphabetical folder order.
+    const order = new Map(
+      ['shuo', 'pengdou', 'stage'].map((skill, i) => [skill, i]),
     );
+    const courses = this.content
+      .listCourses()
+      .sort(
+        (a, b) =>
+          (order.get(a.skill) ?? order.size) -
+          (order.get(b.skill) ?? order.size),
+      )
+      .map((course) => ({
+        ...course,
+        lessons: course.lessons.filter(
+          (lesson) => lesson.status === 'published',
+        ),
+      }));
+    const terms = this.content.listGlossary();
     return {
       courses,
-      watchLessons,
+      lessonCount: courses.reduce(
+        (sum, course) => sum + course.lessons.length,
+        0,
+      ),
       directVideos: this.content
         .listLinkGroups()
         .flatMap((group) =>

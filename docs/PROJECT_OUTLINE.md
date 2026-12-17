@@ -1,7 +1,7 @@
-# 津门相声学堂 · Tianjin Crosstalk Academy — Project Outline and Overall Plan
+# 逗你学 — Project Outline and Overall Plan
 
 > **Status:** Draft v0.1 · 2026-12-04 · Planning stage (no application code yet)
-> **Working title** (see open decision D5). Companion docs: [README](../README.md) · [Development workflow](WORKFLOW.md)
+> Companion docs: [README](../README.md) · [Development workflow](WORKFLOW.md)
 
 **Plan at a glance**
 
@@ -599,7 +599,7 @@ Measured in aggregate only.
 | D2 | Who records the demonstrations? | Secure one teacher or performer pair before Phase 1 content work |
 | D3 | Frontend approach (ADR-001) | Server-rendered pages with islands |
 | D4 | Languages | zh-CN first; English UI in Phase 2 |
-| D5 | Name and brand | Working title 津门相声学堂; check name and domain availability |
+| D5 | Domain | Check domain availability for 逗你学. |
 | D6 | Licenses for code and original content | Code: MIT or proprietary. Original lessons: all rights reserved, or CC BY-NC |
 | D7 | Repository host and CI | GitHub with GitHub Actions, or Gitee with Gitee Go if GitHub access is unreliable |
 | D8 | Phase 2 sign-in method | Email and password first; phone/SMS needs an SMS provider and an approved signature |

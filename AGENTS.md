@@ -1,6 +1,6 @@
 # AGENTS.md
 
-## Project: 津门相声学堂 (Tianjin Crosstalk Academy)
+## Project: 逗你学
 
 A website for learning Tianjin crosstalk (天津相声) through annotated demonstrations. Read `docs/PROJECT_OUTLINE.md` (what we build, phases, decisions) and `docs/WORKFLOW.md` (conventions, task loop, definition of done) before changing code. Current phase: Phase 0 (foundations).
 

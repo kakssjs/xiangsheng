@@ -1,4 +1,4 @@
-# 津门相声学堂 · Tianjin Crosstalk Academy
+# 逗你学
 
 **[打开在线展示](https://kakssjs.github.io/xiangsheng/)**：真人视频观摩配独立观摩问题、练习与自检。B站视频支持站内播放，其他视频可打开原站，不转载；旧无声样例只供播放器技术演示。站内搜索在浏览器运行，支持中文和拼音。
 
@@ -16,7 +16,7 @@ GitHub Pages 由 `.github/workflows/pages.yml` 在 `main` 更新后发布。手�
 >
 > A website for learning Tianjin crosstalk (天津相声, *xiangsheng*) through demonstration: watch, slow down, loop, imitate and practice, then go and see it live.
 
-**Status:** Phase 0 (foundations). The NestJS app runs locally with one sample lesson and its demo player: speed, skips, loops, shadowing, keyboard shortcuts, a timeline with sections and beats, captions and a script that follows the video (see the [roadmap](#roadmap)). The name is a working title.
+**Status:** Phase 0 (foundations). The NestJS app runs locally with one sample lesson and its demo player: speed, skips, loops, shadowing, keyboard shortcuts, a timeline with sections and beats, captions and a script that follows the video (see the [roadmap](#roadmap)).
 
 ## Why
 

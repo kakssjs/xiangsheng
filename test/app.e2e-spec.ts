@@ -41,6 +41,9 @@ describe('Site (e2e)', () => {
 
   it('serves the home page with the course list and security headers', async () => {
     const response = await browse('/').expect(200);
+    expect(response.text).toContain('<title>逗你学</title>');
+    expect(response.text).toContain('逗你学 · 从听到说');
+    expect(response.text).toContain('逗你学 · 先听明白，再练清楚。');
     expect(response.text).toContain('说的基本功');
     expect(response.text).toContain('今天就开口');
     expect(response.text).toContain('四是四，十是十');
@@ -323,6 +326,7 @@ describe('Site (e2e)', () => {
 
   it('serves the about page and the rights page, linked from the footer', async () => {
     const about = await browse('/about').expect(200);
+    expect(about.text).toContain('<title>关于本站 · 逗你学</title>');
     expect(about.text).toContain('关于本站');
     expect(about.text).toContain('href="/about/rights"');
 

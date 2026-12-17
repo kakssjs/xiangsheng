@@ -18,4 +18,6 @@
   --font-serif:
     'Songti SC', 'STSong', 'SimSun', 'Noto Serif CJK SC', 'Source Han Serif SC',
     serif;
+  --font-brush:
+    'STXingkai', 'Xingkai SC', 'STKaiti', 'KaiTi', var(--font-serif);
 }

@@ -7,6 +7,12 @@
 @source "..";
 
 @layer components {
+  .site-brand {
+    @apply flex items-center gap-2 whitespace-nowrap text-ink no-underline;
+    font: clamp(1.75rem, 8vw, 2.25rem) / 1 var(--font-brush);
+    -webkit-text-stroke: 0.6px;
+  }
+
   [data-listening] [data-theater-layout] {
     grid-template-columns: minmax(0, 1fr);
     max-width: 48rem;

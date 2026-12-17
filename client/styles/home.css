@@ -1,18 +1,7 @@
 @layer components {
-  .home-header,
-  .homepage {
-    --brush: 'STXingkai', 'Xingkai SC', 'STKaiti', 'KaiTi', var(--font-serif);
-  }
-
   .home-width {
     width: min(90%, 75rem);
     margin-inline: auto;
-  }
-
-  .home-brand {
-    @apply flex items-center gap-2 whitespace-nowrap;
-    font: clamp(1.75rem, 8vw, 2.25rem) / 1 var(--brush);
-    -webkit-text-stroke: 0.6px;
   }
 
   .home-header nav a {
@@ -52,7 +41,7 @@
   }
 
   .home-stage h1 {
-    font: clamp(2.75rem, 11vw, 4rem) / 1.12 var(--brush);
+    font: clamp(2.75rem, 11vw, 4rem) / 1.12 var(--font-brush);
     letter-spacing: 0.035em;
     -webkit-text-stroke: 0.016em;
     white-space: nowrap;

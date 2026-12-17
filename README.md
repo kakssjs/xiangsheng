@@ -71,7 +71,7 @@ Install dependencies:
 npm install
 ```
 
-Create the sample lesson's placeholder video and fetch the homepage illustrations from the project's GitHub release. The site serves both locally. `media:home` checks SHA-256 hashes and reuses matching files in `media/home/`. If a local file differs, move it aside before retrying.
+Create the sample lesson's placeholder video and fetch the homepage illustrations and site icons from the project's GitHub release. The site serves these files locally. `media:home` checks SHA-256 hashes and reuses matching files in `media/home/`. If a local file differs, move it aside before retrying.
 
 ```powershell
 npm run media:sample

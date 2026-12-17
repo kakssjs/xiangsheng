@@ -10,6 +10,21 @@ test.beforeEach(async ({ page }) => {
   );
 });
 
+test('inner pages share the favicon and a named link back to the home page', async ({
+  page,
+}) => {
+  await page.goto('/learn');
+  const brand = page.getByRole('link', { name: '逗你学', exact: true });
+  const icon = page.locator('link[rel="icon"][type="image/svg+xml"]');
+  const src = await icon.getAttribute('href');
+  expect(src).toBeTruthy();
+  await expect(brand.locator('img')).toHaveAttribute('src', src!);
+  await brand.click();
+  await expect(page).toHaveURL('/');
+  await expect(icon).toHaveAttribute('href', src!);
+  await expect(brand.locator('img')).toHaveAttribute('src', src!);
+});
+
 test('home shows the stage and the three courses without covering their titles', async ({
   page,
 }) => {

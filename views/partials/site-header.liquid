@@ -1,13 +1,7 @@
 <header class="border-b border-ink/10 {% if isHome %}home-header{% else %}bg-paper-deep/60{% endif %}">
   <div class="mx-auto flex flex-wrap items-center justify-between {% if isHome %}home-width gap-y-1 py-3 lg:py-4{% else %}max-w-5xl gap-3 px-4 py-4 sm:px-6{% endif %}">
-    <a href="/" class="text-ink no-underline {% if isHome %}home-brand{% else %}font-serif text-xl font-bold first-letter:text-vermilion{% endif %}">
-      {% if isHome %}
-      <svg viewBox="0 0 56 46" class="w-12 text-vermilion" fill="currentColor" aria-hidden="true">
-        <path d="M2 22Q7 4 27 3Q46 2 54 21L36 32Q28 23 20 32Z"/>
-        <path d="M28 38 8 15M28 38 17 7M28 38 27 3M28 38 38 6M28 38 48 13" stroke="var(--color-paper)" stroke-width="1.5"/>
-        <path d="M2 22 34 42M54 21 22 42M20 31 28 38 36 31M24 29 28 38 32 29M28 28V38" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-      </svg>
-      {% endif %}
+    <a href="/" class="site-brand">
+      <img src="{{ siteIcon }}" alt="" width="52" height="52" class="-my-1 size-11 sm:size-13">
       {{ siteName }}
     </a>
     <nav aria-label="主导航" {% if isHome %}class="max-lg:order-last max-lg:w-full"{% endif %}>

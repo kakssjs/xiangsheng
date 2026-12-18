@@ -9,6 +9,7 @@ import { buildTrainer, STAGES, type Stage } from '../common/guankou.js';
 import { GUANKOU_MESSAGES } from '../common/guankou-text.js';
 import { ContentService } from '../content/content.service.js';
 import { RAOKOULING_DRILLS } from './raokouling.js';
+import { QUIZ_TOPICS } from './quiz.js';
 
 /** What the page calls each stage. */
 const STAGE_LABELS = {
@@ -29,6 +30,8 @@ export class PracticeController {
   hub() {
     // Each piece links to the lesson whose demo it is practised against.
     return {
+      topics: QUIZ_TOPICS,
+      drillCount: RAOKOULING_DRILLS.length,
       pieces: this.content.listPieces().map((piece) => ({
         ...piece,
         sourceTitle:

@@ -25,6 +25,30 @@ test('inner pages share the favicon and a named link back to the home page', asy
   await expect(brand.locator('img')).toHaveAttribute('src', src!);
 });
 
+test('mobile pages link home from both the main navigation and footer', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  const nav = page.getByRole('navigation', { name: '主导航' });
+  const home = nav.getByRole('link', { name: '首页', exact: true });
+  const back = page
+    .getByRole('navigation', { name: '页脚导航' })
+    .getByRole('link', { name: '返回首页' });
+
+  await page.goto('/learn/shuo-basics');
+  await expect(home).toBeInViewport({ ratio: 1 });
+  await expect(home).not.toHaveAttribute('aria-current', 'page');
+  await home.click();
+  await expect(page).toHaveURL('/');
+  await expect(home).toHaveAttribute('aria-current', 'page');
+  await expect(back).toHaveCount(0);
+
+  await nav.getByRole('link', { name: '练习' }).click();
+  await expect(page).toHaveURL('/practice');
+  await back.click();
+  await expect(page).toHaveURL('/');
+});
+
 test('home shows the stage and the three courses without covering their titles', async ({
   page,
 }) => {

@@ -1,18 +1,17 @@
 <header class="border-b border-ink/10 {% if isHome %}home-header{% else %}bg-paper-deep/60{% endif %}">
-  <div class="mx-auto flex flex-wrap items-center justify-between {% if isHome %}home-width gap-y-1 py-3 lg:py-4{% else %}max-w-5xl gap-3 px-4 py-4 sm:px-6{% endif %}">
+  <div class="mx-auto flex flex-wrap items-center justify-between {% if isHome %}home-width gap-y-1 py-3 lg:py-4{% else %}max-w-5xl gap-x-5 gap-y-2 px-4 py-3 sm:px-6 md:py-4{% endif %}">
     <a href="/" class="site-brand">
       <img src="{{ siteIcon }}" alt="" width="52" height="52" class="-my-1 size-11 sm:size-13">
       {{ siteName }}
     </a>
-    <nav aria-label="主导航" {% if isHome %}class="max-lg:order-last max-lg:w-full"{% endif %}>
-      <ul class="flex flex-wrap {% if isHome %}justify-between text-sm sm:text-base lg:gap-x-8 xl:gap-x-10{% else %}gap-x-5 gap-y-2 text-sm{% endif %}">
-        {% if isHome %}<li><a href="/" aria-current="page">首页</a></li>{% endif %}
+    <nav aria-label="主导航" class="{% if isHome %}max-lg:order-last max-lg:w-full{% else %}max-md:order-last max-md:w-full md:ml-auto{% endif %}">
+      <ul class="flex flex-wrap justify-between text-sm {% if isHome %}sm:text-base lg:gap-x-8 xl:gap-x-10{% else %}md:gap-x-5 [&_a]:flex [&_a]:min-h-11 [&_a]:min-w-10 [&_a]:items-center [&_a]:justify-center{% endif %}">
+        <li><a href="/" {% if isHome %}aria-current="page"{% else %}class="rounded-md border border-vermilion/40 px-2 font-semibold no-underline hover:border-vermilion"{% endif %}>首页</a></li>
         <li><a href="/learn">课程</a></li>
         <li><a href="/practice">练习</a></li>
         <li><a href="/glossary">词典</a></li>
         <li><a href="/explore/history">相声史</a></li>
         <li><a href="/links">{% if isHome %}相声剧场{% else %}看·听相声{% endif %}</a></li>
-        {% unless isHome %}<li><a href="/search">搜索</a></li>{% endunless %}
       </ul>
     </nav>
     {% if isHome %}
@@ -22,6 +21,8 @@
         <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
       </button>
     </form>
+    {% else %}
+    <a href="/search" class="grid min-h-11 min-w-11 place-items-center text-sm">搜索</a>
     {% endif %}
   </div>
 </header>

@@ -31,6 +31,22 @@ test('records a clear timed drill locally and restores it after reload', async (
     '本机最佳：慢而清楚',
   );
 
+  for (const [slug, seconds] of [
+    ['haihe-huanfan', 21],
+    ['gulou-nieniu', 26],
+    ['jianbing-tan', 30],
+  ] as const) {
+    const other = page.locator(`[data-slug="${slug}"]`);
+    await expect(other.locator('[data-progress]')).toContainText(
+      '尚无完成记录',
+    );
+    await other.locator('[data-target]').selectOption('natural');
+    await expect(other.locator('[data-result]')).toContainText(
+      `自然，${seconds} 秒内`,
+    );
+  }
+  await expect(drill.locator('[data-target]')).toHaveValue('slow');
+
   await drill.locator('[data-target]').selectOption('fast');
   await expect(drill.locator('[data-result]')).toContainText('快速，14 秒内');
   await drill.locator('[data-start]').click();

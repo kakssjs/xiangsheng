@@ -1,6 +1,7 @@
 import { Controller, Get, Render } from '@nestjs/common';
 import { ContentService } from './content/content.service.js';
 import { RAOKOULING_DRILLS } from './practice/raokouling.js';
+import { QUIZ_TOPICS } from './practice/quiz.js';
 import { bvidFromUrl } from './common/bilibili.js';
 
 /** The home page. */
@@ -53,6 +54,10 @@ export class AppController {
         ),
       termCount: terms.length,
       drillCount: RAOKOULING_DRILLS.length,
+      questionCount: QUIZ_TOPICS.reduce(
+        (sum, topic) => sum + topic.questions.length,
+        0,
+      ),
       dailyDrill: RAOKOULING_DRILLS[0],
       featuredTerms: terms.filter((term) =>
         ['dougen', 'penggen', 'baofu', 'chicun'].includes(term.slug),

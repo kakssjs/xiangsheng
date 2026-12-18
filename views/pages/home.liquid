@@ -66,6 +66,14 @@
     {% endfor %}
   </ol>
   {% if courses.size == 0 %}<p class="text-ink-soft">课程正在准备中。</p>{% endif %}
+  <a href="/practice" class="mt-4 flex items-center gap-3 rounded-xl border border-jade/25 bg-jade/5 px-4 py-3 text-ink no-underline hover:border-jade sm:gap-5 sm:px-6">
+    <img src="{{ 'home/course-arts.webp' | media_url }}" width="1152" height="384" class="size-14 shrink-0 object-cover object-center mix-blend-multiply sm:size-20" alt="">
+    <div class="grow">
+      <h3 class="font-serif text-lg font-bold sm:text-xl">换你来捧一句</h3>
+      <p class="mt-1 text-sm text-ink-soft">{{ questionCount }} 道互动题，练接话、找包袱、拿捏气口。</p>
+    </div>
+    <span class="shrink-0 text-sm font-semibold text-vermilion-deep">去练习 →</span>
+  </a>
 </section>
 
 <section class="mt-10" aria-labelledby="videos-heading">

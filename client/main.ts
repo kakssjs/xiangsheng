@@ -11,6 +11,7 @@ const islands: Record<string, () => Promise<Island>> = {
   'learning-progress': () => import('./islands/learning-progress.js'),
   'glossary-filter': () => import('./islands/glossary-filter.js'),
   'guankou-trainer': () => import('./islands/guankou-trainer.js'),
+  'practice-quiz': () => import('./islands/practice-quiz.js'),
   'raokouling-trainer': () => import('./islands/raokouling-trainer.js'),
   'lesson-player': () => import('./islands/lesson-player.js'),
 };

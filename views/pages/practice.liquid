@@ -1,14 +1,88 @@
 {% layout 'layouts/base' %}
 {% block title %}练习 · {{ siteName }}{% endblock %}
 {% block content %}
-<h1 class="font-serif text-3xl font-bold">练习</h1>
-<p class="mt-2 text-ink-soft">看会了不算会，得说出来。先用训练器把贯口背下来，再对着示范比语速。</p>
+<div class="flex flex-wrap items-center justify-between gap-x-4">
+  <h1 id="quiz-heading" class="font-serif text-3xl font-bold">互动练习</h1>
+  <div class="flex items-center gap-4 text-sm">
+    <a href="/practice/raokouling" class="py-3">练绕口令</a>
+    <a href="#guankou" class="py-3">练贯口</a>
+  </div>
+</div>
+
+<section hidden data-island="practice-quiz" aria-labelledby="quiz-heading">
+  <p class="mt-2 text-ink-soft">先说一遍，再选答案看讲解。每组答完都能单练错题。</p>
+  <div role="group" aria-label="选择练习" class="mt-5 grid grid-cols-3 gap-1.5 sm:gap-3">
+    {% for topic in topics %}
+    <button type="button" data-topic aria-pressed="{{ forloop.first }}" aria-controls="topic-{{ forloop.index }}"
+      class="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-ink/15 bg-white/50 py-2 text-sm hover:border-vermilion aria-pressed:border-vermilion aria-pressed:bg-vermilion aria-pressed:text-white sm:flex-row sm:gap-3 sm:py-3 sm:text-base">
+      <span class="font-bold">{{ topic.title }}</span>
+      <span class="text-xs">{{ topic.questions.size }} 题</span>
+    </button>
+    {% endfor %}
+  </div>
+  {% for topic in topics %}
+  <section id="topic-{{ forloop.index }}" data-quiz {% unless forloop.first %}hidden{% endunless %} aria-label="{{ topic.title }}"
+    class="mt-4 rounded-xl border border-ink/15 bg-white/60 p-4 sm:p-6">
+    <script type="application/json">{{ topic.questions | json_script | raw }}</script>
+    <div data-round>
+      <div class="flex flex-wrap items-center justify-between gap-2 text-sm">
+        <p class="font-semibold text-vermilion-deep"><span data-review hidden>错题重练 · </span>第 <span data-position></span> / <span data-total></span> 题</p>
+        <p class="text-jade">答对 <span data-score></span> 题</p>
+      </div>
+      <div class="mt-4 grid gap-5 md:grid-cols-2 md:gap-8">
+        <div data-cue tabindex="-1" class="rounded-lg bg-paper-deep/65 p-4 sm:p-6">
+          <div class="flex items-center gap-3">
+            <img src="{{ 'home/course-arts.webp' | media_url }}" alt="" width="1152" height="384"
+              class="size-12 object-cover mix-blend-multiply sm:size-16 {% if forloop.first %}object-center{% elsif forloop.last %}object-left{% else %}object-right{% endif %}">
+            <h2 class="font-serif text-lg font-bold text-jade">{{ topic.title }}</h2>
+          </div>
+          <p data-scene class="mt-2 font-serif text-lg leading-relaxed whitespace-pre-line sm:text-xl sm:leading-relaxed"></p>
+        </div>
+        <div>
+          <p id="prompt-{{ forloop.index }}" data-prompt class="font-semibold leading-relaxed"></p>
+          <div role="group" aria-labelledby="prompt-{{ forloop.index }}" class="mt-3 grid gap-2">
+            {% assign letters = 'A,B,C' | split: ',' %}
+            {% for letter in letters %}
+            <button data-choice type="button" class="flex min-h-12 cursor-pointer items-center gap-3 rounded-lg border border-ink/20 bg-white/60 px-3 py-2.5 text-left enabled:hover:border-vermilion disabled:cursor-default data-[result=right]:border-jade data-[result=right]:bg-jade/10 data-[result=wrong]:border-vermilion data-[result=wrong]:bg-vermilion/10">
+              <span class="font-serif font-bold text-ink-soft">{{ letter }}</span>
+              <span data-text></span>
+              <span data-right hidden class="ml-auto shrink-0 text-sm font-semibold text-jade">✓ 正解</span>
+              <span data-wrong hidden class="ml-auto shrink-0 text-sm font-semibold text-vermilion-deep">✗ 你的选择</span>
+            </button>
+            {% endfor %}
+          </div>
+        </div>
+      </div>
+      <div data-feedback hidden class="mt-5 border-t border-ink/15 pt-4">
+        <div tabindex="-1" data-note>
+          <p data-hit class="font-bold text-jade">答对了！</p>
+          <p data-miss class="font-bold text-vermilion-deep">再琢磨一下。参考答案是 <span data-answer></span></p>
+          <p data-explanation class="mt-1 leading-relaxed"></p>
+        </div>
+        <button data-next type="button" class="mt-4 min-h-11 w-full cursor-pointer rounded-lg bg-vermilion px-6 font-semibold text-white hover:bg-vermilion-deep sm:w-auto">
+          <span data-more>下一题 →</span><span data-finish>看本轮成绩 →</span>
+        </button>
+      </div>
+    </div>
+    <div data-summary hidden>
+      <h2 tabindex="-1" class="font-serif text-xl font-bold">{{ topic.title }} · 本轮答对 <span data-tally></span> / <span data-round-size></span> 题</h2>
+      <p data-perfect class="mt-3 text-jade">全答对了！挑一句给搭档演一遍，再换一组试试。</p>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <button type="button" data-retry class="min-h-11 cursor-pointer rounded-lg bg-vermilion px-5 text-white hover:bg-vermilion-deep">只练错题（<span data-missed></span>）</button>
+        <button type="button" data-restart class="min-h-11 cursor-pointer rounded-lg border border-ink/30 px-5 hover:border-vermilion">整组再练</button>
+      </div>
+    </div>
+    <a href="{{ topic.lesson }}" class="mt-3 inline-flex min-h-11 items-center text-sm">回看相关课程 →</a>
+  </section>
+  {% endfor %}
+</section>
+<noscript><p class="mt-4">启用 JavaScript 即可互动答题。也可以先读下面的绕口令和贯口。</p></noscript>
 
 <h2 class="mt-8 font-serif text-2xl font-bold">绕口令</h2>
-<p class="mt-2 text-ink-soft">从慢而清楚开始，再练自然和快速；逐条计时，自己检查吐字。</p>
+<p class="mt-2 text-ink-soft">{{ drillCount }} 组绕口令，从慢而清楚开始，再练自然和快速。逐条计时，自己检查吐字。</p>
 <p class="mt-3"><a href="/practice/raokouling" class="text-vermilion underline">开始绕口令练习 →</a></p>
 
-<h2 class="mt-8 font-serif text-2xl font-bold">贯口</h2>
+<h2 id="guankou" class="mt-8 font-serif text-2xl font-bold">贯口</h2>
 {% if pieces.size > 0 %}
 <ul class="mt-4 grid gap-4 sm:grid-cols-2">
   {% for piece in pieces %}
